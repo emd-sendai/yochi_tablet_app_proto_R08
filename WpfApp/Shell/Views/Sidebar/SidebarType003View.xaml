@@ -43,7 +43,7 @@
                     <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar1" 
                                  IsChecked="{Binding SelectedMode, Mode=OneWay, 
                                              Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=1}"
-                                 Command="{Binding Command}">
+                                 Command="{Binding GoToAramashiMenuSettingsCommand}">
                         <TextBlock Text="補償のあらまし" 
                                    Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
                     </RadioButton>

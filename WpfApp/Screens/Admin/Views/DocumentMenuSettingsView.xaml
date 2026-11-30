@@ -12,7 +12,7 @@
             <Button Content="ボタンの名称" Style="{StaticResource CommonButtonStyle}" 
                     Height="200" Width="200" FontSize="23"
                     Command="{Binding GoToButtonSettingsCommand}"/>
-            <Button Content="資料設定" Style="{StaticResource CommonButtonStyle}" 
+            <Button Content="資料ファイル" Style="{StaticResource CommonButtonStyle}" 
                     Height="200" Width="200" FontSize="23" Margin="70,0,0,0"
                     Command="{Binding GoToDocumentManagementCommand}"/>
         </StackPanel>

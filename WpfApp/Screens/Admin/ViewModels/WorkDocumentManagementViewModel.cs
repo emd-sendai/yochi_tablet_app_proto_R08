@@ -62,7 +62,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             _message = new MessageDialogService();
             _path = new AppPathService();
 
-            Title = "資料設定 - 事業全般資料";
+            Title = "資料ファイル設定 - 事業全般資料";
 
             Works = works;
             SelectedWork = selectedWork;
@@ -125,7 +125,17 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 管理資料設定画面に留まる。（バインドエラー防止用）
+        /// 補償のあらまし設定画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAramashiMenuSettings()
+        {
+            var vm = new AramashiMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 各種資料設定画面に留まる。（バインドエラー防止用）
         /// </summary>
         [RelayCommand]
         private void GoToDocumentMenuSettings()

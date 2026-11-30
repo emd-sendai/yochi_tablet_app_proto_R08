@@ -48,7 +48,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             _workRepos = workRepository ?? throw new ArgumentNullException(nameof(workRepository));
             _message = new MessageDialogService();
 
-            Title = "各種資料 - 資料設定";
+            Title = "各種資料 - 資料ファイル設定";
             LoadWorks();
         }
 
@@ -116,7 +116,17 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 管理資料設定画面に留まる。（バインドエラー防止用）
+        /// 補償のあらまし設定画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAramashiMenuSettings()
+        {
+            var vm = new AramashiMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 各種資料設定画面に留まる。（バインドエラー防止用）
         /// </summary>
         [RelayCommand]
         private void GoToDocumentMenuSettings()

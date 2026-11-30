@@ -506,11 +506,27 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 管理資料設定画面に留まる。（バインドエラー防止用）
+        /// 補償のあらまし設定画面に遷移する。
+        /// 補償のあらましのパンフレットファイルを表示中の場合は遷移しない。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAramashiMenuSettings()
+        {
+            if (SelectedMode == 1) { return; }
+            var vm = new AramashiMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 各種資料設定画面に遷移する。
+        /// 各種資料の資料ファイルを表示中の場合は遷移しない。
         /// </summary>
         [RelayCommand]
         private void GoToDocumentMenuSettings()
         {
+            if (SelectedMode == 2) { return; }
+            var vm = new DocumentMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
         }
 
         /// <summary>

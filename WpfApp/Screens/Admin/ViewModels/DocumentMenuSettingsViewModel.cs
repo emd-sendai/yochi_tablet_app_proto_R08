@@ -15,7 +15,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly IDialogService _dia;
         private readonly IMessageDialogService _message;
 
-        public Type HeaderType => typeof(HeaderType001View);
+        public Type HeaderType => typeof(HeaderType004View);
         public Type SidebarType => typeof(SidebarType003View);
 
         [ObservableProperty]
@@ -44,6 +44,12 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new DocumentManagementViewModel(_nav, _dia, App.WorkRepository);
             _nav.Navigate(vm);
+        }
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _nav.GoBack();
         }
 
         /// <summary>
@@ -79,7 +85,17 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 管理資料設定画面に留まる。（バインドエラー防止用）
+        /// 補償のあらまし設定画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAramashiMenuSettings()
+        {
+            var vm = new AramashiMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 各種資料設定画面に留まる。（バインドエラー防止用）
         /// </summary>
         [RelayCommand]
         private void GoToDocumentMenuSettings()

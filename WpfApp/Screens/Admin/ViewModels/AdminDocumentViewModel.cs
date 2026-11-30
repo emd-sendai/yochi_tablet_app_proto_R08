@@ -67,14 +67,18 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
         }
 
+        /// <summary>
+        /// 補償のあらまし設定画面に遷移する。
+        /// </summary>
         [RelayCommand]
-        private void GoToDisplaySetttings()
+        private void GoToAramashiMenuSettings()
         {
-            //_nav.Navigate(new DisplaySettingsViewModel(_nav, _dia));
+            var vm = new AramashiMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
         }
 
         /// <summary>
-        /// 管理資料設定画面に遷移する。
+        /// 各種資料設定画面に遷移する。
         /// </summary>
         [RelayCommand]
         private void GoToDocumentMenuSettings()

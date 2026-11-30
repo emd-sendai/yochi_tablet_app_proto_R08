@@ -150,8 +150,12 @@ namespace WpfApp.Services
                 // 表示設定（動画）
                 VideoFileSettingsViewModel => new VideoFileSettingsView(),
                 VideoChapterSettingsViewModel => new VideoChapterSettingsView(),
+
                 // 管理資料
                 AdminDocumentViewModel => new AdminDocumentView(),
+
+                // 補償のあらまし設定
+                AramashiMenuSettingsViewModel => new AramashiMenuSettingsView(),
 
                 // 各種資料設定
                 DocumentMenuSettingsViewModel => new DocumentMenuSettingsView(),

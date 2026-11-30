@@ -295,7 +295,17 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 管理資料設定画面に遷移する。
+        /// 補償のあらまし設定画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAramashiMenuSettings()
+        {
+            var vm = new AramashiMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 各種資料設定画面に遷移する。
         /// </summary>
         [RelayCommand]
         private void GoToDocumentMenuSettings()
