@@ -36,12 +36,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         public Type SidebarType => typeof(SidebarType002View);
 
         [ObservableProperty]
-        private bool isAramashiExpanderOpen = true;
-
-        [ObservableProperty]
-        private bool isOthersExpanderOpen = true;
-
-        [ObservableProperty]
         private int selectedMode = 0;
 
         [ObservableProperty]
@@ -687,8 +681,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         {
             var vm = new AramashiMenuViewModel(_nav, _dia, App.ButtonRepository);
             _nav.Navigate(vm);
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -738,8 +730,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(vm.GetSectionFirstPages(sectionIndex));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -936,8 +926,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         {
             var vm = new PresentationViewerViewModel(_nav, _dia, category, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -1023,8 +1011,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, category, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(index);
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>

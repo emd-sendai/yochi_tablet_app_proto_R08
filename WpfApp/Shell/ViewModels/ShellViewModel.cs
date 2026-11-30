@@ -15,6 +15,12 @@ namespace WpfApp.Shell.ViewModels
         private UserControl sidebarView = null!;
 
         [ObservableProperty]
+        private bool isAramashiExpanderOpen = true;
+
+        [ObservableProperty]
+        private bool isOthersExpanderOpen = true;
+
+        [ObservableProperty]
         private bool isSidebarOpen = false;
 
         [ObservableProperty]

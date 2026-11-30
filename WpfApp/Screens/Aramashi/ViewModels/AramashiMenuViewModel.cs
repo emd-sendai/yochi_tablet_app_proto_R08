@@ -39,12 +39,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         private string title;
 
         [ObservableProperty]
-        private bool isAramashiExpanderOpen = true;
-
-        [ObservableProperty]
-        private bool isOthersExpanderOpen = true;
-
-        [ObservableProperty]
         private int selectedMode = 0;
 
         /// <summary>
@@ -240,8 +234,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(GetSectionFirstPages(1));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -253,8 +245,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(GetSectionFirstPages(2));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -266,8 +256,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(GetSectionFirstPages(3));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -279,8 +267,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(GetSectionFirstPages(4));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -292,8 +278,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(GetSectionFirstPages(5));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -305,8 +289,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(GetSectionFirstPages(6));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -318,8 +300,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(GetSectionFirstPages(7));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -331,8 +311,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(GetSectionFirstPages(8));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -344,8 +322,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(GetSectionFirstPages(9));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -357,8 +333,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
             vm.GoToSlide(GetSectionFirstPages(10));
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -369,8 +343,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         {
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Others001, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -381,8 +353,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         {
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Others002, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -393,8 +363,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         {
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Others003, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -405,8 +373,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         {
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Others004, AramashiButtons, OthersButtons);
             _nav.Navigate(vm);
-            vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
         }
 
         /// <summary>
@@ -417,8 +383,6 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         {
             //var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Others005, AramashiButtons, OthersButtons);
             //_nav.Navigate(vm);
-            //vm.IsAramashiExpanderOpen = IsAramashiExpanderOpen;
-            //vm.IsOthersExpanderOpen = IsOthersExpanderOpen;
 
             // 準備中ダイアログを表示する
             _message.ShowTestMessage();

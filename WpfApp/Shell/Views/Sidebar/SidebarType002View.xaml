@@ -27,7 +27,7 @@
                 <TextBlock Text="補償のあらまし" Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
             </RadioButton>
 
-            <Expander IsExpanded="{Binding IsAramashiExpanderOpen, Mode=TwoWay}">
+            <Expander IsExpanded="{Binding DataContext.IsAramashiExpanderOpen, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}">
                 <Expander.Header>
                     <TextBlock Text="用地補償の手順" FontSize="20" FontWeight="Bold" />
                 </Expander.Header>
@@ -115,7 +115,7 @@
                 </StackPanel>
             </Expander>
 
-            <Expander IsExpanded="{Binding IsOthersExpanderOpen, Mode=TwoWay}" >
+            <Expander IsExpanded="{Binding DataContext.IsOthersExpanderOpen, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}">
                 <Expander.Header>
                     <TextBlock Text="その他" FontSize="20" FontWeight="Bold"/>
                 </Expander.Header>
