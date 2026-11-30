@@ -159,6 +159,8 @@ namespace WpfApp.Services
                 DocumentManagementViewModel => new DocumentManagementView(),
                 // 各種資料設定 - 資料設定 - 事業全般資料
                 WorkDocumentManagementViewModel => new WorkDocumentManagementView(),
+                // 各種資料設定 - 資料設定 - 地権者個別資料
+                LandownerDocumentManagementViewModel => new LandownerDocumentManagementView(),
 
                 // ファイル管理画面（共通画面）
                 FileManagementViewModel => new FileManagementView(),
@@ -204,6 +206,14 @@ namespace WpfApp.Services
                 if (newVm is DocumentManagementViewModel dmVm)
                 {
                     dmVm.SelectedWork = wdmVm.SelectedWork;
+                    newVm = dmVm;
+                }
+            }
+            else if (currentVm is LandownerDocumentManagementViewModel ldmVm)
+            {
+                if (newVm is DocumentManagementViewModel dmVm)
+                {
+                    dmVm.SelectedWork = ldmVm.SelectedWork;
                     newVm = dmVm;
                 }
             }

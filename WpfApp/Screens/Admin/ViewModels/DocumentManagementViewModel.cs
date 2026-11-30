@@ -71,6 +71,10 @@ namespace WpfApp.Screens.Admin.ViewModels
         private void GoToLandownerDocumentManagement()
         {
             if (SelectedWork == null) { return; }
+
+            var vm = new LandownerDocumentManagementViewModel(_nav, _dia, App.WorkLandownerRepository, App.ButtonRepository,
+                Works, SelectedWork);
+            _nav.Navigate(vm);
         }
 
         [RelayCommand]

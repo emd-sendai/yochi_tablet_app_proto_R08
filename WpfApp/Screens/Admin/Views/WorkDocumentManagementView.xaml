@@ -7,6 +7,7 @@
              xmlns:local="clr-namespace:WpfApp.Screens.Admin.Views"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="800">
+    
     <Grid VerticalAlignment="Top" Margin="20" Width="700">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
