@@ -58,9 +58,15 @@ namespace WpfApp.Services
                     // リンクテキストからの遷移記録を初期化
                     _presentationPageStates.Clear();
                 }
+                // 表示を切り替える
+                ShowView(currentView.DataContext, viewModel);
             }
-            // 表示を切り替える
-            ShowView(viewModel);
+            else
+            {
+                // 表示を切り替える
+                ShowView(viewModel);
+            }
+
         }
 
         public void PushPresentationPageStates(PresentationCategory category, int index)
@@ -94,38 +100,33 @@ namespace WpfApp.Services
         /// </summary>
         public void GoBack()
         {
-            // 遷移対象が指定されている場合
-            if (_contentControl.Content is UserControl currentView &&
-                 currentView.DataContext is INavigationTarget nav &&
-                nav.CreateBackViewModel != null)
+            if (_contentControl.Content is UserControl currentView)
             {
-                // 指定の画面に遷移する
-                var backViewModel = nav.CreateBackViewModel();
-                ShowView(backViewModel);
-                return;
+                if (currentView.DataContext is INavigationTarget nav && nav.CreateBackViewModel != null)
+                {
+                    // 指定の画面に遷移する
+                    var backViewModel = nav.CreateBackViewModel();
+                    ShowView(currentView.DataContext, backViewModel);
+                    return;
+                }
+                // _historyの記録が1つ前の画面に遷移する
+                GoBackFromHistory(currentView.DataContext);
             }
-            // _historyの記録が1つ前の画面に遷移する
-            GoBackFromHistory();
         }
 
-        private void GoBackFromHistory()
+        private void GoBackFromHistory(object viewModel)
         {
             if (_history.Count == 0)
             {
                 return;
             }
             var previousVm = _history.Pop();
-            ShowView(previousVm);
+            ShowView(viewModel, previousVm);
         }
 
-        private void ShowView(object viewModel)
+        private UserControl GetView(object viewModel)
         {
-            if (viewModel is not IShellLayout layout)
-            {
-                throw new ArgumentNullException("IShellLayoutを実装していないViewModelです。", nameof(viewModel));
-            }
-
-            UserControl view = viewModel switch
+            return viewModel switch
             {
                 /* メインメニュー */
                 MenuViewModel => new MenuView(),
@@ -173,13 +174,47 @@ namespace WpfApp.Services
 
                 _ => throw new ArgumentException("Unknown ViewModel"),
             };
+        }
+
+        private void ShowView(object viewModel)
+        {
+            if (viewModel is not IShellLayout layout)
+            {
+                throw new ArgumentNullException("IShellLayoutを実装していないViewModelです。", nameof(viewModel));
+            }
+
+            UserControl view = GetView(viewModel);
 
             view.DataContext = viewModel;
             // ヘッダー、サイドバーを更新
-            _shellViewModel.UpdateLayout(layout, viewModel);
+            _shellViewModel.UpdateLayout(viewModel, layout);
             // メインを更新
             _contentControl.Content = view;
         }
 
+        private void ShowView(object currentVm, object newVm)
+        {
+            if (newVm is not IShellLayout newLayout)
+            {
+                throw new ArgumentNullException("IShellLayoutを実装していないViewModelです。", nameof(newVm));
+            }
+
+            if (currentVm is WorkDocumentManagementViewModel wdmVm)
+            {
+                if (newVm is DocumentManagementViewModel dmVm)
+                {
+                    dmVm.SelectedWork = wdmVm.SelectedWork;
+                    newVm = dmVm;
+                }
+            }
+
+            UserControl view = GetView(newVm);
+
+            view.DataContext = newVm;
+            // ヘッダー、サイドバーを更新
+            _shellViewModel.UpdateLayout(newVm, newLayout);
+            // メインを更新
+            _contentControl.Content = view;
+        }
     }
 }

@@ -22,15 +22,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         private string title;
 
         [ObservableProperty]
-        private bool isExpander1Open = true;
-
-        [ObservableProperty]
-        private bool isExpander2Open = true;
-
-        [ObservableProperty]
-        private bool isExpander3Open = true;
-
-        [ObservableProperty]
         private int selectedMode = 100;
 
         public AdminMenuViewModel(NavigationService navigationService, IDialogService dialogService)
@@ -70,9 +61,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new AdminDocumentViewModel(_nav, _dia);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
 
         /// <summary>
@@ -83,9 +71,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new DocumentMenuSettingsViewModel(_nav, _dia);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
 
         /// <summary>
@@ -96,9 +81,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new WorkManagementViewModel(_nav, _dia, App.WorkRepository);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
 
         /// <summary>
@@ -109,9 +91,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new LandownerManagementViewModel(_nav, _dia, App.LandownerRepository, App.WorkLandownerRepository);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
 
         /// <summary>
@@ -122,9 +101,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new WorkLandownerManagementViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
 
         /// <summary>
@@ -135,9 +111,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new AdminPasswordSettingsViewModel(_nav, _dia, App.AdminPasswordRepository);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
     }
 }

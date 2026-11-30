@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="WpfApp.Shell.Views.Header.HeaderType004View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:local="clr-namespace:WpfApp.Shell.Views.Header"
+             mc:Ignorable="d" 
+             d:DesignHeight="70" d:DesignWidth="800">
+    
+    <Grid Height="70" VerticalAlignment="Top">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <!-- 管理メニューアイコンボタン -->
+            <Button Style="{StaticResource IconTextButtonStyle}" 
+                Margin="5,10,5,10" Command="{Binding GoBackCommand}">
+                <StackPanel Orientation="Vertical" >
+                    <materialDesign:PackIcon Kind="ArrowBack" Style="{StaticResource ITButtonIconStyle}"/>
+                    <TextBlock Text="戻る" Style="{StaticResource ITButtonTextStyle}"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <!-- ページタイトル -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,70,0">
+            <!-- タイトル -->
+            <TextBlock Text="{Binding Title}" Foreground="#3F51B5" FontSize="30" FontWeight="Bold"
+            HorizontalAlignment="Center" VerticalAlignment="Bottom">
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</UserControl>

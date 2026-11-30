@@ -1,19 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
-using WpfApp.Common.ViewModels;
-using WpfApp.Common.Views;
-using WpfApp.Interfaces;
-using WpfApp.Screens.Aramashi.ViewModels;
-using WpfApp.Screens.Documents.ViewModels;
-using WpfApp.Screens.Menu.ViewModels;
-using WpfApp.Services;
 using WpfApp.Shell.Models;
 
 
@@ -30,11 +17,20 @@ namespace WpfApp.Shell.ViewModels
         [ObservableProperty]
         private bool isSidebarOpen = false;
 
+        [ObservableProperty]
+        private bool isExpander1Open = true;
+
+        [ObservableProperty]
+        private bool isExpander2Open = true;
+
+        [ObservableProperty]
+        private bool isExpander3Open = true;
+
         public ShellViewModel()
         {
         }
 
-        public void UpdateLayout(IShellLayout layout, object viewModel)
+        public void UpdateLayout(object viewModel, IShellLayout layout)
         {
             // ヘッダー
             // 表示切替前のViewModelのヘッダーと表示切替先のViewModelのヘッダーのタイプが異なる場合

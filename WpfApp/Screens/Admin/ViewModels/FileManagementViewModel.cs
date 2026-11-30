@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Diagnostics;
 using System.IO;
 using WpfApp.Common.Enums;
@@ -37,20 +38,11 @@ namespace WpfApp.Screens.Admin.ViewModels
         private const string PowerPointExtension = "PowerPointファイル (*.pptx;*.ppt;*.pptm)|*.pptx;*.ppt;*.pptm|";
         private const string Mp4Extension = "動画ファイル (*.mp4)|*.mp4";
 
-        public Type HeaderType => typeof(HeaderType001View);
+        public Type HeaderType => typeof(HeaderType004View);
         public Type SidebarType => typeof(SidebarType003View);
 
         [ObservableProperty]
         private string title;
-
-        [ObservableProperty]
-        private bool isExpander1Open = true;
-
-        [ObservableProperty]
-        private bool isExpander2Open = true;
-
-        [ObservableProperty]
-        private bool isExpander3Open = true;
 
         [ObservableProperty]
         private int selectedMode = 100;
@@ -78,10 +70,35 @@ namespace WpfApp.Screens.Admin.ViewModels
             Title = title;
             _direPath = direPath;
 
-            GetFiles();
+            Files.CollectionChanged += Files_CollectionChanged;
         }
 
-        private void GetFiles()
+        partial void OnFilesChanging(ObservableCollection<FileData> value)
+        {
+            Files.CollectionChanged -= Files_CollectionChanged;
+        }
+
+        partial void OnFilesChanged(ObservableCollection<FileData> value)
+        {
+            value.CollectionChanged += Files_CollectionChanged;
+
+            ShowMessageIfFilesEmpty();
+        }
+
+        private void Files_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            ShowMessageIfFilesEmpty();
+        }
+
+        private void ShowMessageIfFilesEmpty()
+        {
+            if (Files.Count <= 0)
+            {
+                _message.ShowMessage($"{FileGetFailureReason.DirectryNotExists.GetErrorMessage()}");
+            }
+        }
+
+        public void GetFiles()
         {
             var path = _direPath;
 
@@ -91,6 +108,7 @@ namespace WpfApp.Screens.Admin.ViewModels
                 {
                     var list = _file.GetFiles(path);
                     Files = new ObservableCollection<FileData>(list);
+                    Debug.WriteLine($"[DEBUG] ディレクトリ内のファイルを読み込みました : {path}");
                 }
                 catch (DirectoryNotFoundException ex)
                 {
@@ -123,7 +141,9 @@ namespace WpfApp.Screens.Admin.ViewModels
             }
             else
             {
-                _message.ShowMessage($"{FileGetFailureReason.DirectryNotExists.GetErrorMessage()}");
+                // プロパティ通知のため初期化
+                Files = new();
+                Debug.WriteLine($"[DEBUG] ディレクトリが存在しないためFilesの初期化のみを行いました : {path}");
             }
         }
 
@@ -447,6 +467,12 @@ namespace WpfApp.Screens.Admin.ViewModels
             }
         }
 
+        [RelayCommand]
+        private void GoBack()
+        {
+            _nav.GoBack();
+        }
+
         /// <summary>
         /// 管理メニュー画面に遷移する。
         /// </summary>
@@ -455,9 +481,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new AdminMenuViewModel(_nav, _dia);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
 
         /// <summary>
@@ -480,9 +503,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new AdminDocumentViewModel(_nav, _dia);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
 
         /// <summary>
@@ -501,9 +521,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new WorkManagementViewModel(_nav, _dia, App.WorkRepository);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
 
         /// <summary>
@@ -514,9 +531,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new LandownerManagementViewModel(_nav, _dia, App.LandownerRepository, App.WorkLandownerRepository);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
 
         /// <summary>
@@ -527,9 +541,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new WorkLandownerManagementViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
 
         /// <summary>
@@ -540,9 +551,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var vm = new AdminPasswordSettingsViewModel(_nav, _dia, App.AdminPasswordRepository);
             _nav.Navigate(vm);
-            vm.IsExpander1Open = IsExpander1Open;
-            vm.IsExpander2Open = IsExpander2Open;
-            vm.IsExpander3Open = IsExpander3Open;
         }
     }
 }

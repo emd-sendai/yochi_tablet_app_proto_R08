@@ -35,7 +35,7 @@
                 <TextBlock Text="管理資料" Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
             </RadioButton>
 
-            <Expander IsExpanded="{Binding IsExpander1Open, Mode=TwoWay}">
+            <Expander IsExpanded="{Binding DataContext.IsExpander1Open, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}">
                 <Expander.Header>
                     <TextBlock Text="メイン機能表示設定" FontSize="20" FontWeight="Bold" />
                 </Expander.Header>
@@ -57,7 +57,7 @@
                 </StackPanel>
             </Expander>
 
-            <Expander IsExpanded="{Binding IsExpander2Open, Mode=TwoWay}">
+            <Expander IsExpanded="{Binding DataContext.IsExpander2Open, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}">
                 <Expander.Header>
                     <TextBlock Text="事業・地権者情報設定" FontSize="20" FontWeight="Bold" />
                 </Expander.Header>
@@ -86,7 +86,7 @@
                 </StackPanel>
             </Expander>
 
-            <Expander IsExpanded="{Binding IsExpander3Open, Mode=TwoWay}">
+            <Expander IsExpanded="{Binding DataContext.IsExpander3Open, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}">
                 <Expander.Header>
                     <TextBlock Text="アプリデータ設定" FontSize="20" FontWeight="Bold" />
                 </Expander.Header>
