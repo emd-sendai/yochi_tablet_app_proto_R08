@@ -17,6 +17,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include="Database\YouchiNego.db">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="DocumentResources\Aramashi\Aramashi\補償のあらまし.pdf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -393,7 +396,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Database\" />
     <Folder Include="Data\" />
   </ItemGroup>
 
