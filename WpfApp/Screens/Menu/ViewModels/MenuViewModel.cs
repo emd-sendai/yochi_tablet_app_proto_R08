@@ -50,29 +50,11 @@ namespace WpfApp.Screens.Menu.ViewModels
             _initializer = new ResourceInitializeService();
 
             Title = "用地交渉試作品アプリ(試作品)";
-            Subtitle = "R8.11 ver.";
+            Subtitle = "R8.12 ver.";
         }
 
         /// <summary>
-        /// 表示設定画面に遷移する。（管理メニューバー）
-        /// </summary>
-        [RelayCommand]
-        private void GoToDisplaySetttings()
-        {
-            _nav.Navigate(new DisplaySettingsViewModel(_nav, _dia));
-        }
-
-        /// <summary>
-        /// 管理資料画面に遷移する。（管理メニューバー）
-        /// </summary>
-        [RelayCommand]
-        private void GoToAdminDocument()
-        {
-            _nav.Navigate(new AdminDocumentViewModel(_nav, _dia));
-        }
-
-        /// <summary>
-        /// アプリ全体のデータを初期化してアプリを終了する。（管理メニューバー）
+        /// アプリ全体のデータを初期化してアプリを終了する。（管理メニューに機能以降予定）
         /// </summary>
         [RelayCommand]
         private void CleanupAppData()

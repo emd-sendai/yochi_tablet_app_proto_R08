@@ -138,19 +138,6 @@ namespace WpfApp.Services
 
                 /* 管理メニュー */
                 AdminMenuViewModel => new AdminMenuView(),
-                // 表示設定（共通画面）
-                DisplaySettingsViewModel => new DisplaySettingsView(),
-                ScreenSelectViewModel => new ScreenSelectView(),
-                SubCategorySelectViewModel => new SubCategorySelectView(),
-
-                // 表示設定（PDF資料）
-                PdfDocumentSettingsViewModel => new PdfDocumentSettingsView(),
-                PdfDocumentManagementViewModel => new PdfDocumentManagementView(),
-
-                // 表示設定（動画）未修整
-                VideoFileSettingsViewModel => new VideoFileSettingsView(),
-                VideoChapterSettingsViewModel => new VideoChapterSettingsView(),
-
                 // 管理資料
                 AdminDocumentViewModel => new AdminDocumentView(),
 
@@ -158,6 +145,9 @@ namespace WpfApp.Services
                 AramashiMenuSettingsViewModel => new AramashiMenuSettingsView(),
                 // 補償のあらまし設定 - パンフレットファイル設定
                 AramashiDocumentManagementViewModel => new AramashiDocumentManagementView(),
+                // 表示設定（動画）！未修整！
+                VideoFileSettingsViewModel => new VideoFileSettingsView(),
+                VideoChapterSettingsViewModel => new VideoChapterSettingsView(),
 
                 // 各種資料設定
                 DocumentMenuSettingsViewModel => new DocumentMenuSettingsView(),

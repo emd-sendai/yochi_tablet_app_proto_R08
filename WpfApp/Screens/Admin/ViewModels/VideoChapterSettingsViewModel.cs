@@ -4,9 +4,7 @@ using System.Collections.ObjectModel;
 using WpfApp.Common.Models;
 using WpfApp.Interfaces;
 using WpfApp.Screens.Admin.Models;
-using WpfApp.Screens.Menu.ViewModels;
 using WpfApp.Services;
-using static WpfApp.Screens.Admin.ViewModels.DisplaySettingsViewModel;
 
 namespace WpfApp.Screens.Admin.ViewModels
 {
@@ -14,7 +12,7 @@ namespace WpfApp.Screens.Admin.ViewModels
     /// VideoChapterSettingsView.xamlに対応するViewModel。（作成中）
     /// 動画チャプター設定画面での処理を行う。
     /// </summary>
-    public partial class VideoChapterSettingsViewModel : ObservableObject, INavigationTarget
+    public partial class VideoChapterSettingsViewModel : ObservableObject
     {
         private readonly NavigationService _nav;
         private readonly IDialogService _dia;
@@ -22,11 +20,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly IMessageDialogService _message;
         private readonly IAppPathService _path;
         private readonly IVideoService _video;
-
-        public Func<object>? CreateBackViewModel => () => new SubCategorySelectViewModel(_nav, _dia, DisplaySettingsCategory.VideoSettings);
-
-        [ObservableProperty]
-        private bool isLeftDrawerOpen;
 
         /// <summary>
         /// 一覧表示用チャプターデータリスト
@@ -50,37 +43,6 @@ namespace WpfApp.Screens.Admin.ViewModels
             _video = new VideoService();
 
             ChapterItems = _video.GetVideoChapterDatas(_path.MediaMeinAramashiChapterPath);
-        }
-
-        [RelayCommand]
-        private void ToggleDrawer()
-        {
-            IsLeftDrawerOpen = !IsLeftDrawerOpen;
-        }
-
-        [RelayCommand]
-        private void GoToDisplaySetttings()
-        {
-            _nav.Navigate(new DisplaySettingsViewModel(_nav, _dia));
-        }
-
-        [RelayCommand]
-        private void GoToAdminDocument()
-        {
-            _nav.Navigate(new AdminDocumentViewModel(_nav, _dia));
-        }
-
-        [RelayCommand]
-        private void GoBack()
-        {
-            _nav.GoBack();
-        }
-
-        [RelayCommand]
-        private void GoToMenu()
-        {
-            _nav.Navigate(new MenuViewModel(_nav, _dia));
-
         }
 
         /// <summary>
