@@ -2,48 +2,123 @@
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.IO;
-using System.Text.Json;
 using WpfApp.Common.Models;
+using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
+using WpfApp.Screens.Admin.Enums;
+using WpfApp.Screens.Admin.Models;
+using WpfApp.Screens.Admin.Views;
 using WpfApp.Screens.Menu.ViewModels;
 using WpfApp.Services;
+using WpfApp.Shell.Models;
+using WpfApp.Shell.Views.Header;
+using WpfApp.Shell.Views.Sidebar;
 
 namespace WpfApp.Screens.Admin.ViewModels
 {
     /// <summary>
     /// ButtonSettingsView.xamlに対応するViewModel。
-    /// ボタンの名称設定画面での処理を行う。（現在は補償のあらまし画面の用地補償の手順のボタンの名称のみ編集可能）
+    /// ボタンの名称設定画面での処理を行う。
     /// </summary>
-    public partial class ButtonSettingsViewModel : ObservableObject
+    public partial class ButtonSettingsViewModel : ObservableObject, IShellLayout
     {
         private readonly NavigationService _nav;
         private readonly IDialogService _dia;
+        private readonly IButtonRepository _buttonRepos;
         private readonly IMessageDialogService _message;
-        private readonly IAppPathService _path;
+        private readonly ButtonTypeCategory _category;
+
+        public Type HeaderType => typeof(HeaderType004View);
+        public Type SidebarType => typeof(SidebarType003View);
 
         [ObservableProperty]
-        private bool isLeftDrawerOpen;
+        private string title;
+
+        [ObservableProperty]
+        private int selectedMode = 100;
+
+        /// <summary>
+        /// 一覧表示用ボタン種別リスト
+        /// </summary>
+        [ObservableProperty]
+        private List<ButtonTypeData> buttonTypes = new();
+
+        /// <summary>
+        /// 選択されたボタン種別（nullの場合は未選択状態を表す）
+        /// </summary>
+        [ObservableProperty]
+        private ButtonTypeData? selectedButtonType;
 
         /// <summary>
         /// 一覧表示用ボタンデータリスト
         /// </summary>
-        public ObservableCollection<ButtonConfig> Buttons { get; } = new();
+        [ObservableProperty]
+        private ObservableCollection<ButtonData> buttons = new();
 
         /// <summary>
-        /// 選択されたボタンデータ
+        /// 選択されたボタンデータ（nullの場合は未選択状態を表す）
         /// </summary>
         [ObservableProperty]
-        private ButtonConfig? selectedButton;
+        private ButtonData? selectedButton;
 
-        public ButtonSettingsViewModel(NavigationService navigationService, IDialogService dialogService)
+        public ButtonSettingsViewModel(NavigationService navigationService, IDialogService dialogService,
+            IButtonRepository buttonRepository, int selectedMode, ButtonTypeCategory category)
         {
             _nav = navigationService ?? throw new ArgumentNullException(nameof(navigationService));
             _dia = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
+            _buttonRepos = buttonRepository ?? throw new ArgumentNullException(nameof(buttonRepository));
             _message = new MessageDialogService();
-            _path = new AppPathService();
 
-            LoadButtonFromJson();
+            SelectedMode = selectedMode;
+            Title = GetButtonTypeName() + "ボタンの名称設定";
+            _category = category;
+            SetButtonTypes();
+        }
+
+        private string GetButtonTypeName()
+        {
+            return SelectedMode switch
+            {
+                1 => $"補償のあらまし - ",
+                2 => $"各種資料 - ",
+                _ => ""
+            };
+        }
+
+        private void SetButtonTypes()
+        {
+            if (_category == ButtonTypeCategory.Aramashi)
+            {
+                ButtonTypes.Add(createButtonTypeData(1, "用地補償の手順"));
+                ButtonTypes.Add(createButtonTypeData(2, "その他"));
+            }
+            else if (_category == ButtonTypeCategory.Document)
+            {
+                ButtonTypes.Add(createButtonTypeData(3, "事業全般資料"));
+                ButtonTypes.Add(createButtonTypeData(4, "地権者個別資料"));
+            }
+        }
+
+        private ButtonTypeData createButtonTypeData(int type, string typeName)
+        {
+            return new ButtonTypeData()
+            {
+                Type = type,
+                TypeName = typeName
+            };
+        }
+
+        partial void OnSelectedButtonTypeChanged(ButtonTypeData? value)
+        {
+            LoadButtons();
+        }
+
+        private async void LoadButtons()
+        {
+            if (SelectedButtonType == null) { return; }
+
+            var list = await _buttonRepos.GetButtonsAsync(SelectedButtonType.Type);
+            Buttons = new ObservableCollection<ButtonData>(list);
         }
 
         /// <summary>
@@ -52,112 +127,61 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// </summary>
         /// <returns></returns>
         [RelayCommand]
-        private async Task EditSelectedAsync()
+        private async Task EditButton()
         {
-            // 編集対象のボタンが未選択の場合
-            if (SelectedButton == null)
-            {
-                //メッセージウィンドウを表示
-                _message.ShowMessage("ボタンを選択してください");
-            }
-            else
-            {
-                // DialogService を使ってモーダル Window を開く
-                var editedText = await _dia.ShowDialogAsync<EditButtonViewModel, string>(SelectedButton.BtnText);
+            if(SelectedButtonType == null) { return; }
+            if (SelectedButton == null) { return; }
 
-                if (!string.IsNullOrWhiteSpace(editedText))
+            // 更新用データを作成する
+            var editedButton = SelectedButton;
+
+            // ボタンの名称編集画面を開く
+            var vm = new ButtonEditViewModel(editedButton.Content, _category);
+            var window = new ButtonEditWindow(vm, SelectedButtonType.Type);
+
+            if (window.ShowDialog() == true)
+            {
+                // ボタンの名称編集画面から入力データを取得する
+                var editedContent = vm.Content;
+
+                if (string.IsNullOrWhiteSpace(editedContent))
                 {
-                    SelectedButton.BtnText = editedText;
-                    SaveToJson();
-
-                    //メッセージウィンドウを表示
-                    _message.ShowMessage("ボタンに編集内容を適用しました");
-                }
-            }
-        }
-
-        /// <summary>
-        /// 一覧表示用ボタンデータリストを取得する。
-        /// </summary>
-        private void LoadButtonFromJson()
-        {
-            try
-            {
-                string path = _path.AramashiButtonPath;
-
-                if (!File.Exists(path))
-                {
-                    _message.ShowMessage("ボタンデータが見つかりません");
-                    Debug.WriteLine($"[DEBUG] ボタンデータが見つかりません: {path}");
+                    _message.ShowMessage("ボタンの名称を変更できません。");
+                    Debug.WriteLine($"[ERROR] ボタンの名称を変更できません。Type: {editedButton.Type}, Id：{editedButton.Id}");
                     return;
                 }
+                // 入力データを設定する
+                editedButton.Content = editedContent;
+                // 更新日時を設定する
+                editedButton.UpdatedAt = DateTime.Now;
 
-                string json = File.ReadAllText(path);
-                var list = JsonSerializer.Deserialize<List<ButtonConfig>>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-
-                if(list == null)
+                try
                 {
-                    _message.ShowMessage("ボタンデータが空です");
-                    Debug.WriteLine($"[DEBUG] ボタンデータが空です: {path}");
-                    return;
+                    // レコードを更新する
+                    await _buttonRepos.UpdateAsync(editedButton);
+                    // 一覧を更新する
+                    var target = Buttons.FirstOrDefault(x => x.Id == editedButton.Id);
+                    if (target == null)
+                    {
+                        LoadButtons();
+                        SelectedButton = Buttons.FirstOrDefault(x => x.Id == editedButton.Id);
+                    }
+                    else
+                    {
+                        target.Content = editedButton.Content;
+                        target.UpdatedAt = editedButton.UpdatedAt;
+                    }
+                    _message.ShowMessage("ボタンの名称を変更しました。");
+                    Debug.WriteLine($"[DEBUG] ボタンの名称を変更しました。Type: {editedButton.Type}, Id：{editedButton.Id}");
                 }
-
-                var sortedList = list.OrderBy(x => x.BtnId).ToList();
-                Debug.WriteLine($"[DEBUG] 読み込み完了: {path} 件数 = {sortedList.Count}");
-                Buttons.Clear();
-                foreach (var btn in sortedList)
-                    Buttons.Add(btn);
-            }
-            catch (Exception ex)
-            {
-                _message.ShowMessage("ボタンデータを読み込むことができません");
-                Debug.WriteLine($"[DEBUG] ボタンデータを読み込むことができません: {ex}");
-            }
-        }
-
-        /// <summary>
-        /// ボタンデータを保存する。
-        /// </summary>
-        private void SaveToJson()
-        {
-            try
-            {
-                string path = _path.AramashiButtonPath;
-
-                if (!File.Exists(path))
+                catch (Exception ex)
                 {
-                    _message.ShowMessage("ボタンの保存先が見つかりません");
-                    Debug.WriteLine($"[DEBUG] ボタンの保存先が見つかりません: {path}");
-                    return;
+                    _message.ShowMessage("ボタンの名称を変更できませんでした。");
+                    Debug.WriteLine($"[ERROR] ボタンの名称を変更できませんでした。Type: {editedButton.Type}, Id：{editedButton.Id}");
+                    Debug.WriteLine(ex);
+                    throw;
                 }
-
-                var json = JsonSerializer.Serialize(Buttons, new JsonSerializerOptions { WriteIndented = true });
-                File.WriteAllText(path, json);
-                Debug.WriteLine($"[DEBUG] 保存完了: {path}");
             }
-            catch (Exception ex)
-            {
-                _message.ShowMessage("ボタンデータを保存できません");
-                Debug.WriteLine($"[DEBUG] ボタンデータを保存できません: {ex}");
-            }
-        }
-
-        [RelayCommand]
-        private void ToggleDrawer()
-        {
-            IsLeftDrawerOpen = !IsLeftDrawerOpen;
-        }
-
-        [RelayCommand]
-        private void GoToDisplaySetttings()
-        {
-            _nav.Navigate(new DisplaySettingsViewModel(_nav, _dia));
-        }
-
-        [RelayCommand]
-        private void GoToAdminDocument()
-        {
-            _nav.Navigate(new AdminDocumentViewModel(_nav, _dia));
         }
 
         [RelayCommand]
@@ -166,11 +190,100 @@ namespace WpfApp.Screens.Admin.ViewModels
             _nav.GoBack();
         }
 
+        /// <summary>
+        /// 管理メニュー画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminMenu()
+        {
+            var vm = new AdminMenuViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// メインメニュー画面に遷移する。
+        /// </summary>
         [RelayCommand]
         private void GoToMenu()
         {
-            _nav.Navigate(new MenuViewModel(_nav, _dia));
+            if (_message.ShowConfirm("メインメニューに戻ります。よろしいですか？"))
+            {
+                _nav.Navigate(new MenuViewModel(_nav, _dia));
+            }
+        }
 
+        /// <summary>
+        /// 管理資料画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminDocument()
+        {
+            var vm = new AdminDocumentViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 補償のあらまし設定画面に遷移する。
+        /// 補償のあらましのボタンを表示中の場合は遷移しない。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAramashiMenuSettings()
+        {
+            if (SelectedMode == 1) { return; }
+            var vm = new AramashiMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 各種資料設定画面に遷移する。
+        /// 各種資料のボタンを表示中の場合は遷移しない。
+        /// </summary>
+        [RelayCommand]
+        private void GoToDocumentMenuSettings()
+        {
+            if (SelectedMode == 2) { return; }
+            var vm = new DocumentMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 事業情報管理画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToWorkManagement()
+        {
+            var vm = new WorkManagementViewModel(_nav, _dia, App.WorkRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 地権者情報管理画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToLandownerManagement()
+        {
+            var vm = new LandownerManagementViewModel(_nav, _dia, App.LandownerRepository, App.WorkLandownerRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 事業実績管理画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToWorkLandownerManagement()
+        {
+            var vm = new WorkLandownerManagementViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 管理者パスワード設定画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminPasswordSettings()
+        {
+            var vm = new AdminPasswordSettingsViewModel(_nav, _dia, App.AdminPasswordRepository);
+            _nav.Navigate(vm);
         }
     }
 }

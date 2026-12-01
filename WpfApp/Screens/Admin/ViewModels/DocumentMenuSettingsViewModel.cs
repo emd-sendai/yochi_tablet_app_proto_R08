@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using WpfApp.Interfaces;
+using WpfApp.Screens.Admin.Enums;
 using WpfApp.Screens.Menu.ViewModels;
 using WpfApp.Services;
 using WpfApp.Shell.Models;
@@ -36,7 +37,8 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void GoToButtonSettings()
         {
-
+            var vm = new ButtonSettingsViewModel(_nav, _dia, App.ButtonRepository, SelectedMode, ButtonTypeCategory.Document);
+            _nav.Navigate(vm);
         }
 
         [RelayCommand]

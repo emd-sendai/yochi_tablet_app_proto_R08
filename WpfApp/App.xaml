@@ -84,7 +84,7 @@
                 <Setter Property="Background" Value="#1F78B4" />
                 <Setter Property="BorderBrush" Value="#1F78B4" />
                 <Setter Property="Foreground" Value="#FEFEFEFE" />
-                <Setter Property="Height" Value="65" />
+                <Setter Property="Height" Value="70" />
                 <Setter Property="Width" Value="190" />
                 <Setter Property="FontSize" Value="15" />
                 <Setter Property="IsHitTestVisible" Value="False" />
@@ -108,6 +108,18 @@
                 </Style.Triggers>
             </Style>
 
+            <!-- 補償のあらましその他プレビューボタン様式 -->
+            <Style x:Key="OthersPreviewButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Background" Value="#009E73" />
+                <Setter Property="BorderBrush" Value="#009E73" />
+                <Setter Property="Foreground" Value="#FEFEFEFE" />
+                <Setter Property="Height" Value="70" />
+                <Setter Property="Width" Value="130" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <Setter Property="Focusable" Value="False" />
+            </Style>
+
             <!-- 各種資料事業ボタン様式 -->
             <Style x:Key="DocumentWorksButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
                 <Setter Property="Background" Value="#E69F00" />
@@ -116,6 +128,7 @@
                 <Setter Property="Width" Value="170" />
                 <Setter Property="Height" Value="65" />
                 <Setter Property="FontSize" Value="20" />
+                <Setter Property="Padding" Value="5"/>
                 <Style.Triggers>
                     <Trigger Property="IsMouseOver" Value="True">
                         <Setter Property="Background" Value="#FEFEFEFE" />
@@ -123,6 +136,19 @@
                         <Setter Property="Foreground" Value="#E69F00" />
                     </Trigger>
                 </Style.Triggers>
+            </Style>
+
+            <!-- 各種資料事業プレビューボタン様式 -->
+            <Style x:Key="DocumentWorksPreviewButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Background" Value="#E69F00" />
+                <Setter Property="BorderBrush" Value="#E69F00" />
+                <Setter Property="Foreground" Value="#FEFEFEFE" />
+                <Setter Property="Width" Value="170" />
+                <Setter Property="Height" Value="65" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="Padding" Value="5"/>
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <Setter Property="Focusable" Value="False" />
             </Style>
 
             <!-- 各種資料地権者ボタン様式 -->
@@ -133,6 +159,7 @@
                 <Setter Property="Width" Value="170" />
                 <Setter Property="Height" Value="65" />
                 <Setter Property="FontSize" Value="20" />
+                <Setter Property="Padding" Value="5"/>
                 <Style.Triggers>
                     <Trigger Property="IsMouseOver" Value="True">
                         <Setter Property="Background" Value="#FEFEFEFE" />
@@ -140,6 +167,19 @@
                         <Setter Property="Foreground" Value="#1F78B4" />
                     </Trigger>
                 </Style.Triggers>
+            </Style>
+
+            <!-- 各種資料地権者プレビューボタン様式 -->
+            <Style x:Key="DocumentLandownerPreviewButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Background" Value="#1F78B4" />
+                <Setter Property="BorderBrush" Value="#1F78B4" />
+                <Setter Property="Foreground" Value="#FEFEFEFE" />
+                <Setter Property="Width" Value="170" />
+                <Setter Property="Height" Value="65" />
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="Padding" Value="5"/>
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <Setter Property="Focusable" Value="False" />
             </Style>
 
             <!-- 画像ボタン様式 -->

@@ -1,0 +1,95 @@
+﻿<Window x:Class="WpfApp.Screens.Admin.Views.ButtonEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:local="clr-namespace:WpfApp.Screens.Admin.Views"
+        mc:Ignorable="d"
+        Height="600" Width="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}">
+
+    <Grid VerticalAlignment="Top" Margin="50,20,50,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="110"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- タイトル -->
+        <TextBlock Grid.Row="0" Text="ボタンの名称編集" Foreground="#3F51B5" FontSize="23" FontWeight="Bold"
+            HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <!-- プレビューエリア -->
+        <Viewbox Grid.Row="1" Stretch="Uniform">
+            <Grid Height="90">
+                <Button Grid.Row="1" x:Name="PreviewButton" Style="{StaticResource AramashiPreviewButtonStyle}">
+                    <TextBlock Text="{Binding Content}" Style="{StaticResource WrapTextBlockStyle}"/>
+                </Button>
+            </Grid>
+        </Viewbox>
+        <!-- エラーメッセージ -->
+        <StackPanel Grid.Row="2" VerticalAlignment="Center">
+            <TextBlock Text="{Binding ErrorMessage}" FontSize="16" Foreground="#D32F2F"/>
+        </StackPanel>
+        <!-- 入力エリア -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <Grid.RowDefinitions>
+                <RowDefinition Height="55"/>
+                <RowDefinition Height="55"/>
+                <RowDefinition Height="55"/>
+                <RowDefinition Height="55"/>
+            </Grid.RowDefinitions>
+
+            <!-- 1行目 -->
+            <StackPanel Grid.Column="0" Grid.Row="0" Orientation="Horizontal" Margin="0,0,40,0"
+                        HorizontalAlignment="Left" VerticalAlignment="Center">
+                <TextBlock  Text="１行目" FontSize="18" />
+                <TextBlock Text="*" FontSize="18" Foreground="#D32F2F" 
+                           Visibility="{Binding IsLine1Error, Converter={StaticResource BooleanToHiddenVisibilityConverter}}"/>
+            </StackPanel>
+            <TextBox Grid.Column="1" Grid.Row="0" x:Name="Line1TextBox" Text="{Binding Line1, UpdateSourceTrigger=PropertyChanged}" 
+                     Background="White" FontSize="18" MaxLength="1" Padding="8,0" Height="35"
+                     materialDesign:HintAssist.Hint="文字以内で入力してください"/>
+
+            <!-- 2行目 -->
+            <StackPanel Grid.Column="0" Grid.Row="1" Orientation="Horizontal" Margin="0,0,40,0"
+                        HorizontalAlignment="Left" VerticalAlignment="Center">
+                <TextBlock  Text="２行目" FontSize="18" />
+                <TextBlock Text="*" FontSize="18" Foreground="#D32F2F" 
+                           Visibility="{Binding IsLine2Error, Converter={StaticResource BooleanToHiddenVisibilityConverter}}"/>
+            </StackPanel>
+            <TextBox Grid.Column="1" Grid.Row="1" x:Name="Line2TextBox" Text="{Binding Line2, UpdateSourceTrigger=PropertyChanged}" 
+                     Background="White" FontSize="18" MaxLength="1" Padding="8,0" Height="35"
+                     materialDesign:HintAssist.Hint="文字以内で入力してください"/>
+
+            <!-- 3行目 -->
+            <StackPanel Grid.Column="0" Grid.Row="2" Orientation="Horizontal" Margin="0,0,40,0"
+                        HorizontalAlignment="Left" VerticalAlignment="Center"
+                        Visibility="{Binding IsLine3Visible, Converter={StaticResource BooleanToHiddenVisibilityConverter}}">
+                <TextBlock  Text="３行目" FontSize="18" />
+                <TextBlock Text="*" FontSize="18" Foreground="#D32F2F" 
+                           Visibility="{Binding IsLine3Error, Converter={StaticResource BooleanToHiddenVisibilityConverter}}"/>
+            </StackPanel>
+            <TextBox Grid.Column="1" Grid.Row="2" x:Name="Line3TextBox" Text="{Binding Line3, UpdateSourceTrigger=PropertyChanged}" 
+                     Background="White" FontSize="18" MaxLength="1" Padding="8,0" Height="35"
+                     materialDesign:HintAssist.Hint="文字以内で入力してください"
+                     Visibility="{Binding IsLine3Visible, Converter={StaticResource BooleanToHiddenVisibilityConverter}}"/>
+        </Grid>
+
+        <!-- ボタンエリア -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="20">
+            <Button Content="登録"  FontSize="20" Width="130" Height="50"  Margin="0,0,0,0"
+                    Style="{StaticResource CommonButtonStyle}" Command="{Binding ConfirmCommand}"/>
+            <Button Content="キャンセル"  FontSize="20" Width="130" Height="50"  Margin="50,0,0,0"
+                    Style="{StaticResource CommonButtonStyle}" Command="{Binding CancelCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>

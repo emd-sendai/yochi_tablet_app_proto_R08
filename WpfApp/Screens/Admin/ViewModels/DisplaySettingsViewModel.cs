@@ -64,7 +64,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void GoToButtonSettings()
         {
-            _nav.Navigate(new ButtonSettingsViewModel(_nav, _dia));
+            //_nav.Navigate(new ButtonSettingsViewModel(_nav, _dia));
         }
 
         /// <summary>

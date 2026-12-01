@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using WpfApp.Interfaces;
+using WpfApp.Screens.Admin.Enums;
 using WpfApp.Screens.Menu.ViewModels;
 using WpfApp.Services;
 using WpfApp.Shell.Models;
@@ -31,6 +32,13 @@ namespace WpfApp.Screens.Admin.ViewModels
             _message = new MessageDialogService();
 
             Title = "メイン機能表示設定 - 補償のあらまし";
+        }
+
+        [RelayCommand]
+        private void GoToButtonSettings()
+        {
+            var vm = new ButtonSettingsViewModel(_nav, _dia, App.ButtonRepository, SelectedMode, ButtonTypeCategory.Aramashi);
+            _nav.Navigate(vm);
         }
 
         [RelayCommand]

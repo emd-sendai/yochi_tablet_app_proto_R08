@@ -17,7 +17,7 @@
         <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Content="ボタンの名称" Style="{StaticResource CommonButtonStyle}" 
                     Height="100" Width="200" FontSize="23"
-                    Command="{Binding Command}"/>
+                    Command="{Binding GoToButtonSettingsCommand}"/>
             <Button Content="パンフレットファイル" Style="{StaticResource CommonButtonStyle}" 
                     Height="100" Width="200" FontSize="23" Margin="70,0,0,0"
                     Command="{Binding Command}"/>
