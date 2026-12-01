@@ -20,7 +20,7 @@
                     Command="{Binding GoToButtonSettingsCommand}"/>
             <Button Content="パンフレットファイル" Style="{StaticResource CommonButtonStyle}" 
                     Height="100" Width="200" FontSize="23" Margin="70,0,0,0"
-                    Command="{Binding Command}"/>
+                    Command="{Binding GoToAramashiDocumentManagementCommand}"/>
         </StackPanel>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">

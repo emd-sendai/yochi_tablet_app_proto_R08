@@ -26,17 +26,17 @@ namespace WpfApp.Services
 
         public string DataDire => Path.Combine(AppResourcesRoot, "Data");
 
-        public string ButtonRoot => Path.Combine(DataDire, "ButtonSettings");
+        public string ButtonRoot => Path.Combine(DataDire, "ButtonSettings"); // 削除予定
 
-        public string AramashiButtonPath => Path.Combine(ButtonRoot, "aramashiButtons.json");
+        public string AramashiButtonPath => Path.Combine(ButtonRoot, "aramashiButtons.json"); // 削除予定
 
-        public string OthersButtonPath => Path.Combine(ButtonRoot, "othersButtons.json");
+        public string OthersButtonPath => Path.Combine(ButtonRoot, "othersButtons.json"); // 削除予定
 
-        public string WorksButtonPath => Path.Combine(ButtonRoot, "documentWorksButtons.json");
+        public string WorksButtonPath => Path.Combine(ButtonRoot, "documentWorksButtons.json"); // 削除予定
 
-        public string LandownerButtonPath => Path.Combine(ButtonRoot, "documentLandownerButtons.json");
+        public string LandownerButtonPath => Path.Combine(ButtonRoot, "documentLandownerButtons.json"); // 削除予定
 
-        public string SignatureDire => Path.Combine(DataDire, "Signature");
+        public string SignatureDire => Path.Combine(DataDire, "Signature"); // パス調整予定
 
 
         public string InitialDataDire => Path.Combine(AppResourcesRoot, "InitialData");
@@ -52,30 +52,35 @@ namespace WpfApp.Services
 
         public string DocumentResourcesRoot => Path.Combine(AppResourcesRoot, "DocumentResources");
 
-        public string AramashiPdfRoot => Path.Combine(DocumentResourcesRoot, "Aramashi");
+        public string AramashiPdfRoot => Path.Combine(DocumentResourcesRoot, "Aramashi"); // 名称変更予定
 
-        public string AramashiPdfDire => Path.Combine(AramashiPdfRoot, "Aramashi");
+        public string AramashiPdfDire => Path.Combine(AramashiPdfRoot, "Aramashi"); // 名称変更予定
 
-        public string OthersPdfDire => Path.Combine(AramashiPdfRoot, "Others");
+        public string OthersPdfDire => Path.Combine(AramashiPdfRoot, "Others"); // 名称変更予定
 
         /// <summary>
         /// 他画面のリンクから直接参照されているパス。
         /// </summary>
         private readonly HashSet<string> _linkedPathsInOtherView;
 
-        public string Others002PdfDire => Path.Combine(OthersPdfDire, "002");
+        public string Others002PdfDire => Path.Combine(OthersPdfDire, "002"); // 名称変更予定
 
-        public string Others003PdfDire => Path.Combine(OthersPdfDire, "003");
+        public string Others003PdfDire => Path.Combine(OthersPdfDire, "003"); // 名称変更予定
 
-        public string Others004PdfDire => Path.Combine(OthersPdfDire, "004");
+        public string Others004PdfDire => Path.Combine(OthersPdfDire, "004"); // 名称変更予定
 
-        public string Others005PdfDire => Path.Combine(OthersPdfDire, "005");
+        public string Others005PdfDire => Path.Combine(OthersPdfDire, "005"); // 名称変更予定
+
+        public string GetOthersDire(string formattedId)
+        {
+            return Path.Combine(OthersPdfDire, formattedId);
+        }
 
         public string DocumentRoot => Path.Combine(DocumentResourcesRoot, "Documents");
 
-        public string LandownersPdfDire => Path.Combine(DocumentRoot, "Landowners");
+        public string LandownersPdfDire => Path.Combine(DocumentRoot, "Landowners"); // 削除予定
 
-        public string WorksPdfDire => Path.Combine(DocumentRoot, "Works");
+        public string WorksPdfDire => Path.Combine(DocumentRoot, "Works"); // 削除予定
 
         public string GetWorkRootDire(string formattedWorkId)
         {

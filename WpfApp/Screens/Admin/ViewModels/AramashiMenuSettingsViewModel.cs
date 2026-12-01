@@ -42,6 +42,13 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         [RelayCommand]
+        private void GoToAramashiDocumentManagement()
+        {
+            var vm = new AramashiDocumentManagementViewModel(_nav, _dia, App.ButtonRepository);
+            _nav.Navigate(vm);
+        }
+
+        [RelayCommand]
         private void GoBack()
         {
             _nav.GoBack();

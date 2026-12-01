@@ -142,12 +142,12 @@ namespace WpfApp.Services
                 DisplaySettingsViewModel => new DisplaySettingsView(),
                 ScreenSelectViewModel => new ScreenSelectView(),
                 SubCategorySelectViewModel => new SubCategorySelectView(),
-                // 表示設定（ボタンの名称）
-                ButtonSettingsViewModel => new ButtonSettingsView(),
+
                 // 表示設定（PDF資料）
                 PdfDocumentSettingsViewModel => new PdfDocumentSettingsView(),
                 PdfDocumentManagementViewModel => new PdfDocumentManagementView(),
-                // 表示設定（動画）
+
+                // 表示設定（動画）未修整
                 VideoFileSettingsViewModel => new VideoFileSettingsView(),
                 VideoChapterSettingsViewModel => new VideoChapterSettingsView(),
 
@@ -156,25 +156,33 @@ namespace WpfApp.Services
 
                 // 補償のあらまし設定
                 AramashiMenuSettingsViewModel => new AramashiMenuSettingsView(),
+                // 補償のあらまし設定 - パンフレットファイル設定
+                AramashiDocumentManagementViewModel => new AramashiDocumentManagementView(),
 
                 // 各種資料設定
                 DocumentMenuSettingsViewModel => new DocumentMenuSettingsView(),
-                // 各種資料設定 - 資料設定
+                // 各種資料設定 - 資料ファイル設定
                 DocumentManagementViewModel => new DocumentManagementView(),
-                // 各種資料設定 - 資料設定 - 事業全般資料
+                // 各種資料設定 - 資料ファイル設定 - 事業全般資料
                 WorkDocumentManagementViewModel => new WorkDocumentManagementView(),
-                // 各種資料設定 - 資料設定 - 地権者個別資料
+                // 各種資料設定 - 資料ファイル設定 - 地権者個別資料
                 LandownerDocumentManagementViewModel => new LandownerDocumentManagementView(),
 
-                // ファイル管理画面（共通画面）
+                // 共通画面（補償のあらまし設定、各種資料設定）
+                // ボタンの名称設定画面
+                ButtonSettingsViewModel => new ButtonSettingsView(),
+                // ファイル管理画面
                 FileManagementViewModel => new FileManagementView(),
 
                 // 事業情報管理
                 WorkManagementViewModel => new WorkManagementView(),
+
                 // 地権者情報管理
                 LandownerManagementViewModel => new LandownerManagementView(),
+
                 // 事業実績管理
                 WorkLandownerManagementViewModel => new WorkLandownerManagementView(),
+
                 // 管理者パスワード
                 AdminPasswordSettingsViewModel => new AdminPasswordSettingsView(),
 

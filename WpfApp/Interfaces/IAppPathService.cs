@@ -35,6 +35,9 @@
         string Others003PdfDire { get; }
         string Others004PdfDire { get; }
         string Others005PdfDire { get; }
+
+        string GetOthersDire(string formattedId);
+
         string DocumentRoot { get; }
         string LandownersPdfDire { get; }
         string WorksPdfDire { get; }

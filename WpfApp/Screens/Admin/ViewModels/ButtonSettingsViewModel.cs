@@ -44,7 +44,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private List<ButtonTypeData> buttonTypes = new();
 
         /// <summary>
-        /// 選択されたボタン種別（nullの場合は未選択状態を表す）
+        /// 選択中のボタン種別（nullの場合は未選択状態を表す）
         /// </summary>
         [ObservableProperty]
         private ButtonTypeData? selectedButtonType;
@@ -56,7 +56,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private ObservableCollection<ButtonData> buttons = new();
 
         /// <summary>
-        /// 選択されたボタンデータ（nullの場合は未選択状態を表す）
+        /// 選択中のボタンデータ（nullの場合は未選択状態を表す）
         /// </summary>
         [ObservableProperty]
         private ButtonData? selectedButton;
@@ -87,6 +87,8 @@ namespace WpfApp.Screens.Admin.ViewModels
 
         private void SetButtonTypes()
         {
+            ButtonTypes.Clear();
+
             if (_category == ButtonTypeCategory.Aramashi)
             {
                 ButtonTypes.Add(createButtonTypeData(1, "用地補償の手順"));
@@ -119,11 +121,12 @@ namespace WpfApp.Screens.Admin.ViewModels
 
             var list = await _buttonRepos.GetButtonsAsync(SelectedButtonType.Type);
             Buttons = new ObservableCollection<ButtonData>(list);
+            SelectedButton = null;
         }
 
         /// <summary>
-        /// 選択されたボタンデータを渡してボタンの名称編集画面を開く。
-        /// ボタンの名称編集画面から返ってきた入力値をボタンの名称として保存する。
+        /// 選択中のボタンのコンテント文字列をボタンの名称編集画面に渡す。
+        /// ボタンの名称編集画面から返ってきた入力値を登録する。
         /// </summary>
         /// <returns></returns>
         [RelayCommand]

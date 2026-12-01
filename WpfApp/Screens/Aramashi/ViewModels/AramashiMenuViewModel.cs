@@ -203,7 +203,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         }
 
         /// <summary>
-        /// PDF資料選択画面で補償のあらましのPDF資料を表示する。
+        /// 資料選択画面で用地補償の手順のパンフレットファイルを表示する。
         /// </summary>
         [RelayCommand]
         private void OpenDocuments()
