@@ -21,66 +21,39 @@ namespace WpfApp.Services
         //public string AppResourcesRoot => AppDomain.CurrentDomain.BaseDirectory;
 
         public string DatabaseDire => Path.Combine(AppResourcesRoot, "Database");
-
         public string DatabasePath => Path.Combine(DatabaseDire, "YouchiNego.db");
 
         public string DataDire => Path.Combine(AppResourcesRoot, "Data");
-
-        public string ButtonRoot => Path.Combine(DataDire, "ButtonSettings"); // 削除予定
-
-        public string AramashiButtonPath => Path.Combine(ButtonRoot, "aramashiButtons.json"); // 削除予定
-
-        public string OthersButtonPath => Path.Combine(ButtonRoot, "othersButtons.json"); // 削除予定
-
-        public string WorksButtonPath => Path.Combine(ButtonRoot, "documentWorksButtons.json"); // 削除予定
-
-        public string LandownerButtonPath => Path.Combine(ButtonRoot, "documentLandownerButtons.json"); // 削除予定
-
-        public string SignatureDire => Path.Combine(DataDire, "Signature"); // パス調整予定
-
-
-        public string InitialDataDire => Path.Combine(AppResourcesRoot, "InitialData");
-
-        public string WorksPath => Path.Combine(InitialDataDire, "Works.json");
-
-        public string LandownersPath => Path.Combine(InitialDataDire, "Landowners.json");
-
-        public string WorkLandownersPath => Path.Combine(InitialDataDire, "WorkLandowners.json");
-
-        public string ButtonsPath => Path.Combine(InitialDataDire, "Buttons.json");
+        public string SignatureDire => Path.Combine(DataDire, "Signature"); // 地権者ごとに保存可能とする場合、パス調整予定
 
 
         public string DocumentResourcesRoot => Path.Combine(AppResourcesRoot, "DocumentResources");
 
-        public string AramashiPdfRoot => Path.Combine(DocumentResourcesRoot, "Aramashi"); // 名称変更予定
+        public string AramashiDocumentRoot => Path.Combine(DocumentResourcesRoot, "Aramashi");
 
-        public string AramashiPdfDire => Path.Combine(AramashiPdfRoot, "Aramashi"); // 名称変更予定
+        public string AramashiDocumentDire => Path.Combine(AramashiDocumentRoot, "Aramashi");
 
-        public string OthersPdfDire => Path.Combine(AramashiPdfRoot, "Others"); // 名称変更予定
+        public string OthersDocumentDire => Path.Combine(AramashiDocumentRoot, "Others");
 
         /// <summary>
         /// 他画面のリンクから直接参照されているパス。
         /// </summary>
         private readonly HashSet<string> _linkedPathsInOtherView;
 
-        public string Others002PdfDire => Path.Combine(OthersPdfDire, "002"); // 名称変更予定
+        public string Others002DocumentDire => Path.Combine(OthersDocumentDire, "002");
 
-        public string Others003PdfDire => Path.Combine(OthersPdfDire, "003"); // 名称変更予定
+        public string Others003DocumentDire => Path.Combine(OthersDocumentDire, "003");
 
-        public string Others004PdfDire => Path.Combine(OthersPdfDire, "004"); // 名称変更予定
+        public string Others004DocumentDire => Path.Combine(OthersDocumentDire, "004");
 
-        public string Others005PdfDire => Path.Combine(OthersPdfDire, "005"); // 名称変更予定
+        public string Others005DocumentDire => Path.Combine(OthersDocumentDire, "005");
 
-        public string GetOthersDire(string formattedId)
+        public string GetOthersDocumentDire(string formattedId)
         {
-            return Path.Combine(OthersPdfDire, formattedId);
+            return Path.Combine(OthersDocumentDire, formattedId);
         }
 
         public string DocumentRoot => Path.Combine(DocumentResourcesRoot, "Documents");
-
-        public string LandownersPdfDire => Path.Combine(DocumentRoot, "Landowners"); // 削除予定
-
-        public string WorksPdfDire => Path.Combine(DocumentRoot, "Works"); // 削除予定
 
         public string GetWorkRootDire(string formattedWorkId)
         {
@@ -159,10 +132,10 @@ namespace WpfApp.Services
         {
             return new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                NormalizePath(Path.Combine(Others003PdfDire, "国土交通省の公共用地の取得に伴う損失補償基準.pdf")),
-                NormalizePath(Path.Combine(Others003PdfDire, "国土交通省の公共用地の取得に伴う損失補償基準の運用方針.pdf")),
-                NormalizePath(Path.Combine(Others003PdfDire, "国土交通省損失補償取扱要領.pdf")),
-                NormalizePath(Path.Combine(Others004PdfDire, "所有者の所在の把握が難しい土地に関する探索・利活用のためのガイドライン.pdf")),
+                NormalizePath(Path.Combine(Others003DocumentDire, "国土交通省の公共用地の取得に伴う損失補償基準.pdf")),
+                NormalizePath(Path.Combine(Others003DocumentDire, "国土交通省の公共用地の取得に伴う損失補償基準の運用方針.pdf")),
+                NormalizePath(Path.Combine(Others003DocumentDire, "国土交通省損失補償取扱要領.pdf")),
+                NormalizePath(Path.Combine(Others004DocumentDire, "所有者の所在の把握が難しい土地に関する探索・利活用のためのガイドライン.pdf")),
             };
         }
 

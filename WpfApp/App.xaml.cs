@@ -33,6 +33,20 @@ namespace WpfApp
             // LoggingServiceの生成
             loggingService = new LoggingService();
 
+            // ResourceInitializeServiceの作成
+            var initializer = new ResourceInitializeService();
+            try
+            {
+                // LocalAppDataに必須ファイルが存在しない場合、ProgramFilesから初期ファイルをコピーする（DBファイル含む）
+                initializer.EnsureRequiredResources();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[ERROR] 必須ファイルのコピー時にエラーが発生しました");
+                // ログファイルを作成する
+                loggingService.LogError(ex);
+            }
+
             // DatabaseServiceの生成
             DatabaseService = new DatabaseService();
             
@@ -46,29 +60,17 @@ namespace WpfApp
             // DatabaseInitializeServiceの生成
             DatabaseInitializeService = new DatabaseInitializeService(DatabaseService, WorkRepository, LandownerRepository, 
                 WorkLandownerRepository, AdminPasswordRepository, ButtonRepository);
+
             try
             {
-                // LocalAppDataにデータベースが存在しない場合、生成する（サンプルデータ含む）
+                // LocalAppDataにDBファイルが存在しない場合、初期ファイルを生成する
+                // LocalAppDataにDBファイルが存在する場合、各テーブルに必須レコードが存在しなければ作成する
                 await DatabaseInitializeService.InitializeAsync();
 
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"[ERROR] データベースの初期化時にエラーが発生しました");
-                // ログファイルを作成する
-                loggingService.LogError(ex);
-            }
-
-
-            var initializer = new ResourceInitializeService();
-            try
-            {
-                // LocalAppDataに必須ファイルが存在しない場合、ProgramFilesから初期ファイルをコピーする
-                initializer.EnsureRequiredResources();
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"[ERROR] 必須ファイルのコピー時にエラーが発生しました");
                 // ログファイルを作成する
                 loggingService.LogError(ex);
             }

@@ -15,21 +15,14 @@ namespace WpfApp.Services
 
         public string DataDire => Path.Combine(Root, "Data");
 
-        public string ButtonRoot => Path.Combine(DataDire, "ButtonSettings");
+        public string DatabaseDire => Path.Combine(Root, "Database");
+        public string DatabasePath => Path.Combine(DatabaseDire, "YouchiNego.db");
 
-        public string AramashiButtonPath => Path.Combine(ButtonRoot, "aramashiButtons.json");
-
-        public string OthersButtonPath => Path.Combine(ButtonRoot, "othersButtons.json");
-
-        public string WorksButtonPath => Path.Combine(ButtonRoot, "documentWorksButtons.json");
-
-        public string LandownerButtonPath => Path.Combine(ButtonRoot, "documentLandownerButtons.json");
-
-        public string SignatureDire => Path.Combine(DataDire, "Signature");
-
-        public string LandownersPath => Path.Combine(DataDire, "landowners.json");
-
-        public string AdminSettings => Path.Combine(DataDire, "adminSettings.json");
+        public string InitialDataDire => Path.Combine(Root, "InitialData");
+        public string ButtonsInitialDataPath => Path.Combine(InitialDataDire, "Buttons.json");
+        public string WorksInitialDataPath => Path.Combine(InitialDataDire, "Works.json");
+        public string LandownersInitialDataPath => Path.Combine(InitialDataDire, "Landowners.json");
+        public string WorkLandownersInitialDataPath => Path.Combine(InitialDataDire, "WorkLandowners.json");
 
 
         public string DocumentResourcesRoot => Path.Combine(Root, "DocumentResources");

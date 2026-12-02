@@ -1330,7 +1330,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
                 return;
             }
 
-            var direPath = Path.Combine(_path.OthersPdfDire, folderName);
+            var direPath = Path.Combine(_path.OthersDocumentDire, folderName);
             var list = _file.GetFiles(direPath);
 
             if (list.Count <= 0)
@@ -1400,7 +1400,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         private void OpenOthers003Document(string fileName)
         {
             // パスを生成する
-            var path = Path.Combine(_path.Others003PdfDire, fileName);
+            var path = Path.Combine(_path.Others003DocumentDire, fileName);
             OpenOthersDocument(path);
         }
 
@@ -1412,7 +1412,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         private void OpenOthers004Document(string fileName)
         {
             // パスを生成する
-            var path = Path.Combine(_path.Others004PdfDire, fileName);
+            var path = Path.Combine(_path.Others004DocumentDire, fileName);
             OpenOthersDocument(path);
         }
 

@@ -128,11 +128,11 @@ namespace WpfApp.Screens.Admin.ViewModels
 
             if (SelectedCategory.Category == AramashiCategory.Aramashi)
             {
-                direPath = _path.AramashiPdfDire;
+                direPath = _path.AramashiDocumentDire;
             }
             else if (SelectedCategory.Category == AramashiCategory.Others)
             {
-                direPath = _path.GetOthersDire(SelectedDocument.FormattedId);
+                direPath = _path.GetOthersDocumentDire(SelectedDocument.FormattedId);
             }
             else
             {

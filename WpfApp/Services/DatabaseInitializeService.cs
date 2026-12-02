@@ -80,6 +80,7 @@ namespace WpfApp.Services
             """;
 
         private readonly IAppPathService _path;
+        private readonly IResourcePathService _resourcePath;
         private readonly PasswordService _password;
         private readonly DatabaseService _database;
         private readonly IWorkRepository _workRepos;
@@ -99,12 +100,13 @@ namespace WpfApp.Services
             _adminPasswordRepos = adminPasswordRepository;
             _buttonRepos = buttonRepository;
             _path = new AppPathService();
+            _resourcePath = new ResourcePathService();
             _password = new PasswordService();
-
         }
 
         public async Task InitializeAsync()
         {
+            // データベースディレクトリが存在しない場合作成する
             Directory.CreateDirectory(_path.DatabaseDire);
 
             await using var connection = await _database.CreateConnectionAsync();
@@ -117,7 +119,7 @@ namespace WpfApp.Services
             bool worklandownersTableExits = await TableExistsAsync(connection, "WorkLandowners");
             Debug.WriteLine($"[DEBUG] worklandownersTableExits : {worklandownersTableExits}");
 
-            // テーブルを作成
+            // 各テーブルが存在しなければ作成する
             await CreateTables(connection, CreateWorksTable);
             await CreateTables(connection, CreateLandownersTable);
             await CreateTables(connection, CreateWorkLandownersTable);
@@ -141,7 +143,7 @@ namespace WpfApp.Services
             if (!worksTableExists && !landownersTableExists && !worklandownersTableExits)
             {
                 bool hasEnoughData = false;
-                // 事業が5件以上かつ地権者が10件以上作成された場合
+                // 事業が5件以上かつ地権者が10件以上作成された（サンプルデータが正常に作成された）場合
                 if (worksCnt >= 5 && landownersCnt >= 10)
                 {
                     hasEnoughData = true;
@@ -151,14 +153,14 @@ namespace WpfApp.Services
 
             bool adminPasswordDataExits = await _adminPasswordRepos.ExistsAsync();
             Debug.WriteLine($"[DEBUG] adminPasswordDataExits : {adminPasswordDataExits}");
-            // 管理パスワードテーブルにデータが存在しない場合
+            // 管理パスワードテーブルにデータが存在しない（必須レコードが存在しない）場合
             if (!adminPasswordDataExits)
             {
                 await InsertAdminPasswordInitialDataAsync();
             }
 
             int bottonCount = await _buttonRepos.CountAsync();
-            // ボタンテーブルにデータが不足している場合
+            // ボタンテーブルにデータが不足している（必須レコードが存在しない）場合
             if (bottonCount != 31)
             {
                 await InsertButtonsInitialDataAsync();
@@ -206,7 +208,7 @@ namespace WpfApp.Services
 
         private List<WorkData> LoadWorksSampleDataFromJson()
         {
-            var path = _path.WorksPath;
+            var path = _resourcePath.WorksInitialDataPath;
             // 仮データ（JSONファイルからデータを取得できなかった時用）
             List<WorkData> ret = new()
             {
@@ -258,7 +260,7 @@ namespace WpfApp.Services
 
         private List<LandownerData> LoadLandownersSampleDataFromJson()
         {
-            var path = _path.LandownersPath;
+            var path = _resourcePath.LandownersInitialDataPath;
             // 仮データ（JSONファイルからデータを取得できなかった時用）
             List<LandownerData> ret = new()
             {
@@ -310,7 +312,7 @@ namespace WpfApp.Services
 
         private List<WorkLandownerData> LoadWorkLandownersSampleDataFromJson(bool hasEnoughData)
         {
-            var path = _path.WorkLandownersPath;
+            var path = _resourcePath.WorkLandownersInitialDataPath;
             // 仮データ（JSONファイルからデータを取得できなかった時用）
             List<WorkLandownerData> ret = new()
             {
@@ -389,7 +391,7 @@ namespace WpfApp.Services
 
         private List<ButtonData> LoadButtonsInitialDataFromJson()
         {
-            var path = _path.ButtonsPath;
+            var path = _resourcePath.ButtonsInitialDataPath;
             List<ButtonData> ret = new ();
 
             try

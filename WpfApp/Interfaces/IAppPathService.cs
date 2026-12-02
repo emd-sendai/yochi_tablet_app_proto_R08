@@ -14,33 +14,20 @@
         string DatabasePath { get; }
 
         string DataDire {  get; }
-        string ButtonRoot { get; }
-        string AramashiButtonPath { get; }
-        string OthersButtonPath { get; }
-        string WorksButtonPath { get; }
-        string LandownerButtonPath { get; }
         string SignatureDire { get; }
 
-        string InitialDataDire { get; }
-        string WorksPath { get; }
-        string LandownersPath { get; }
-        string WorkLandownersPath { get; }
-        string ButtonsPath { get; }
-
         string DocumentResourcesRoot { get; }
-        string AramashiPdfRoot { get; }
-        string AramashiPdfDire { get; }
-        string OthersPdfDire { get; }
-        string Others002PdfDire { get; }
-        string Others003PdfDire { get; }
-        string Others004PdfDire { get; }
-        string Others005PdfDire { get; }
+        string AramashiDocumentRoot { get; }
+        string AramashiDocumentDire { get; }
+        string OthersDocumentDire { get; }
+        string Others002DocumentDire { get; }
+        string Others003DocumentDire { get; }
+        string Others004DocumentDire { get; }
+        string Others005DocumentDire { get; }
 
-        string GetOthersDire(string formattedId);
+        string GetOthersDocumentDire(string formattedId);
 
         string DocumentRoot { get; }
-        string LandownersPdfDire { get; }
-        string WorksPdfDire { get; }
 
         string GetWorkRootDire(string formattedWorkId);
         string GetWorkDocumentDire(string formattedWorkId, string buttonFolderName);

@@ -208,7 +208,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         [RelayCommand]
         private void OpenDocuments()
         {
-            var direPath = _path.AramashiPdfDire;
+            var direPath = _path.AramashiDocumentDire;
             var list = _file.GetFiles(direPath);
 
             // PDF資料が存在しない場合

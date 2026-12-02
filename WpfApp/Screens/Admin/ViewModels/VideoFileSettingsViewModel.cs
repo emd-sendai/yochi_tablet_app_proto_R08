@@ -116,6 +116,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private List<ButtonConfig> LoadAramashiButtonFromJson()
         {
             var buttons = new List<ButtonConfig>();
+            /*
             try
             {
                 string path = _path.AramashiButtonPath;
@@ -141,7 +142,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             {
                 Debug.WriteLine($"[DEBUG] ボタンデータを読み込むことができません: {ex}");
             }
-
+            */
             return buttons;
         }
 
@@ -152,6 +153,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private List<ButtonConfig> LoadOthersButtonFromJson()
         {
             var buttons = new List<ButtonConfig>();
+            /*
             try
             {
                 string path = _path.OthersButtonPath;
@@ -177,7 +179,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             {
                 Debug.WriteLine($"[DEBUG] ボタンデータを読み込むことができません: {ex}");
             }
-
+            */
             return buttons;
         }
 
@@ -193,6 +195,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void Change()
         {
+            /*
             // 編集対象の項目が未選択の場合
             if (SelectedVideoData == null)
             {
@@ -241,7 +244,7 @@ namespace WpfApp.Screens.Admin.ViewModels
                 _log.LogError(ex);
                 _message.ShowConfirm("ファイルを上書きできません。\n管理者へお問い合わせください。");
             }
-
+            */
         }
 
         /// <summary>

@@ -8,13 +8,15 @@
         string Root { get; }
 
         string DataDire { get; }
-        string ButtonRoot { get; }
-        string AramashiButtonPath { get; }
-        string OthersButtonPath { get; }
-        string WorksButtonPath { get; }
-        string LandownerButtonPath { get; }
-        string SignatureDire { get; }
-        string LandownersPath { get; }
+
+        string DatabaseDire { get; }
+        string DatabasePath { get; }
+
+        string InitialDataDire { get; }
+        string ButtonsInitialDataPath { get; }
+        string WorksInitialDataPath { get; }
+        string LandownersInitialDataPath { get; }
+        string WorkLandownersInitialDataPath { get; }
 
         string DocumentResourcesRoot { get; }
         string AramashiPdfRoot { get; }

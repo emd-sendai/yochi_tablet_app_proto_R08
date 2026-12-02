@@ -59,17 +59,13 @@ namespace WpfApp.Services
         /// </summary>
         public void EnsureRequiredResources()
         {
-            // 地権者ユーザデータファイル
-            CopyFileIfNotExists(_sourcePath.LandownersPath, _path.DataDire, _path.LandownersPath);
-
-            // ボタン表示設定ファイル
-            CopyDirectoryIfNotExists(_sourcePath.ButtonRoot, _path.ButtonRoot);
-
+            // データベースファイル
+            CopyFileIfNotExists(_sourcePath.DatabasePath, _path.DatabaseDire, _path.DatabasePath);
             // リンクから直接参照されるPDFファイル
             // 補償のあらまし - その他3
-            CopyDirectoryIfNotExists(_sourcePath.Others003PdfDire, _path.Others003PdfDire);
+            CopyDirectoryIfNotExists(_sourcePath.Others003PdfDire, _path.Others003DocumentDire);
             // 補償のあらまし - その他4
-            CopyDirectoryIfNotExists(_sourcePath.Others004PdfDire, _path.Others004PdfDire);
+            CopyDirectoryIfNotExists(_sourcePath.Others004PdfDire, _path.Others004DocumentDire);
 
             // 動画関連ファイル（動画編集機能実装後はチャプターファイルのみとする）
             CopyDirectoryIfNotExists(_sourcePath.MediaResourcesRoot, _path.MediaResourcesRoot);
@@ -104,7 +100,7 @@ namespace WpfApp.Services
         {
             if (!Directory.Exists(_path.AppRoot))
             {
-                _message.ShowConfirm("既にデータが初期化されています。");
+                _message.ShowMessage("既にデータが初期化されています。");
                 return;
             }
 
@@ -117,6 +113,7 @@ namespace WpfApp.Services
                 Debug.WriteLine($"[ERROR] アプリ内のファイルが使用中か読み取り専用のためディレクトリを削除できません");
                 Debug.WriteLine($"[ERROR] {ex}");
                 _log.LogError(ex);
+                _message.ShowMessage("アプリ内のファイルが使用中か読み取り専用のためデータを初期化できません。");
                 throw;
             }
             catch (UnauthorizedAccessException ex)
@@ -124,13 +121,15 @@ namespace WpfApp.Services
                 Debug.WriteLine($"[ERROR] アクセス権が不足しているためディレクトリを削除できません");
                 Debug.WriteLine($"[ERROR] {ex}");
                 _log.LogError(ex);
+                _message.ShowMessage("ファイルやフォルダへのアクセス権が不足しているためデータを初期化できません。");
                 throw;
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"[ERROR] ディレクトリを削除できません");
+                Debug.WriteLine($"[ERROR] ディレクトリを削除できませんでした");
                 Debug.WriteLine($"[ERROR] {ex}");
                 _log.LogError(ex);
+                _message.ShowMessage("データを初期化できませんでした。");
                 throw;
             }
         }
