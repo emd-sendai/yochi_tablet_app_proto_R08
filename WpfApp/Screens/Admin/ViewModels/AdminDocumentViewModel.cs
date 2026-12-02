@@ -34,7 +34,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             _dia = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
             _message = new MessageDialogService();
 
-            Title = "管理資料";
+            Title = "管理資料（準備中）";
         }
 
         [RelayCommand]
