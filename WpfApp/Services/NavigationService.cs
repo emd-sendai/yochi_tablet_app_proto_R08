@@ -48,16 +48,32 @@ namespace WpfApp.Services
             if (_contentControl.Content is UserControl currentView &&
                 currentView.DataContext != null)
             {
-                // _historyに記録
+                // _historyに記録する
                 _history.Push(currentView.DataContext);
 
                 // PresentationViewerViewModelから別のViewModelを表示する場合
                 if (currentView.DataContext is PresentationViewerViewModel
                     && viewModel is not PresentationViewerViewModel )
                 {
-                    // リンクテキストからの遷移記録を初期化
+                    // リンクテキストからの遷移記録を初期化する
                     _presentationPageStates.Clear();
                 }
+
+                // MenuViewModelからAdminMenuViewModelを表示する場合
+                if (currentView.DataContext is MenuViewModel && viewModel is AdminMenuViewModel)
+                {
+                    // _historyを初期化する
+                    _history.Clear();
+                }
+
+                // メイン機能以外（管理機能）からメインメニューを表示する場合
+                if (currentView.DataContext is not AramashiMenuViewModel && currentView.DataContext is not PresentationViewerViewModel
+                    && currentView.DataContext is not DocumentMenuViewModel && viewModel is MenuViewModel)
+                {
+                    // _historyを初期化する
+                    _history.Clear();
+                }
+
                 // 表示を切り替える
                 ShowView(currentView.DataContext, viewModel);
             }
@@ -175,6 +191,9 @@ namespace WpfApp.Services
 
                 // 管理者パスワード
                 AdminPasswordSettingsViewModel => new AdminPasswordSettingsView(),
+
+                // データ初期化
+                DataInitializationViewModel => new DataInitializationView(),
 
                 _ => throw new ArgumentException("Unknown ViewModel"),
             };

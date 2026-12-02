@@ -143,5 +143,15 @@ namespace WpfApp.Screens.Admin.ViewModels
             var vm = new AdminPasswordSettingsViewModel(_nav, _dia, App.AdminPasswordRepository);
             _nav.Navigate(vm);
         }
+
+        /// <summary>
+        /// データ初期化画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToDataInitialization()
+        {
+            var vm = new DataInitializationViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
     }
 }

@@ -1,6 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System.IO;
 using System.Windows;
 using WpfApp.Common.ViewModels;
 using WpfApp.Common.Views;
@@ -51,43 +50,6 @@ namespace WpfApp.Screens.Menu.ViewModels
 
             Title = "用地交渉試作品アプリ(試作品)";
             Subtitle = "R8.12 ver.";
-        }
-
-        /// <summary>
-        /// アプリ全体のデータを初期化してアプリを終了する。（管理メニューに機能以降予定）
-        /// </summary>
-        [RelayCommand]
-        private void CleanupAppData()
-        {
-            // 確認ダイアログを表示
-            if (!_message.ShowConfirm("データを初期化します。よろしいですか？\n※初期化完了後アプリケーションは自動で終了します。"))
-            {
-                return;
-            }
-
-            try
-            {
-                _initializer.CleanupResources();
-            }
-            catch (IOException)
-            {
-                _message.ShowMessage("アプリで使用中のファイルまたは他のアプリで開いているファイルがあります。" +
-                    "\nファイルを閉じてから、もう一度お試しください。");
-                return;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                _message.ShowMessage("アクセス権が不足しているため、ファイルを削除できません。");
-                return;
-            }
-            catch (Exception)
-            {
-                _message.ShowMessage("ファイルを削除できません。\n管理者へお問い合わせください。");
-                return;
-            }
-
-            _shutdownService.Cleanup();
-            Application.Current.Shutdown();
         }
 
         /// <summary>

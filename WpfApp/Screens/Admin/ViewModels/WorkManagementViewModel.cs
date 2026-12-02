@@ -24,7 +24,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly IFileService _file;
         private readonly IWorkRepository _workRepos;
 
-        public Type HeaderType => typeof(HeaderType001View);
+        public Type HeaderType => typeof(HeaderType004View);
         public Type SidebarType => typeof(SidebarType003View);
 
         [ObservableProperty]
@@ -235,6 +235,12 @@ namespace WpfApp.Screens.Admin.ViewModels
             }
         }
 
+        [RelayCommand]
+        private void GoBack()
+        {
+            _nav.GoBack();
+        }
+
         /// <summary>
         /// 管理メニュー画面に遷移する。
         /// </summary>
@@ -322,6 +328,16 @@ namespace WpfApp.Screens.Admin.ViewModels
         private void GoToAdminPasswordSettings()
         {
             var vm = new AdminPasswordSettingsViewModel(_nav, _dia, App.AdminPasswordRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// データ初期化画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToDataInitialization()
+        {
+            var vm = new DataInitializationViewModel(_nav, _dia);
             _nav.Navigate(vm);
         }
     }

@@ -98,7 +98,7 @@ namespace WpfApp.Services
         /// </summary>
         public void CleanupResources()
         {
-            if (!Directory.Exists(_path.AppRoot))
+            if (!Directory.Exists(_path.AppRoot) && !Directory.Exists(_path.LogsDire))
             {
                 _message.ShowMessage("既にデータが初期化されています。");
                 return;
@@ -106,7 +106,14 @@ namespace WpfApp.Services
 
             try
             {
-                Directory.Delete(_path.AppRoot, true);
+                if (Directory.Exists(_path.AppRoot))
+                {
+                    Directory.Delete(_path.AppRoot, true);
+                }
+                if (Directory.Exists(_path.LogsDire))
+                {
+                    Directory.Delete(_path.LogsDire, true);
+                }
             }
             catch (IOException ex)
             {

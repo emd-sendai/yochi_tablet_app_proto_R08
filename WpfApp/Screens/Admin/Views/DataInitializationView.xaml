@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="WpfApp.Screens.Admin.Views.DataInitializationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WpfApp.Screens.Admin.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+    
+    <Grid VerticalAlignment="Top" Margin="20" Width="700">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="0" Orientation="Vertical">
+            <TextBlock FontSize="22" Text="【全データ削除】" Foreground="#D32F2F" FontWeight="Bold"/>
+            <TextBlock FontSize="18">
+                <Run Text="　アンインストール前に必ず行ってください。" Foreground="#D32F2F" FontWeight="SemiBold"/>
+                <Run Text="削除完了後、アプリは自動終了します。" />
+                <LineBreak/>
+                <Run Text="　削除後にアプリを起動した場合は、再度全データ削除を行ってください。"/>
+            </TextBlock>
+            <Button Content="全データ削除"  FontSize="20" Width="250" Height="60" Margin="0,20,0,80"
+                    Style="{StaticResource ImportantButtonStyle}"
+                    Command="{Binding CleanupAllAppDataCommand}"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Vertical">
+            <TextBlock FontSize="20" Text="【データ初期化】　※準備中" Foreground="#3F51B5" FontWeight="Bold"/>
+            <TextBlock FontSize="18">
+                <Run Text="　以下のデータをすべて初期状態（インストール直後の状態）に戻します。" />
+                <LineBreak/>
+                <Run Text="　　・メイン機能表示設定"/>
+                <LineBreak/>
+                <Run Text="　　・事業・地権者情報設定"/>
+                <LineBreak/>
+                <Run Text="　　・管理者パスワード設定"/>
+            </TextBlock>
+            <Button Content="データ初期化"  FontSize="20" Width="200" Height="60" Margin="0,20"
+                    Style="{StaticResource CommonButtonStyle}"
+                    Command="{Binding InitializeAppDataCommand}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

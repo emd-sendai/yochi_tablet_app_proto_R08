@@ -19,7 +19,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly IDialogService _dia;
         private readonly IMessageDialogService _message;
 
-        public Type HeaderType => typeof(HeaderType001View);
+        public Type HeaderType => typeof(HeaderType004View);
         public Type SidebarType => typeof(SidebarType003View);
 
         [ObservableProperty]
@@ -35,6 +35,12 @@ namespace WpfApp.Screens.Admin.ViewModels
             _message = new MessageDialogService();
 
             Title = "管理資料";
+        }
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _nav.GoBack();
         }
 
         /// <summary>
@@ -124,6 +130,16 @@ namespace WpfApp.Screens.Admin.ViewModels
         private void GoToAdminPasswordSettings()
         {
             var vm = new AdminPasswordSettingsViewModel(_nav, _dia, App.AdminPasswordRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// データ初期化画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToDataInitialization()
+        {
+            var vm = new DataInitializationViewModel(_nav, _dia);
             _nav.Navigate(vm);
         }
 

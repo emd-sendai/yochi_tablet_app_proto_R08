@@ -197,6 +197,20 @@
                 </Style.Triggers>
             </Style>
 
+            <!-- 補償のあらまし手順ボタン様式 -->
+            <Style x:Key="ImportantButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Background" Value="#D32F2F" />
+                <Setter Property="BorderBrush" Value="#D32F2F" />
+                <Setter Property="Foreground" Value="#FEFEFEFE" />
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#FEFEFEFE" />
+                        <Setter Property="BorderBrush" Value="#D32F2F" />
+                        <Setter Property="Foreground" Value="#D32F2F" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
             <!-- サイドバー内部配置用ボタン様式 -->
             <Style x:Key="SidebarButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
                 <Setter Property="VerticalAlignment" Value="Center"/>
