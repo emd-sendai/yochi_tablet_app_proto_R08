@@ -33,11 +33,10 @@
 				<Directory Id="AppProductFolder" Name="YouchiNego">
 					<!-- AppResources フォルダ -->
 					<Directory Id="AppResourcesFolder" Name="AppResources">
-						
-						<!-- Data フォルダ (サブフォルダ含む)-->
-						<Directory Id="DataFolder" Name="Data">
-							<Directory Id="ButtonSettingsFolder" Name="ButtonSettings"/>
-						</Directory>
+						<!-- Data フォルダ -->
+						<Directory Id="DataFolder" Name="Data"/>
+						<!-- Database フォルダ -->
+						<Directory Id="DatabaseFolder" Name="Database"/>
 						<!-- DocumentResources フォルダ (サブフォルダ含む)-->
 						<Directory Id="DocumentResourcesFolder" Name="DocumentResources">
 							<Directory Id="DRAramashiFolder" Name="Aramashi">
@@ -49,21 +48,23 @@
 								</Directory>
 							</Directory>
 							<Directory Id="DRDocumentsFolder" Name="Documents">
-								<Directory Id="DRDLandownersFolder" Name="Landowners">
-									<Directory Id="DRDL001Folder" Name="001">
-										<Directory Id="DRDL001D01Folder" Name="Document01"/>
-										<Directory Id="DRDL001D02Folder" Name="Document02"/>
-										<Directory Id="DRDL001D04Folder" Name="Document04"/>
-										<Directory Id="DRDL001D05Folder" Name="Document05"/>
-										<Directory Id="DRDL001D06Folder" Name="Document06"/>
-										<Directory Id="DRDL001D07Folder" Name="Document07"/>
+								<Directory Id="DRD000001Folder" Name="000001">
+									<Directory Id="DRD1LandownersFolder" Name="Landowners">
+										<Directory Id="DRD1L000001Folder" Name="000001">
+											<Directory Id="DRD1L1D01Folder" Name="Document01"/>
+											<Directory Id="DRD1L1D02Folder" Name="Document02"/>
+											<Directory Id="DRD1L1D04Folder" Name="Document04"/>
+											<Directory Id="DRD1L1D05Folder" Name="Document05"/>
+											<Directory Id="DRD1L1D06Folder" Name="Document06"/>
+											<Directory Id="DRD1L1D07Folder" Name="Document07"/>
+										</Directory>
 									</Directory>
-								</Directory>
-								<Directory Id="DRDWorksFolder" Name="Works">
-									<Directory Id="DRDWD1Folder" Name="Document01"/>
-									<Directory Id="DRDWD2Folder" Name="Document02"/>
-									<Directory Id="DRDWD3Folder" Name="Document03"/>
-									<Directory Id="DRDWD5Folder" Name="Document05"/>
+									<Directory Id="DRD1WorksFolder" Name="Works">
+										<Directory Id="DRD1WD1Folder" Name="Document01"/>
+										<Directory Id="DRD1WD2Folder" Name="Document02"/>
+										<Directory Id="DRD1WD3Folder" Name="Document03"/>
+										<Directory Id="DRD1WD5Folder" Name="Document05"/>
+									</Directory>
 								</Directory>
 							</Directory>
 						</Directory>
@@ -96,11 +97,9 @@
 							<Directory Id="SRAramashiFolder" Name="Aramashi"/>
 							<Directory Id="SROthersFolder" Name="Others"/>
 						</Directory>
-						
 					</Directory>
 					<!-- Logs フォルダ -->
 					<Directory Id="LogsFolder" Name="Logs"/>
-					
 				</Directory>
 			</Directory>
 
@@ -119,9 +118,11 @@
 				<!-- AppResources フォルダ -->
 				<RemoveFolder Id="RemoveAppResourcesFolder" Directory="AppResourcesFolder" On="uninstall"/>
 
-				<!-- Data フォルダ (サブフォルダ含む)-->
+				<!-- Data フォルダ -->
 				<RemoveFolder Id="RemoveDataFolder" Directory="DataFolder" On="uninstall"/>
-				<RemoveFolder Id="RemoveButtonSettingsFolder" Directory="ButtonSettingsFolder" On="uninstall"/>
+
+				<!-- Database フォルダ -->
+				<RemoveFolder Id="RemoveDatabaseFolder" Directory="DatabaseFolder" On="uninstall"/>
 
 				<!-- DocumentResources フォルダ (サブフォルダ含む)-->
 				<RemoveFolder Id="RemoveDocumentResourcesFolder" Directory="DocumentResourcesFolder" On="uninstall"/>
@@ -132,19 +133,21 @@
 				<RemoveFolder Id="RemoveDRAOthers003Folder" Directory="DRAOthers003Folder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRAOthers004Folder" Directory="DRAOthers004Folder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRDocumentsFolder" Directory="DRDocumentsFolder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDLandownersFolder" Directory="DRDLandownersFolder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDL001Folder" Directory="DRDL001Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDL001D01Folder" Directory="DRDL001D01Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDL001D02Folder" Directory="DRDL001D02Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDL001D04Folder" Directory="DRDL001D04Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDL001D05Folder" Directory="DRDL001D05Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDL001D06Folder" Directory="DRDL001D06Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDL001D07Folder" Directory="DRDL001D07Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDWorksFolder" Directory="DRDWorksFolder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDWD1Folder" Directory="DRDWD1Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDWD2Folder" Directory="DRDWD2Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDWD3Folder" Directory="DRDWD3Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRDWD5Folder" Directory="DRDWD5Folder" On="uninstall"/>
+				
+				<RemoveFolder Id="RemoveDRD000001Folder" Directory="DRD000001Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1LandownersFolder" Directory="DRD1LandownersFolder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1L000001Folder" Directory="DRD1L000001Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1L1D01Folder" Directory="DRD1L1D01Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1L1D02Folder" Directory="DRD1L1D02Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1L1D04Folder" Directory="DRD1L1D04Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1L1D05Folder" Directory="DRD1L1D05Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1L1D06Folder" Directory="DRD1L1D06Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1L1D07Folder" Directory="DRD1L1D07Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1WorksFolder" Directory="DRD1WorksFolder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1WD1Folder" Directory="DRD1WD1Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1WD2Folder" Directory="DRD1WD2Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1WD3Folder" Directory="DRD1WD3Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1WD5Folder" Directory="DRD1WD5Folder" On="uninstall"/>
 
 				<!-- MediaResources フォルダ (サブフォルダ含む)-->
 				<RemoveFolder Id="RemoveMediaResourcesFolder" Directory="MediaResourcesFolder" On="uninstall"/>
@@ -209,7 +212,7 @@
 			<ComponentRef Id="CreateDesktopShortcut"/>
 			<ComponentRef Id="CreateStartMenuShortcut"/>
 			<ComponentGroupRef Id="PublishedFiles" />
-			<ComponentGroupRef Id="AppResourcesData" />
+			<ComponentGroupRef Id="AppResourcesDatabase" />
 			<ComponentGroupRef Id="AppResourcesDocumentResources" />
 			<ComponentGroupRef Id="AppResourcesMediaResources" />
 			<ComponentGroupRef Id="AppResourcesSlideResources" />

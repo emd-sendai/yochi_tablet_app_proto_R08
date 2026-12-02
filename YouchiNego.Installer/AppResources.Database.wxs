@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+	<Fragment>
+		<DirectoryRef Id="DatabaseFolder">
+			<Component Id="DatabaseFile" Guid="50498F29-31A4-40B8-B57C-222B5C688B7B">
+				<File Id="fil4LTBJVTA2ajMuzVZGCA1CUGLtgE" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\Database\YouchiNego.db"/>
+				<!-- KeyPath 用レジストリ -->
+				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\Database" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+			</Component>
+		</DirectoryRef>
+	</Fragment>
+
+	<Fragment>
+		<ComponentGroup Id="AppResourcesDatabase">
+			<ComponentRef Id="DatabaseFile" />
+		</ComponentGroup>
+	</Fragment>
+</Wix>
