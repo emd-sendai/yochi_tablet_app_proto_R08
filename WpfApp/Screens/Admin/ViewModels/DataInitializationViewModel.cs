@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Data.Sqlite;
 using System.IO;
 using System.Windows;
 using WpfApp.Interfaces;
@@ -55,20 +56,21 @@ namespace WpfApp.Screens.Admin.ViewModels
                 }
                 catch (IOException)
                 {
-                    _message.ShowMessage("アプリ内の機能や他のアプリで使用中のファイルがあるためデータを削除できません。" +
+                    _message.ShowMessage("アプリ内の機能や他のアプリで使用中のファイルがあるため、全データを削除できません。" +
                         "\nファイルを閉じてから、もう一度お試しください。");
-                    return;
+                    throw;
                 }
                 catch (UnauthorizedAccessException)
                 {
-                    _message.ShowMessage("アクセス権が不足しているため、データを削除できません。");
-                    return;
+                    _message.ShowMessage("アクセス権が不足しているため、全データを削除できません。");
+                    throw;
                 }
                 catch (Exception)
                 {
-                    _message.ShowMessage("データを削除できませんでした。\n管理者へお問い合わせください。");
-                    return;
+                    _message.ShowMessage("全データを削除できませんでした。\n管理者へお問い合わせください。");
+                    throw;
                 }
+                SqliteConnection.ClearAllPools();
                 Application.Current.Shutdown();
             }
         }

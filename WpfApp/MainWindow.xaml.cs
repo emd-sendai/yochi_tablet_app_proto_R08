@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using Microsoft.Data.Sqlite;
+using System.ComponentModel;
 using System.Windows;
 using WpfApp.Services;
 
@@ -58,6 +59,7 @@ namespace WpfApp
         private void MainWindow_Closing(object? sender, CancelEventArgs e)
         {
             _shutdownService.Cleanup();
+            SqliteConnection.ClearAllPools();
         }
     }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
 	
-	<Package Name="R7年度用地交渉試作品アプリ" Manufacturer="YouchiNegoProto" Version="1.0.0.0"
+	<Package Name="R8年度用地交渉試作品アプリ" Manufacturer="YouchiNegoProto" Version="1.0.0.0"
 		 ProductCode="*" InstallerVersion="500" Scope="perMachine" Compressed="yes"
 		 Codepage="932" Language="1041" ShortNames="no" UpgradeCode="C906C57E-50ED-4848-829D-8F062AA7A68B">
 		<MajorUpgrade  AllowDowngrades="no" DowngradeErrorMessage="新しいバージョンが既にインストールされています。"
@@ -186,7 +186,7 @@
 		<!-- デスクトップショートカット -->
 		<StandardDirectory Id="DesktopFolder">
 			<Component Id="CreateDesktopShortcut" Guid="9B398AC6-E47A-47BB-9752-80A68356F669">
-				<Shortcut Id="DesktopShortcut" Name="R7年度用地交渉試作品アプリ" Target="[ProgramFilesProductFolder]YouchiNego.exe"
+				<Shortcut Id="DesktopShortcut" Name="R8年度用地交渉試作品アプリ" Target="[ProgramFilesProductFolder]YouchiNego.exe"
 						  WorkingDirectory="ProgramFilesProductFolder" Directory="DesktopFolder"/>
 				<RemoveFolder Id="RemoveDesktopShortcutOnUninstall" On="uninstall" />
 				<!-- KeyPath 用レジストリ -->
@@ -197,7 +197,7 @@
 		<!-- スタートメニューショートカット -->
 		<StandardDirectory Id="ProgramMenuFolder">
 			<Component Id="CreateStartMenuShortcut" Guid="0AB88126-4A23-4DE2-9FBB-824CC0912578">
-				<Shortcut Id="StartMenuShortcut" Name="R7年度用地交渉試作品アプリ" Target="[ProgramFilesProductFolder]YouchiNego.exe"
+				<Shortcut Id="StartMenuShortcut" Name="R8年度用地交渉試作品アプリ" Target="[ProgramFilesProductFolder]YouchiNego.exe"
 						  WorkingDirectory="ProgramFilesProductFolder" Directory="ProgramMenuFolder"/>
 				<RemoveFolder Id="RemoveStartMenuShortcutOnUninstall" On="uninstall" />
 				<!-- KeyPath 用レジストリ -->

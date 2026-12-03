@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Data.Sqlite;
 using System.Windows;
 using WpfApp.Common.ViewModels;
 using WpfApp.Common.Views;
@@ -137,6 +138,7 @@ namespace WpfApp.Screens.Menu.ViewModels
         private void Exit()
         {
             _shutdownService.Cleanup();
+            SqliteConnection.ClearAllPools();
             Application.Current.Shutdown();
         }
 
