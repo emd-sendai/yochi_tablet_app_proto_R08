@@ -147,12 +147,12 @@ namespace WpfApp.Screens.Admin.ViewModels
             }
         }
 
-        private OpenFileDialog CreateOpenFileDialog(bool isMult)
+        private OpenFileDialog CreateOpenFileDialog(bool isMult, string extensions)
         {
             var dlg = new OpenFileDialog
             {
                 Title = "ファイルを選択",
-                Filter = AvailableExtension + PdfExtension + ExcelExtension + WordExtension + PowerPointExtension + Mp4Extension,
+                Filter = extensions,
                 Multiselect = isMult
             };
             return dlg;
@@ -164,7 +164,8 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// <returns></returns>
         private string[] ShowMultSelectDialog()
         {
-            var dlg = CreateOpenFileDialog(true);
+            var extensions = AvailableExtension + PdfExtension + ExcelExtension + WordExtension + PowerPointExtension + Mp4Extension;
+            var dlg = CreateOpenFileDialog(true, extensions);
             bool? result = dlg.ShowDialog();
 
             if (result == true)
@@ -183,9 +184,11 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// ファイル選択ダイアログを表示する。（単一選択）
         /// </summary>
         /// <returns></returns>
-        private string ShowSelectDialog()
+        private string ShowSelectDialog(string selectedExtension)
         {
-            var dlg = CreateOpenFileDialog(false);
+            var extension = $"差し替え可能ファイル (*{selectedExtension})|*{selectedExtension}";
+
+            var dlg = CreateOpenFileDialog(false, extension);
             bool? result = dlg.ShowDialog();
 
             if (result == true)
@@ -321,10 +324,12 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             if (Files == null || Files.Count <= 0) { return; }
             if (SelectedFile == null) { return; }
+            if (string.IsNullOrWhiteSpace(SelectedFile.FileExtension)) { return; }
 
-            _message.ShowMessage($"ローカルフォルダからファイルを選択してください。（単一選択）");
+            _message.ShowMessage($"ローカルフォルダからファイルを選択してください。（単一選択）" +
+                $"\n※拡張子が同一のファイルのみ差し替え可能です。");
             // 選択されたファイルのパスを取得する
-            var inputedPath = ShowSelectDialog();
+            var inputedPath = ShowSelectDialog(SelectedFile.FileExtension);
             if (string.IsNullOrEmpty(inputedPath)) { return; }
 
             try
