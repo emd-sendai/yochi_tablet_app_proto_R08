@@ -29,6 +29,7 @@
             <TextBlock Grid.Column="0" Text="地権者一覧" FontSize="20" VerticalAlignment="Center"/>
             <Button Grid.Column="1" Content="新規追加"  FontSize="18" Width="120" Height="45" Margin="30,0,0,0"
                     Style="{StaticResource CommonButtonStyle}" 
+                    IsEnabled="{Binding SelectedWork, Converter={StaticResource NullToBoolConverter}}"
                     Command="{Binding InsertWorkLandownerCommand}"/>
         </Grid>
 
