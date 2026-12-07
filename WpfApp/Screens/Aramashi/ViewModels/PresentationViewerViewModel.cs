@@ -728,6 +728,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         private void GoToSectionFromDifferentCategory(int sectionIndex)
         {
             var vm = new PresentationViewerViewModel(_nav, _dia, PresentationCategory.Aramashi, AramashiButtons, OthersButtons);
+            vm.Scale = Scale;
             _nav.Navigate(vm);
             vm.GoToSlide(vm.GetSectionFirstPages(sectionIndex));
         }
@@ -925,6 +926,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         private void GoToOthersFromDifferentCategory(PresentationCategory category)
         {
             var vm = new PresentationViewerViewModel(_nav, _dia, category, AramashiButtons, OthersButtons);
+            vm.Scale = Scale;
             _nav.Navigate(vm);
         }
 
@@ -1009,6 +1011,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         private void GoToDifferentCategorybyIndex(PresentationCategory category,int index)
         {
             var vm = new PresentationViewerViewModel(_nav, _dia, category, AramashiButtons, OthersButtons);
+            vm.Scale = Scale;
             _nav.Navigate(vm);
             vm.GoToSlide(index);
         }
