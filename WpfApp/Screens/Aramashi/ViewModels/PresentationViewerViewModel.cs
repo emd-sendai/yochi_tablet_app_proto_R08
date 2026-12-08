@@ -257,7 +257,8 @@ namespace WpfApp.Screens.Aramashi.ViewModels
                             slideList[i].PageIndex = $"{slideList[i].OriginalIndex + 1} / {slideList.Count}";　　// ページ番号表示用
                             slideList[i].GlobalIndex = globalIndex; // 全体での順番
                             slideList[i].ResolvePaths(slideDir);
-                            slideList[i].VideoFolderName = videofolderName; // 用地補償の手順スライドでのみ使用
+                            slideList[i].VideoFolderName = videofolderName; // 用地補償の手順スライドでのみ使用(不要になる可能性あり)
+                            slideList[i].SectionIndex = slidePartIndex;
 
                             if (i == 0)
                             {

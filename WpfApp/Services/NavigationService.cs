@@ -161,8 +161,11 @@ namespace WpfApp.Services
                 AramashiMenuSettingsViewModel => new AramashiMenuSettingsView(),
                 // 補償のあらまし設定 - パンフレットファイル設定
                 AramashiDocumentManagementViewModel => new AramashiDocumentManagementView(),
-                // 表示設定（動画）！未修整！
+                // 補償のあらまし設定 - 動画設定
+                VideoSettingsViewModel => new VideoSettingsView(),
+                // 補償のあらまし設定 - 動画設定 - 動画ファイル
                 VideoFileSettingsViewModel => new VideoFileSettingsView(),
+                // 補償のあらまし設定 - 動画設定 - 動画チャプター（統合版動画）
                 VideoChapterSettingsViewModel => new VideoChapterSettingsView(),
 
                 // 各種資料設定

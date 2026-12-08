@@ -49,6 +49,13 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         [RelayCommand]
+        private void GoToVideoSettings()
+        {
+            var vm = new VideoSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        [RelayCommand]
         private void GoBack()
         {
             _nav.GoBack();

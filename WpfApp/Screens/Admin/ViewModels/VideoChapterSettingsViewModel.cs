@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using WpfApp.Common.Models;
+using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
 using WpfApp.Screens.Admin.Models;
 using WpfApp.Services;
@@ -16,7 +17,6 @@ namespace WpfApp.Screens.Admin.ViewModels
     {
         private readonly NavigationService _nav;
         private readonly IDialogService _dia;
-        private readonly ILoggingService _log;
         private readonly IMessageDialogService _message;
         private readonly IAppPathService _path;
         private readonly IVideoService _video;
@@ -37,10 +37,10 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             _nav = navigationService ?? throw new ArgumentNullException(nameof(navigationService));
             _dia = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-            _log = new LoggingService();
             _message = new MessageDialogService();
             _path = new AppPathService();
             _video = new VideoService();
+
 
             ChapterItems = _video.GetVideoChapterDatas(_path.MediaMeinAramashiChapterPath);
         }

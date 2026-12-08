@@ -41,6 +41,9 @@ namespace WpfApp.Screens.Aramashi.Models
         [JsonIgnore]
         public int TopPageGlobalIndex { get; set; }
 
+        [JsonIgnore]
+        public int SectionIndex { get; set; }
+
         public void ResolvePaths(string baseDir)
         {
             foreach (var section in Sections)

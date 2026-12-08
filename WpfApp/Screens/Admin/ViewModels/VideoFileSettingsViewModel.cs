@@ -4,247 +4,181 @@ using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
-using System.Text.Json;
 using WpfApp.Common.Models;
+using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
+using WpfApp.Screens.Admin.Enums;
+using WpfApp.Screens.Admin.Extensions;
+using WpfApp.Screens.Menu.ViewModels;
 using WpfApp.Services;
+using WpfApp.Shell.Models;
+using WpfApp.Shell.Views.Header;
+using WpfApp.Shell.Views.Sidebar;
 
 namespace WpfApp.Screens.Admin.ViewModels
 {
     /// <summary>
-    /// VideoFileSettingsView.xamlに対応するViewModel。（作成中）
+    /// VideoFileSettingsView.xamlに対応するViewModel。
     /// 動画ファイル設定画面での処理を行う。
     /// </summary>
-    public partial class VideoFileSettingsViewModel : ObservableObject
+    public partial class VideoFileSettingsViewModel : ObservableObject, IShellLayout
     {
         private readonly NavigationService _nav;
         private readonly IDialogService _dia;
-        private readonly ILoggingService _log;
         private readonly IMessageDialogService _message;
         private readonly IAppPathService _path;
-        private readonly IVideoService _video;
+        private readonly IFileService _file;
+        private readonly IButtonRepository _buttonRepos;
+
+        public Type HeaderType => typeof(HeaderType004View);
+        public Type SidebarType => typeof(SidebarType003View);
+
+        [ObservableProperty]
+        private string title;
+
+        [ObservableProperty]
+        private int selectedMode = 1;
 
         /// <summary>
-        /// 一覧表示用動画ファイルデータリスト
+        /// 動画データ一覧
         /// </summary>
         [ObservableProperty]
-        private ObservableCollection<VideoData> videoDatas;
+        private ObservableCollection<VideoData> videos = new();
 
         /// <summary>
-        /// 選択された動画ファイルデータ
+        /// 選択された動画データ（nullの場合は未選択状態を表す）
         /// </summary>
         [ObservableProperty]
-        private VideoData? selectedVideoData;
+        private VideoData? selectedVideo;
 
-        public VideoFileSettingsViewModel(NavigationService navigationService, IDialogService dialogService)
+        public VideoFileSettingsViewModel(NavigationService navigationService, IDialogService dialogService,
+            IButtonRepository buttonRepository)
         {
             _nav = navigationService ?? throw new ArgumentNullException(nameof(navigationService));
             _dia = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-            _log = new LoggingService();
+            _buttonRepos = buttonRepository ?? throw new ArgumentNullException(nameof(buttonRepository));
             _message = new MessageDialogService();
             _path = new AppPathService();
-            _video = new VideoService();
+            _file = new FileService();
 
-            VideoDatas = GetVideoDatas();
+            Title = "動画設定 - 動画ファイル";
+            LoadVideos();
         }
 
-        /// <summary>
-        /// 動画ファイルを設定できる項目リストを取得する。
-        /// </summary>
-        /// <returns></returns>
-        private ObservableCollection<VideoData> GetVideoDatas()
+        private async void LoadVideos()
         {
-            var datas = new ObservableCollection<VideoData>();
+            Videos.Clear();
 
             // 統合版動画
-            var video = new VideoData();
-            video.DirectoryPath = _video.GetVideoFilePath(_path.MediaMeinAramashiDire);
-            video.LinkedPartLabel = "補償のあらまし（統合版）";
-            datas.Add(video);
+            var main = new VideoData()
+            {
+                Label = "補償のあらまし（統合版動画）",
+                FilePath = _path.MediaMeinAramashiPath
+            };
+            Videos.Add(main);
 
-            // 用地補償の手順の個別動画
-            var aramashiButtons = LoadAramashiButtonFromJson();
+            // 個別動画
+            // ボタンリストを取得
+            var aramashiButtons = await _buttonRepos.GetButtonsAsync(1);
+            var otherButtons = await _buttonRepos.GetButtonsAsync(2);
+            // 用地補償の手順1～10
             foreach (var button in aramashiButtons)
             {
-                datas.Add(GetVideoDataFromButtonData(true, button));
-            }
-
-            // その他の個別動画
-            var othersButtons = LoadOthersButtonFromJson();
-            foreach (var button in othersButtons)
-            {
-                // その他ボタン１とその他ボタン２の場合
-                if (button.BtnId == "001" || button.BtnId == "002")
+                var part = new VideoData()
                 {
-                    datas.Add(GetVideoDataFromButtonData(false, button));
+                    Label = button.SidebarLabelText,
+                    FilePath = _path.GetMediaPartsPath(button.Id)
+                };
+                Videos.Add(part);
+            }
+            // その他1、2のみ
+            foreach (var button in otherButtons)
+            {
+                if (button.Id == 1 || button.Id == 2)
+                {
+                    var part = new VideoData()
+                    {
+                        Label = button.SidebarLabelText,
+                        FilePath = _path.GetMediaPartsPath(button.Id + 10)
+                    };
+                    Videos.Add(part);
                 }
             }
-
-            return datas;
         }
 
         /// <summary>
-        /// ButtonDataから項目の表示名と対応するDirectoryパスを取得し、VideoDataに格納する。
-        /// </summary>
-        /// <param name="isAramashi"></param>
-        /// <param name="button"></param>
-        /// <returns></returns>
-        private VideoData GetVideoDataFromButtonData(bool isAramashi, ButtonConfig button)
-        {
-            string direPath;
-
-            if (isAramashi)
-            {
-                direPath = Path.Combine(_path.MediaPartsAramashiDire, button.BtnId);
-            }
-            else
-            {
-                direPath = Path.Combine(_path.MediaPartsOthersDire, button.BtnId);
-            }
-
-            var video = new VideoData();
-            video.DirectoryPath = direPath;
-            video.LinkedPartLabel = button.LabelText;
-
-            return video;
-        }
-
-        /// <summary>
-        /// 補償のあらましの用地補償の手順のボタン設定データを取得する。
-        /// </summary>
-        /// <returns></returns>
-        private List<ButtonConfig> LoadAramashiButtonFromJson()
-        {
-            var buttons = new List<ButtonConfig>();
-            /*
-            try
-            {
-                string path = _path.AramashiButtonPath;
-
-                if (!File.Exists(path))
-                {
-                    Debug.WriteLine($"[DEBUG] ボタンデータが見つかりません: {path}");
-                    return buttons;
-                }
-
-                string json = File.ReadAllText(path);
-                var list = JsonSerializer.Deserialize<List<ButtonConfig>>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-
-                if (list == null)
-                {
-                    Debug.WriteLine($"[DEBUG] ボタンデータが空です: {path}");
-                    return buttons;
-                }
-
-                buttons = list.OrderBy(x => x.BtnId).ToList();
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"[DEBUG] ボタンデータを読み込むことができません: {ex}");
-            }
-            */
-            return buttons;
-        }
-
-        /// <summary>
-        /// 補償のあらましのその他のボタン設定データを取得する。
-        /// </summary>
-        /// <returns></returns>
-        private List<ButtonConfig> LoadOthersButtonFromJson()
-        {
-            var buttons = new List<ButtonConfig>();
-            /*
-            try
-            {
-                string path = _path.OthersButtonPath;
-
-                if (!File.Exists(path))
-                {
-                    Debug.WriteLine($"[DEBUG] ボタンデータが見つかりません: {path}");
-                    return buttons;
-                }
-
-                string json = File.ReadAllText(path);
-                var list = JsonSerializer.Deserialize<List<ButtonConfig>>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-
-                if (list == null)
-                {
-                    Debug.WriteLine($"[DEBUG] ボタンデータが空です: {path}");
-                    return buttons;
-                }
-
-                buttons = list.OrderBy(x => x.BtnId).ToList();
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"[DEBUG] ボタンデータを読み込むことができません: {ex}");
-            }
-            */
-            return buttons;
-        }
-
-        [RelayCommand]
-        private void GoBack()
-        {
-            _nav.GoBack();
-        }
-
-        /// <summary>
-        /// 選択された項目にローカルフォルダから選択した動画ファイル（mp4）を設定する。
+        /// 選択された動画ファイルの内容をローカルフォルダから選択した動画ファイル（.mp4）で上書きする。
         /// </summary>
         [RelayCommand]
-        private void Change()
+        private void Overwrite()
         {
-            /*
-            // 編集対象の項目が未選択の場合
-            if (SelectedVideoData == null)
+            if (SelectedVideo == null) { return; }
+
+            _message.ShowMessage($"ローカルフォルダから動画ファイル（.mp4）を選択してください。（単一選択）");
+            // 選択されたファイルのパスを取得する
+            var inputedPath = ShowSelectVideoFileDialog();
+            if (string.IsNullOrEmpty(inputedPath)) { return; }
+
+            try
             {
-                //メッセージウィンドウを表示
-                _message.ShowMessage("項目を選択してください。");
-                Debug.WriteLine($"[DEBUG] SelectedVideoDataがNULLです");
+                if (!File.Exists(SelectedVideo.FilePath))
+                {
+                    Debug.WriteLine($"[ERROR] 差し替え対象の動画ファイルが存在しません。");
+                    Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                    _message.ShowMessage($"差し替え対象の動画ファイルが存在しません。");
+                    return;
+                }
+                _file.UpdateFile(inputedPath, SelectedVideo.FilePath);
+                _message.ShowMessage("以下に対応する動画ファイルの内容を差し替えしました。\n" + SelectedVideo.Label);
+            }
+            catch (FileNotFoundException ex)
+            {
+                Debug.WriteLine($"[ERROR] {FileAddFailureReason.FileNotFound.GetErrorMessage()}");
+                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                Debug.WriteLine(ex);
+                _message.ShowMessage($"{FileAddFailureReason.FileNotFound.GetErrorMessage()}");
                 return;
             }
-
-            // 説明用メッセージダイアログを表示
-            _message.ShowMessage("ローカルフォルダからmp4ファイルを選択してください。（単一選択）");
-            var selectedFile = ShowSelectVideoFileDialog();
-
-            if (selectedFile == null || selectedFile == string.Empty) { return; }
-
-            try
+            catch (DirectoryNotFoundException ex)
             {
-                _video.ChangeVideoFile(SelectedVideoData, selectedFile);
-
-                // 統合版動画が変更された場合
-                if (SelectedVideoData.DirectoryPath == _path.MediaMeinAramashiDire)
-                {
-                    // 統合版動画のチャプター設定を初期化する
-                    _video.ClearChapter(_path.MediaMeinAramashiChapterPath);
-                }
-
-                _message.ShowConfirm($"以下の項目に動画ファイルを設定しました。\n「{SelectedVideoData.LinkedPartLabel}」");
-            }
-            catch (IOException ex)
-            {
-                Debug.WriteLine($"[ERROR] 使用中か読み取り専用のためファイルを上書きできません");
-                Debug.WriteLine($"[ERROR] {ex}");
-                _message.ShowConfirm("ファイルが開かれているため、上書きできません。" +
-                    "\nファイルを閉じてから、もう一度お試しください。");
+                Debug.WriteLine($"[ERROR] {FileAddFailureReason.DirectoryNotFound.GetErrorMessage()}");
+                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                Debug.WriteLine(ex);
+                _message.ShowMessage($"{FileAddFailureReason.DirectoryNotFound.GetErrorMessage()}");
+                return;
             }
             catch (UnauthorizedAccessException ex)
             {
-                Debug.WriteLine($"[ERROR] アクセス権が不足しているためファイルを上書きできません");
-                Debug.WriteLine($"[ERROR] {ex}");
-                _message.ShowConfirm("アクセス権が不足しているため、ファイルを上書きできません。");
+                Debug.WriteLine($"[ERROR] {FileAddFailureReason.UnauthorizedAccess.GetErrorMessage()}");
+                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                Debug.WriteLine(ex);
+                _message.ShowMessage($"{FileAddFailureReason.UnauthorizedAccess.GetErrorMessage()}");
+                return;
+            }
+            catch (PathTooLongException ex)
+            {
+                Debug.WriteLine($"[ERROR] {FileAddFailureReason.PathTooLong.GetErrorMessage()}");
+                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                Debug.WriteLine(ex);
+                _message.ShowMessage($"{FileAddFailureReason.PathTooLong.GetErrorMessage()}");
+                return;
+            }
+            catch (IOException ex)
+            {
+                Debug.WriteLine($"[ERROR] {FileAddFailureReason.IO.GetErrorMessage()}");
+                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                Debug.WriteLine(ex);
+                _message.ShowMessage($"{FileAddFailureReason.IO.GetErrorMessage()}");
+                return;
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"[ERROR] ファイルを上書きできません");
-                Debug.WriteLine($"[ERROR] {ex}");
-                _log.LogError(ex);
-                _message.ShowConfirm("ファイルを上書きできません。\n管理者へお問い合わせください。");
+                Debug.WriteLine($"[ERROR] {FileAddFailureReason.Others.GetErrorMessage()}");
+                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                Debug.WriteLine(ex);
+                _message.ShowMessage($"{FileAddFailureReason.Others.GetErrorMessage()}");
+                return;
             }
-            */
         }
 
         /// <summary>
@@ -255,8 +189,8 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             var dlg = new OpenFileDialog
             {
-                Title = "mp4 ファイルを選択",
-                Filter = "mp4 ファイル (*.mp4)|*.mp4",
+                Title = "動画ファイルを選択",
+                Filter = "動画ファイル (*.mp4)|*.mp4",
                 Multiselect = false
             };
 
@@ -264,7 +198,7 @@ namespace WpfApp.Screens.Admin.ViewModels
 
             if (result == true)
             {
-                // 選択されたmp4ファイルを返す
+                // 選択されたファイルを返す
                 return dlg.FileName;
             }
             else
@@ -272,6 +206,112 @@ namespace WpfApp.Screens.Admin.ViewModels
                 // 空の文字列を返す
                 return string.Empty;
             }
+        }
+
+        [RelayCommand]
+        private void GoBack()
+        {
+            _nav.GoBack();
+        }
+
+        /// <summary>
+        /// 管理メニュー画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminMenu()
+        {
+            var vm = new AdminMenuViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// メインメニュー画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToMenu()
+        {
+            if (_message.ShowConfirm("メインメニューに戻ります。よろしいですか？"))
+            {
+                _nav.Navigate(new MenuViewModel(_nav, _dia));
+            }
+        }
+
+        /// <summary>
+        /// 管理資料画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminDocument()
+        {
+            var vm = new AdminDocumentViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 補償のあらまし設定画面に留まる。（バインドエラー防止用）
+        /// </summary>
+        [RelayCommand]
+        private void GoToAramashiMenuSettings()
+        {
+        }
+
+        /// <summary>
+        /// 各種資料設定画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToDocumentMenuSettings()
+        {
+            var vm = new DocumentMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 事業情報管理画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToWorkManagement()
+        {
+            var vm = new WorkManagementViewModel(_nav, _dia, App.WorkRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 地権者情報管理画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToLandownerManagement()
+        {
+            var vm = new LandownerManagementViewModel(_nav, _dia, App.LandownerRepository, App.WorkLandownerRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 事業実績管理画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToWorkLandownerManagement()
+        {
+            var vm = new WorkLandownerManagementViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 管理者パスワード設定画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminPasswordSettings()
+        {
+            var vm = new AdminPasswordSettingsViewModel(_nav, _dia, App.AdminPasswordRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// データ初期化画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToDataInitialization()
+        {
+            var vm = new DataInitializationViewModel(_nav, _dia);
+            _nav.Navigate(vm);
         }
     }
 }

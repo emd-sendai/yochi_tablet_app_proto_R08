@@ -19,7 +19,7 @@ namespace WpfApp.Interfaces
 
         ObservableCollection<ChapterItemData> GetVideoChapterDatas(string path);
 
-        void ChangeVideoFile(VideoData data, string sourceFilePath);
+        //void ChangeVideoFile(VideoData data, string sourceFilePath);
 
         void ClearChapter(string path);
     }

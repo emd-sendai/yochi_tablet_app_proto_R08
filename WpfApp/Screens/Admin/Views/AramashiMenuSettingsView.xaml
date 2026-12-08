@@ -26,7 +26,7 @@
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Content="動画" Style="{StaticResource CommonButtonStyle}" 
                     Height="100" Width="200" FontSize="23"
-                    Command="{Binding Command}"/>
+                    Command="{Binding GoToVideoSettingsCommand}"/>
             <Button Content="説明内容" Style="{StaticResource CommonButtonStyle}" 
                     Height="100" Width="200" FontSize="23" Margin="70,0,0,0"
                     Command="{Binding Command}"/>

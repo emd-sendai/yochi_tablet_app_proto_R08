@@ -7,110 +7,39 @@
              xmlns:local="clr-namespace:WpfApp.Screens.Admin.Views"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="800">
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <!-- Drawer部分 -->
-            <ColumnDefinition Width="*"/>
-            <!-- メインコンテンツ部分 -->
-        </Grid.ColumnDefinitions>
 
-        <materialDesign:DrawerHost x:Name="DrawerHostControl" Grid.Column="0"
-                                   HorizontalAlignment="Left" VerticalAlignment="Stretch"
-                                   IsLeftDrawerOpen="{Binding IsLeftDrawerOpen, Mode=TwoWay}">
-            <!-- サイドバー -->
-            <materialDesign:DrawerHost.LeftDrawerContent>
-                <StackPanel Background="{DynamicResource MaterialDesignPaper}">
-                    <TextBlock Text="管理メニュー" 
-                           FontSize="22" Margin="20"/>
-                    <Button Content="表示設定" FontSize="20" VerticalAlignment="Center"
-                            Style="{StaticResource MaterialDesignFlatButton}" 
-                            Command="{Binding GoToDisplaySetttingsCommand}"/>
-                    <Button Content="管理資料" FontSize="20" VerticalAlignment="Center"
-                            Style="{StaticResource MaterialDesignFlatButton}" 
-                            Command="{Binding GoToAdminDocumentCommand}"/>
-                </StackPanel>
-            </materialDesign:DrawerHost.LeftDrawerContent>
-        </materialDesign:DrawerHost>
+    <Grid VerticalAlignment="Top" Margin="20" Width="700">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-        <Grid Grid.Column="1">
-            <!-- Gridの行定義 -->
-            <Grid.RowDefinitions>
-                <!-- ヘッダー（１行目） -->
-                <RowDefinition Height="Auto" />
-                <!-- メインコンテンツ（２行目） -->
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="8,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-            <!-- １行目 -->
-            <!-- ページタイトル -->
-            <TextBlock Grid.Row="0" Text="動画設定 - 動画ファイル" Foreground="#3F51B5"
-            FontSize="30" FontWeight="Bold" Margin="0,10,0,10"
-            HorizontalAlignment="Center" VerticalAlignment="Center">
-            </TextBlock>
-
-            <!-- ボタン -->
-            <!-- ヘッダー（左側） -->
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top">
-                <!-- 管理メニューアイコンボタン -->
-                <Button Grid.Row="0" Style="{StaticResource IconTextButtonStyle}" 
-                        Margin="10"  Command="{Binding ToggleDrawerCommand}">
-                    <StackPanel Orientation="Vertical">
-                        <materialDesign:PackIcon Kind="Menu" Style="{StaticResource ITButtonIconStyle}"/>
-                        <TextBlock Text="管理メニュー" Style="{StaticResource ITButtonTextStyle}"/>
-                    </StackPanel>
-                </Button>
-                <!-- 戻るボタン -->
-                <Button Grid.Row="0" Style="{StaticResource IconTextButtonStyle}" 
-                        Margin="5,10,5,10"  Command="{Binding GoBackCommand}">
-                    <StackPanel Orientation="Vertical">
-                        <materialDesign:PackIcon Kind="ArrowBack" Style="{StaticResource ITButtonIconStyle}"/>
-                        <TextBlock Text="戻る" Style="{StaticResource ITButtonTextStyle}"/>
-                    </StackPanel>
-                </Button>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Height="45">
+                <TextBlock Text="項目を選択してください" FontSize="20" VerticalAlignment="Bottom"/>
             </StackPanel>
-
-            <!-- ヘッダー（右側） -->
-            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right">
-                <!-- ホームアイコンボタン -->
-                <Button Grid.Row="0" Style="{StaticResource IconTextButtonStyle}" 
-                Margin="5,10,10,10" Command="{Binding GoToMenuCommand}">
-                    <StackPanel Orientation="Vertical" >
-                        <materialDesign:PackIcon Kind="Home" Style="{StaticResource ITButtonIconStyle}"/>
-                        <TextBlock Text="メインメニュー" Style="{StaticResource ITButtonTextStyle}"/>
-                    </StackPanel>
-                </Button>
-            </StackPanel>
-
-            <!-- ２行目 -->
-            <Grid Margin="20" Grid.Row="1">
-
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="380"/>
-                    <RowDefinition Height="60"/>
-                </Grid.RowDefinitions>
-
-                <StackPanel Grid.Row="0" Orientation="Vertical">
-                    <TextBlock Text="動画ファイルを差し替える項目を選択してください" FontSize="16.5" Margin="10,0,20,10" FontWeight="SemiBold"/>
-
-                    <ListBox FontSize="16" Height="330" Style="{DynamicResource BorderedListBoxStyle}"
-                             ScrollViewer.CanContentScroll="False"
-                             ScrollViewer.PanningMode="VerticalOnly"
-                             ScrollViewer.PanningDeceleration="0.001"
-                             ScrollViewer.VerticalScrollBarVisibility="Auto"
-                             ItemsSource="{Binding VideoDatas}" SelectedItem="{Binding SelectedVideoData, Mode=TwoWay}" 
-                             DisplayMemberPath="LinkedPartLabel">
-                    </ListBox>
-                </StackPanel>
-
-                <StackPanel Grid.Row="1">
-                    <Button Content="差し替え" Width="120" Height="50" FontSize="20" Margin="0,10,0,0" 
-                            VerticalAlignment="Top" Style="{StaticResource CommonButtonStyle}" 
-                            Command="{Binding ChangeCommand}" 
-                            IsEnabled="{Binding SelectedVideoData, Converter={StaticResource NullToBoolConverter}}"/>
-                </StackPanel>
-
-            </Grid>
         </Grid>
+
+        <ListBox Grid.Row="1" Height="350" Margin="0,20" FontSize="18" 
+                 ItemsSource="{Binding Videos}" DisplayMemberPath="Label" 
+                 SelectedItem="{Binding SelectedVideo, Mode=TwoWay}"
+                 Style="{StaticResource BorderedListBoxStyle}" 
+                 ScrollViewer.CanContentScroll="False"
+                 ScrollViewer.PanningMode="VerticalOnly"
+                 ScrollViewer.PanningDeceleration="0.001"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="20">
+            <Button Content="差し替え"  FontSize="20" Width="130" Height="50"  Margin="0,0,0,0"
+                    Style="{StaticResource CommonButtonStyle}" 
+                    IsEnabled="{Binding SelectedVideo, Converter={StaticResource NullToBoolConverter}}"
+                    Command="{Binding OverwriteCommand}"/>
+        </StackPanel>
     </Grid>
 </UserControl>

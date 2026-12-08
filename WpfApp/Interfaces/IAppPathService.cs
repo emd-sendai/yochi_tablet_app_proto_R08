@@ -37,9 +37,13 @@
         string MediaResourcesRoot { get; }
         string MediaAramashiRoot { get; }
         string MediaMeinAramashiDire { get; }
+        string MediaMeinAramashiPath { get; }
         string MediaMeinAramashiChapterPath { get; }
         string MediaPartsAramashiDire { get; }
         string MediaPartsOthersDire { get; }
+        string MediaPartsDire { get; }
+
+        string GetMediaPartsPath(int partIndex);
 
         string SlideResourcesRoot { get; }
         string AramashiSlideDire { get; }

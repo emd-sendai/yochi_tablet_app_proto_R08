@@ -170,7 +170,7 @@ namespace WpfApp.Screens.Admin.ViewModels
 
             if (result == true)
             {
-                // 選択されたPDFファイルが格納された配列を返す
+                // 選択されたファイルが格納された配列を返す
                 return dlg.FileNames;
             }
             else
@@ -193,7 +193,7 @@ namespace WpfApp.Screens.Admin.ViewModels
 
             if (result == true)
             {
-                // 選択されたPDFファイルが格納された配列を返す
+                // 選択されたファイルを返す
                 return dlg.FileName;
             }
             else
