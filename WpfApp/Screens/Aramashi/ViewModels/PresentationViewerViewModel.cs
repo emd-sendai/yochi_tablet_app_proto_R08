@@ -1432,21 +1432,21 @@ namespace WpfApp.Screens.Aramashi.ViewModels
 
             if (_category == PresentationCategory.Aramashi)
             {
-                path = Path.Combine(_path.MediaPartsAramashiDire, CurrentSlide.VideoFolderName);
+                path = _path.GetMediaPartsPath(CurrentSlide.SectionIndex);
             }
             else if (_category == PresentationCategory.Others001)
             {
-                path = Path.Combine(_path.MediaPartsOthersDire, "001");
+                path = _path.GetMediaPartsPath(11);
             }
             else if (_category == PresentationCategory.Others002)
             {
-                path = Path.Combine(_path.MediaPartsOthersDire, "002");
+                path = _path.GetMediaPartsPath(12);
             }
 
-            if(!Directory.Exists(path))
+            if(!Path.Exists(path))
             {
-                _messageDialog.ShowMessage("動画が存在しません。");
-                Debug.WriteLine($"[ERROR] 動画フォルダが存在しません: {path}");
+                _messageDialog.ShowMessage("動画ファイルが存在しません。");
+                Debug.WriteLine($"[ERROR] 動画ファイルが存在しません: {path}");
                 return;
             }
 

@@ -197,7 +197,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         [RelayCommand]
         private void OpenVideoPlayer()
         {
-            var vm = new VideoPlayerViewModel(_path.MediaMeinAramashiDire, VideoCategory.Main);
+            var vm = new VideoPlayerViewModel(_path.MediaMeinAramashiPath, VideoCategory.Main);
             var window = new VideoPlayerWindow(vm);
             window.Show();
         }

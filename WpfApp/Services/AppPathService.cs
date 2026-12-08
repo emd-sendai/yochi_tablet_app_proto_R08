@@ -85,15 +85,12 @@ namespace WpfApp.Services
 
         public string MediaMeinAramashiChapterPath => Path.Combine(MediaMeinAramashiDire, "chapters.json");
 
-        public string MediaPartsAramashiDire => Path.Combine(MediaAramashiRoot, "Parts", "Aramashi"); // 下記に移行後削除
-
-        public string MediaPartsOthersDire => Path.Combine(MediaAramashiRoot, "Parts", "Others"); // 下記に移行後削除
-
         public string MediaPartsDire => Path.Combine(MediaAramashiRoot, "Parts");
 
         public string GetMediaPartsPath(int partIndex)
         {
-            string fileName = $"S{partIndex}.mp4";
+            string partName = partIndex.ToString("D2");
+            string fileName = $"S{partName}.mp4";
             return Path.Combine(MediaPartsDire, fileName);
         }
 

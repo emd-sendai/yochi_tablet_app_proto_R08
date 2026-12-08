@@ -100,31 +100,18 @@ namespace WpfApp.Common.ViewModels
             _message = new MessageDialogService();
             _path = new AppPathService();
             _video = new VideoService();
-            var filePath = string.Empty;
 
             try
             {
-                // 補償のあらましの場合
-                if (category == VideoCategory.Main || category == VideoCategory.Parts)
+                if (!string.IsNullOrWhiteSpace(path) && File.Exists(path))
                 {
-                    // 動画ファイルのパスを取得する
-                    filePath = _video.GetVideoFilePath(path);
-                }
-                // それ以外の場合
-                else
-                {
-                    filePath = path;
-                }
-
-                if (!string.IsNullOrWhiteSpace(filePath) && File.Exists(filePath))
-                {
-                    VideoSource = new Uri(filePath);
-                    Debug.WriteLine($"[DEBUG] 動画ファイルのパスを設定しました: {filePath}");
+                    VideoSource = new Uri(path);
+                    Debug.WriteLine($"[DEBUG] 動画ファイルのパスを設定しました: {path}");
                 }
                 else
                 {
                     _message.ShowMessage("動画ファイルが存在しません。");
-                    Debug.WriteLine($"[ERROR] 動画ファイルが存在しません: {filePath}");
+                    Debug.WriteLine($"[ERROR] 動画ファイルが存在しません: {path}");
                 }
 
                 // 補償のあらまし（統合版動画）の場合
