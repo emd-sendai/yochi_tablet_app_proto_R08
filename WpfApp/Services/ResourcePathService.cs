@@ -27,38 +27,18 @@ namespace WpfApp.Services
 
         public string DocumentResourcesRoot => Path.Combine(Root, "DocumentResources");
 
-        public string AramashiPdfRoot => Path.Combine(DocumentResourcesRoot, "Aramashi");
+        public string AramashiDocumentRoot => Path.Combine(DocumentResourcesRoot, "Aramashi");
 
-        public string AramashiPdfDire => Path.Combine(AramashiPdfRoot, "Aramashi");
+        public string AramashiDocumentDire => Path.Combine(AramashiDocumentRoot, "Aramashi");
 
-        public string OthersPdfDire => Path.Combine(AramashiPdfRoot, "Others");
+        public string OthersDocumentDire => Path.Combine(AramashiDocumentRoot, "Others");
 
-        public string Others002PdfDire => Path.Combine(OthersPdfDire, "002");
+        public string Others003DocumentDire => Path.Combine(OthersDocumentDire, "003");
 
-        public string Others003PdfDire => Path.Combine(OthersPdfDire, "003");
-
-        public string Others004PdfDire => Path.Combine(OthersPdfDire, "004");
-
-        public string Others005PdfDire => Path.Combine(OthersPdfDire, "005");
-
-        public string DocumentPdfRoot => Path.Combine(DocumentResourcesRoot, "Documents");
-
-        public string LandownersPdfDire => Path.Combine(DocumentPdfRoot, "Landowners");
-
-        public string WorksPdfDire => Path.Combine(DocumentPdfRoot, "Works");
+        public string Others004DocumentDire => Path.Combine(OthersDocumentDire, "004");
 
 
         public string MediaResourcesRoot => Path.Combine(Root, "MediaResources");
-
-        public string MediaAramashiRoot => Path.Combine(MediaResourcesRoot, "Aramashi");
-
-        public string MediaMeinAramashiDire => Path.Combine(MediaAramashiRoot, "Main");
-
-        public string MediaMeinAramashiChapterPath => Path.Combine(MediaMeinAramashiDire, "chapters.json");
-
-        public string MediaPartsAramashiDire => Path.Combine(MediaAramashiRoot, "Parts", "Aramashi");
-
-        public string MediaPartsOthersDire => Path.Combine(MediaAramashiRoot, "Parts", "Others");
 
 
         public string SlideResourcesRoot => Path.Combine(Root, "SlideResources");

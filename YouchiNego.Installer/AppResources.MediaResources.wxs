@@ -10,99 +10,22 @@
 			</Component>
 		</DirectoryRef>
 
-		<DirectoryRef Id="MRAPA001Folder">
-			<Component Id="MRAramashiPartsAramashi001" Guid="695ED50E-6811-4BB2-88A7-3A93C8378B78">
-				<File Id="MRAPA001File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Aramashi\001\S1.mp4" />
+		<DirectoryRef Id="MRAPartsFolder">
+			<Component Id="MRAramashiParts" Guid="9AA86F8F-D660-4935-8D77-62213A497E85">
+				<File Id="MRAPS01File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S01.mp4" />
+				<File Id="MRAPS02File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S02.mp4" />
+				<File Id="MRAPS03File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S03.mp4" />
+				<File Id="MRAPS04File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S04.mp4" />
+				<File Id="MRAPS05File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S05.mp4" />
+				<File Id="MRAPS06File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S06.mp4" />
+				<File Id="MRAPS07File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S07.mp4" />
+				<File Id="MRAPS08File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S08.mp4" />
+				<File Id="MRAPS09File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S09.mp4" />
+				<File Id="MRAPS10File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S10.mp4" />
+				<File Id="MRAPS11File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S11.mp4" />
+				<File Id="MRAPS12File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\S12.mp4" />
 				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Aramashi\001" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPA002Folder">
-			<Component Id="MRAramashiPartsAramashi002" Guid="3CEA8BEC-A32C-4FE6-A4D7-7FEBB90598C9">
-				<File Id="MRAPA002File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Aramashi\002\S2.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Aramashi\002" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPA003Folder">
-			<Component Id="MRAramashiPartsAramashi003" Guid="781C94A1-022D-4F36-8F64-478200A7BD53">
-				<File Id="MRAPA003File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Aramashi\003\S3.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Aramashi\003" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPA004Folder">
-			<Component Id="MRAramashiPartsAramashi004" Guid="F97F26EF-0D9C-40D6-9E27-BF6824073355">
-				<File Id="MRAPA004File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Aramashi\004\S4.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Aramashi\004" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPA005Folder">
-			<Component Id="MRAramashiPartsAramashi005" Guid="A6DDD81E-49B8-47E0-988A-F55D4BDD847E">
-				<File Id="MRAPA005File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Aramashi\005\S5.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Aramashi\005" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPA006Folder">
-			<Component Id="MRAramashiPartsAramashi006" Guid="66EA8548-FA6C-4CD4-8BA4-DB0E823E912E">
-				<File Id="MRAPA006File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Aramashi\006\S6.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Aramashi\006" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPA007Folder">
-			<Component Id="MRAramashiPartsAramashi007" Guid="471BC701-1D1C-42D3-A602-1B7D2DAD2BD7">
-				<File Id="MRAPA007File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Aramashi\007\S7.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Aramashi\007" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPA008Folder">
-			<Component Id="MRAramashiPartsAramashi008" Guid="CF26DEE2-3031-4FAF-94B8-1104F6E97E2E">
-				<File Id="MRAPA008File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Aramashi\008\S8.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Aramashi\008" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPA009Folder">
-			<Component Id="MRAramashiPartsAramashi009" Guid="65517355-545E-4BDA-9E5E-DC18634C0D3A">
-				<File Id="MRAPA009File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Aramashi\009\S9.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Aramashi\009" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPA010Folder">
-			<Component Id="MRAramashiPartsAramashi010" Guid="E20D5305-001E-4B03-A469-937D1A82BD50">
-				<File Id="MRAPA010File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Aramashi\010\S10.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Aramashi\010" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPOt001Folder">
-			<Component Id="MRAramashiPartsOthers001" Guid="9CDC340D-89F0-408B-A417-A662D5CB8F6D">
-				<File Id="MRAPOt001File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Others\001\S11.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Others\001" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
-			</Component>
-		</DirectoryRef>
-
-		<DirectoryRef Id="MRAPOt002Folder">
-			<Component Id="MRAramashiPartsOthers002" Guid="C82CB27E-4AE4-475A-9704-E237BD6D4AE2">
-				<File Id="MRAPOt002File" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\MediaResources\Aramashi\Parts\Others\002\S12.mp4" />
-				<!-- KeyPath 用レジストリ -->
-				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts\Others\002" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\MediaResources\Aramashi\Parts" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
 			</Component>
 		</DirectoryRef>
 	</Fragment>
@@ -110,18 +33,7 @@
 	<Fragment>
 		<ComponentGroup Id="AppResourcesMediaResources">
 			<ComponentRef Id="MRAramashiMain" />
-			<ComponentRef Id="MRAramashiPartsAramashi001" />
-			<ComponentRef Id="MRAramashiPartsAramashi002" />
-			<ComponentRef Id="MRAramashiPartsAramashi003" />
-			<ComponentRef Id="MRAramashiPartsAramashi004" />
-			<ComponentRef Id="MRAramashiPartsAramashi005" />
-			<ComponentRef Id="MRAramashiPartsAramashi006" />
-			<ComponentRef Id="MRAramashiPartsAramashi007" />
-			<ComponentRef Id="MRAramashiPartsAramashi008" />
-			<ComponentRef Id="MRAramashiPartsAramashi009" />
-			<ComponentRef Id="MRAramashiPartsAramashi010" />
-			<ComponentRef Id="MRAramashiPartsOthers001" />
-			<ComponentRef Id="MRAramashiPartsOthers002" />
+			<ComponentRef Id="MRAramashiParts" />
 		</ComponentGroup>
 	</Fragment>
 </Wix>

@@ -11,14 +11,12 @@ namespace WpfApp.Services
     {
         private readonly IAppPathService _path;
         private readonly IResourcePathService _sourcePath;
-        private readonly ILoggingService _log;
         private readonly IMessageDialogService _message;
 
         public ResourceInitializeService()
         {
             _path = new AppPathService();
             _sourcePath = new ResourcePathService();
-            _log = new LoggingService();
             _message = new MessageDialogService();
         }
 
@@ -63,14 +61,12 @@ namespace WpfApp.Services
             CopyFileIfNotExists(_sourcePath.DatabasePath, _path.DatabaseDire, _path.DatabasePath);
             // リンクから直接参照されるPDFファイル
             // 補償のあらまし - その他3
-            CopyDirectoryIfNotExists(_sourcePath.Others003PdfDire, _path.Others003DocumentDire);
+            CopyDirectoryIfNotExists(_sourcePath.Others003DocumentDire, _path.Others003DocumentDire);
             // 補償のあらまし - その他4
-            CopyDirectoryIfNotExists(_sourcePath.Others004PdfDire, _path.Others004DocumentDire);
+            CopyDirectoryIfNotExists(_sourcePath.Others004DocumentDire, _path.Others004DocumentDire);
 
-            // 動画関連ファイル（動画編集機能実装後はチャプターファイルのみとする）
+            // 動画関連ファイル
             CopyDirectoryIfNotExists(_sourcePath.MediaResourcesRoot, _path.MediaResourcesRoot);
-            // 動画チャプター設定ファイル
-            //CopyFileIfNotExists(_sourcePath.MediaMeinAramashiChapterPath, _path.MediaMeinAramashiDire, _path.MediaMeinAramashiChapterPath);
 
             // 補償のあらましスライドファイル（スライド編集機能実装後に見直しの必要あり）
             CopyDirectoryIfNotExists(_sourcePath.SlideResourcesRoot, _path.SlideResourcesRoot);
@@ -99,7 +95,8 @@ namespace WpfApp.Services
         public void CleanupResources()
         {
             if (!Directory.Exists(_path.DocumentResourcesRoot) && !Directory.Exists(_path.SlideResourcesRoot)
-                && !Directory.Exists(_path.DataDire) && !Directory.Exists(_path.LogsDire))
+                && !Directory.Exists(_path.MediaResourcesRoot) && !Directory.Exists(_path.DataDire) 
+                && !Directory.Exists(_path.LogsDire))
             {
                 _message.ShowMessage("既にデータが初期化されています。");
                 return;
@@ -114,6 +111,10 @@ namespace WpfApp.Services
                 if (Directory.Exists(_path.SlideResourcesRoot))
                 {
                     Directory.Delete(_path.SlideResourcesRoot, true);
+                }
+                if (Directory.Exists(_path.MediaResourcesRoot))
+                {
+                    Directory.Delete(_path.MediaResourcesRoot, true);
                 }
                 if (Directory.Exists(_path.DataDire))
                 {

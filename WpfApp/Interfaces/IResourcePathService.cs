@@ -19,23 +19,13 @@
         string WorkLandownersInitialDataPath { get; }
 
         string DocumentResourcesRoot { get; }
-        string AramashiPdfRoot { get; }
-        string AramashiPdfDire { get; }
-        string OthersPdfDire { get; }
-        string Others002PdfDire { get; }
-        string Others003PdfDire { get; }
-        string Others004PdfDire { get; }
-        string Others005PdfDire { get; }
-        string DocumentPdfRoot { get; }
-        string LandownersPdfDire { get; }
-        string WorksPdfDire { get; }
+        string AramashiDocumentRoot { get; }
+        string AramashiDocumentDire { get; }
+        string OthersDocumentDire { get; }
+        string Others003DocumentDire { get; }
+        string Others004DocumentDire { get; }
 
         string MediaResourcesRoot { get; }
-        string MediaAramashiRoot { get; }
-        string MediaMeinAramashiDire { get; }
-        string MediaMeinAramashiChapterPath { get; }
-        string MediaPartsAramashiDire { get; }
-        string MediaPartsOthersDire { get; }
 
         string SlideResourcesRoot { get; }
         string AramashiSlideDire { get; }
