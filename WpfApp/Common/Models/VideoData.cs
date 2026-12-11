@@ -3,21 +3,38 @@
 namespace WpfApp.Common.Models
 {
     /// <summary>
-    /// 動画ファイルのデータを格納するクラス。
+    /// 補償のあらましのチャプターが設定可能な動画ファイルのデータを保持するクラス。
     /// </summary>
     public partial class VideoData : ObservableObject
     {
         /// <summary>
-        /// 動画ファイルが紐付けられた項目の名称
+        /// 動画ID
         /// </summary>
         [ObservableProperty]
-        private string label = string.Empty;
+        private int videoId;
 
         /// <summary>
-        /// 動画ファイルパス
+        /// 動画の総再生時間（ミリ秒）
         /// </summary>
         [ObservableProperty]
-        private string filePath = string.Empty;
+        [NotifyPropertyChangedFor(nameof(Duration))]
+        private long durationMilliseconds;
 
+        /// <summary>
+        /// 動画の総再生時間（TimeSpan）
+        /// </summary>
+        public TimeSpan Duration => TimeSpan.FromMilliseconds(DurationMilliseconds);
+
+        /// <summary>
+        /// 作成日時
+        /// </summary>
+        [ObservableProperty]
+        private DateTime createdAt;
+
+        /// <summary>
+        /// 更新日時
+        /// </summary>
+        [ObservableProperty]
+        private DateTime updatedAt;
     }
 }

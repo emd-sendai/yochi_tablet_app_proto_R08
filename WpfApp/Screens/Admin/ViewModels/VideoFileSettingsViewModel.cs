@@ -43,13 +43,13 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// 動画データ一覧
         /// </summary>
         [ObservableProperty]
-        private ObservableCollection<VideoData> videos = new();
+        private ObservableCollection<VideoInfoData> videos = new();
 
         /// <summary>
         /// 選択された動画データ（nullの場合は未選択状態を表す）
         /// </summary>
         [ObservableProperty]
-        private VideoData? selectedVideo;
+        private VideoInfoData? selectedVideo;
 
         public VideoFileSettingsViewModel(NavigationService navigationService, IDialogService dialogService,
             IButtonRepository buttonRepository)
@@ -70,7 +70,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             Videos.Clear();
 
             // 統合版動画
-            var main = new VideoData()
+            var main = new VideoInfoData()
             {
                 Label = "補償のあらまし（統合版動画）",
                 FilePath = _path.MediaMeinAramashiPath
@@ -84,7 +84,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             // 用地補償の手順1～10
             foreach (var button in aramashiButtons)
             {
-                var part = new VideoData()
+                var part = new VideoInfoData()
                 {
                     Label = button.SidebarLabelText,
                     FilePath = _path.GetMediaPartsPath(button.Id)
@@ -96,7 +96,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             {
                 if (button.Id == 1 || button.Id == 2)
                 {
-                    var part = new VideoData()
+                    var part = new VideoInfoData()
                     {
                         Label = button.SidebarLabelText,
                         FilePath = _path.GetMediaPartsPath(button.Id + 10)

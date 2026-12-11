@@ -23,28 +23,19 @@ namespace WpfApp.Services
         public string WorksInitialDataPath => Path.Combine(InitialDataDire, "Works.json");
         public string LandownersInitialDataPath => Path.Combine(InitialDataDire, "Landowners.json");
         public string WorkLandownersInitialDataPath => Path.Combine(InitialDataDire, "WorkLandowners.json");
-
+        public string VideoChaptersInitialDataPath => Path.Combine(InitialDataDire, "VideoChapters.json");
 
         public string DocumentResourcesRoot => Path.Combine(Root, "DocumentResources");
-
         public string AramashiDocumentRoot => Path.Combine(DocumentResourcesRoot, "Aramashi");
-
         public string AramashiDocumentDire => Path.Combine(AramashiDocumentRoot, "Aramashi");
-
         public string OthersDocumentDire => Path.Combine(AramashiDocumentRoot, "Others");
-
         public string Others003DocumentDire => Path.Combine(OthersDocumentDire, "003");
-
         public string Others004DocumentDire => Path.Combine(OthersDocumentDire, "004");
-
 
         public string MediaResourcesRoot => Path.Combine(Root, "MediaResources");
 
-
         public string SlideResourcesRoot => Path.Combine(Root, "SlideResources");
-
         public string AramashiSlideDire => Path.Combine(SlideResourcesRoot, "Aramashi");
-
         public string OthersSlideDire => Path.Combine(SlideResourcesRoot, "Others");
     }
 }

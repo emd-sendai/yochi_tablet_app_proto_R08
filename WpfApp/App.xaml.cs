@@ -24,6 +24,8 @@ namespace WpfApp
         public static IWorkLandownerRepository WorkLandownerRepository { get; private set; } = default!;
         public static IAdminPasswordRepository AdminPasswordRepository { get; private set; } = default!;
         public static IButtonRepository ButtonRepository { get; private set; } = default!;
+        public static IVideoRepository VideoRepository { get; private set; } = default!;
+        public static IVideoChapterRepository VideoChapterRepository { get; private set; } = default!;
         public static DatabaseInitializeService DatabaseInitializeService { get; private set; } = default!;
 
         protected override async void OnStartup(StartupEventArgs e)
@@ -56,10 +58,12 @@ namespace WpfApp
             WorkLandownerRepository = new WorkLandownerRepository(DatabaseService);
             AdminPasswordRepository = new AdminPasswordRepository(DatabaseService);
             ButtonRepository = new ButtonRepository(DatabaseService);
+            VideoRepository = new VideoRepository(DatabaseService);
+            VideoChapterRepository = new VideoChapterRepository(DatabaseService);
 
             // DatabaseInitializeServiceの生成
             DatabaseInitializeService = new DatabaseInitializeService(DatabaseService, WorkRepository, LandownerRepository, 
-                WorkLandownerRepository, AdminPasswordRepository, ButtonRepository);
+                WorkLandownerRepository, AdminPasswordRepository, ButtonRepository, VideoRepository, VideoChapterRepository);
 
             try
             {

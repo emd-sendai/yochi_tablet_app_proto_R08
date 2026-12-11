@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
+using System.Windows.Shapes;
 using WpfApp.Common.Models;
 using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
@@ -79,6 +80,41 @@ namespace WpfApp.Services
             );
             """;
 
+        private const string CreateVideosTable = """
+            CREATE TABLE IF NOT EXISTS Videos
+            (
+                VideoId INTEGER PRIMARY KEY AUTOINCREMENT,
+                DurationMilliseconds INTEGER NOT NULL,
+                CreatedAt TEXT NOT NULL,
+                UpdatedAt TEXT NOT NULL,
+
+                CHECK (DurationMilliseconds > 0)
+            );
+            """;
+
+        private const string CreateVideoChaptersTable = """
+            CREATE TABLE IF NOT EXISTS VideoChapters
+            (
+                VideoId INTEGER NOT NULL,
+                ChapterId INTEGER NOT NULL,
+                Title TEXT NOT NULL,
+                StartMilliseconds INTEGER NOT NULL,
+                CreatedAt TEXT NOT NULL,
+                UpdatedAt TEXT NOT NULL,
+
+                PRIMARY KEY (VideoId, ChapterId),
+
+                FOREIGN KEY (VideoId)
+                    REFERENCES Videos(VideoId)
+                    ON DELETE CASCADE,
+
+                CHECK (ChapterId > 0),
+                CHECK (StartMilliseconds >= 0),
+
+                UNIQUE (VideoId, StartMilliseconds)
+            );
+            """;
+
         private readonly IAppPathService _path;
         private readonly IResourcePathService _resourcePath;
         private readonly PasswordService _password;
@@ -88,16 +124,21 @@ namespace WpfApp.Services
         private readonly IWorkLandownerRepository _workLandownerRepos;
         private readonly IAdminPasswordRepository _adminPasswordRepos;
         private readonly IButtonRepository _buttonRepos;
+        private readonly IVideoRepository _videoRepos;
+        private readonly IVideoChapterRepository _videoChapterRepos;
 
         public DatabaseInitializeService(DatabaseService databaseService, IWorkRepository workRepository,
             ILandownerRepository landownerRepository, IWorkLandownerRepository workLandownerRepository, 
-            IAdminPasswordRepository adminPasswordRepository, IButtonRepository buttonRepository)
+            IAdminPasswordRepository adminPasswordRepository, IButtonRepository buttonRepository,
+            IVideoRepository videoRepository, IVideoChapterRepository videoChapterRepository)
         {
             _database = databaseService;
             _workRepos = workRepository;
             _landownerRepos = landownerRepository;
             _workLandownerRepos = workLandownerRepository;
             _adminPasswordRepos = adminPasswordRepository;
+            _videoRepos = videoRepository;
+            _videoChapterRepos = videoChapterRepository;
             _buttonRepos = buttonRepository;
             _path = new AppPathService();
             _resourcePath = new ResourcePathService();
@@ -118,6 +159,8 @@ namespace WpfApp.Services
             Debug.WriteLine($"[DEBUG] landownersTableExists : {landownersTableExists}");
             bool worklandownersTableExits = await TableExistsAsync(connection, "WorkLandowners");
             Debug.WriteLine($"[DEBUG] worklandownersTableExits : {worklandownersTableExits}");
+            bool videoChaptersTableExits = await TableExistsAsync(connection, "VideoChapters");
+            Debug.WriteLine($"[DEBUG] videoChaptersTableExits : {videoChaptersTableExits}");
 
             // 各テーブルが存在しなければ作成する
             await CreateTables(connection, CreateWorksTable);
@@ -125,6 +168,8 @@ namespace WpfApp.Services
             await CreateTables(connection, CreateWorkLandownersTable);
             await CreateTables(connection, CreateAdminPasswordTable);
             await CreateTables(connection, CreateButtonsTable);
+            await CreateTables(connection, CreateVideosTable);
+            await CreateTables(connection, CreateVideoChaptersTable);
 
             int worksCnt = 0;
             int landownersCnt = 0;
@@ -164,6 +209,18 @@ namespace WpfApp.Services
             if (bottonCount != 31)
             {
                 await InsertButtonsInitialDataAsync();
+            }
+
+            bool videoDataExits = await _videoRepos.ExistsAsync();
+            // 動画テーブルに補償のあらましの全体動画情報（VideoId：1）が不足している（必須レコードが存在しない）場合
+            if (!videoDataExits)
+            {
+                await InsertVideosSampleDataAsync();
+            }
+            // 動画チャプターテーブルが新規作成された場合
+            if (!videoChaptersTableExits)
+            {
+                await InsertVideoChaptersSampleDataAsync();
             }
         }
 
@@ -436,6 +493,75 @@ namespace WpfApp.Services
                 id++;
             }
             return ret;
+        }
+
+        private async Task InsertVideosSampleDataAsync()
+        {
+            // 初期動画情報データを作成
+            VideoData video = new VideoData()
+            {
+                VideoId = 1,
+                DurationMilliseconds = 1019000
+            };
+            DateTime now = DateTime.Now;
+            video.CreatedAt = now;
+            video.UpdatedAt = now;
+
+            int cnt = await _videoRepos.InsertAsync(video);
+            Debug.WriteLine($"[DEBUG] 動画情報の初期データを {cnt} 件作成しました");
+        }
+
+        private async Task InsertVideoChaptersSampleDataAsync()
+        {
+            List<VideoChapterData> videoChapters = LoadVideoChaptersSampleDataFromJson();
+            foreach (var videoChapter in videoChapters)
+            {
+                DateTime now = DateTime.Now;
+                videoChapter.CreatedAt = now;
+                videoChapter.UpdatedAt = now;
+            }
+            // 補償のあらましの全体動画（VideoId：1）のチャプターを登録する
+            int cnt = await _videoChapterRepos.InsertRangeAsync(1, videoChapters);
+        }
+
+        private List<VideoChapterData> LoadVideoChaptersSampleDataFromJson()
+        {
+            var path = _resourcePath.VideoChaptersInitialDataPath;
+            // 仮データ（JSONファイルからデータを取得できなかった時用）
+            List<VideoChapterData> ret = new()
+            {
+                new VideoChapterData()
+                {
+                    VideoId = 1,
+                    ChapterId = 1,
+                    Title = "Start",
+                    StartMilliseconds = 0
+                }
+            };
+
+            try
+            {
+                if (!File.Exists(path))
+                {
+                    Debug.WriteLine($"[ERROR] 動画チャプターのサンプルデータが見つかりません: {path}");
+                    return ret;
+                }
+
+                string json = File.ReadAllText(path);
+                var list = JsonSerializer.Deserialize<List<VideoChapterData>>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+                if (list != null)
+                {
+                    ret = list;
+                    Debug.WriteLine($"[DEBUG] 動画チャプターのサンプルデータを {ret.Count} 件読み込みました");
+                }
+                return ret;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[ERROR] 動画チャプターのサンプルデータを読み込むことができません: {ex}");
+                return ret;
+            }
         }
     }
 }

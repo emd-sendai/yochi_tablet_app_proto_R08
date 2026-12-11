@@ -91,54 +91,6 @@ namespace WpfApp.Services
         }
 
         /// <summary>
-        /// 動画ファイルを差し替えする。（作成中）
-        /// </summary>
-        /// <param name="data"></param>
-        /// <param name="sourceFilePath"></param>
-        public void ChangeVideoFile(VideoData data, string sourceFilePath)
-        {
-            /*
-            // 既存の動画ファイルをDirectoryごと削除
-            DeleteVideoDirectory(data);
-            // 動画ファイルをコピーしてDirectoryごと作成
-            AddVideoFile(data, sourceFilePath);
-            */
-        }
-
-        /// <summary>
-        /// 動画ファイルをディレクトリごと削除する。（作成中）
-        /// </summary>
-        /// <param name="data"></param>
-        private void DeleteVideoDirectory(VideoData data)
-        {
-            /*
-            if (Directory.Exists(data.DirectoryPath))
-            {
-                Directory.Delete(data.DirectoryPath, true);
-                Debug.WriteLine($"[DEBUG] Directoryを削除しました: {data.DirectoryPath}");
-            }
-            */
-        }
-
-        /// <summary>
-        /// 動画ファイルをディレクトリごと追加する。（作成中）
-        /// </summary>
-        /// <param name="data"></param>
-        /// <param name="sourceFilePath"></param>
-        private void AddVideoFile(VideoData data, string sourceFilePath)
-        {
-            /*
-            Directory.CreateDirectory(data.DirectoryPath);
-
-            var fileName = Path.GetFileName(sourceFilePath);
-            var addFilePath = Path.Combine(data.DirectoryPath, fileName);
-
-            File.Copy(sourceFilePath, addFilePath);
-            Debug.WriteLine($"[DEBUG] mp4ファイルを追加しました: {addFilePath}");
-            */
-        }
-
-        /// <summary>
         /// チャプター設定データを初期化する。（作成中）
         /// 動画ファイル差し替え時に実行予定。
         /// </summary>

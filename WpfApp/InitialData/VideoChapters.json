@@ -1,0 +1,86 @@
+[
+  {
+    "VideoId": 1,
+    "ChapterId": 1,
+    "Title": "Start",
+    "StartMilliseconds": 0
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 2,
+    "Title": "S1",
+    "StartMilliseconds": 5200
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 3,
+    "Title": "S2",
+    "StartMilliseconds": 49200
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 4,
+    "Title": "S3",
+    "StartMilliseconds": 94900
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 5,
+    "Title": "S4",
+    "StartMilliseconds": 246500
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 6,
+    "Title": "S5",
+    "StartMilliseconds": 314900
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 7,
+    "Title": "S6",
+    "StartMilliseconds": 427100
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 8,
+    "Title": "S7",
+    "StartMilliseconds": 480000
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 9,
+    "Title": "S8",
+    "StartMilliseconds": 515400
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 10,
+    "Title": "S9",
+    "StartMilliseconds": 574600
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 11,
+    "Title": "S10",
+    "StartMilliseconds": 632200
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 12,
+    "Title": "S11",
+    "StartMilliseconds": 668000
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 13,
+    "Title": "S12",
+    "StartMilliseconds": 740500
+  },
+  {
+    "VideoId": 1,
+    "ChapterId": 14,
+    "Title": "End",
+    "StartMilliseconds": 1014200
+  }
+]

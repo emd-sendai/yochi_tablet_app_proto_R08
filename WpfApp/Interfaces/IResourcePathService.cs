@@ -17,6 +17,7 @@
         string WorksInitialDataPath { get; }
         string LandownersInitialDataPath { get; }
         string WorkLandownersInitialDataPath { get; }
+        string VideoChaptersInitialDataPath { get; }
 
         string DocumentResourcesRoot { get; }
         string AramashiDocumentRoot { get; }
