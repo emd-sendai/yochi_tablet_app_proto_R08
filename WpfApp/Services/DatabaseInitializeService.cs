@@ -2,7 +2,6 @@
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
-using System.Windows.Shapes;
 using WpfApp.Common.Models;
 using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
@@ -212,7 +211,7 @@ namespace WpfApp.Services
             }
 
             bool videoDataExits = await _videoRepos.ExistsAsync();
-            // 動画テーブルに補償のあらましの全体動画情報（VideoId：1）が不足している（必須レコードが存在しない）場合
+            // 動画テーブルに補償のあらまし（統合版動画）情報（VideoId：1）が不足している（必須レコードが存在しない）場合
             if (!videoDataExits)
             {
                 await InsertVideosSampleDataAsync();
@@ -520,7 +519,7 @@ namespace WpfApp.Services
                 videoChapter.CreatedAt = now;
                 videoChapter.UpdatedAt = now;
             }
-            // 補償のあらましの全体動画（VideoId：1）のチャプターを登録する
+            // 補償のあらまし（統合版動画）（VideoId：1）のチャプターを登録する
             int cnt = await _videoChapterRepos.InsertRangeAsync(1, videoChapters);
         }
 

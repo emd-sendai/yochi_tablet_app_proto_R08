@@ -8,6 +8,7 @@ using WpfApp.Common.Models;
 using WpfApp.Common.Enums;
 using WpfApp.Interfaces;
 using WpfApp.Services;
+using WpfApp.Common.Repositories.Interfaces;
 
 namespace WpfApp.Common.ViewModels
 {
@@ -18,8 +19,7 @@ namespace WpfApp.Common.ViewModels
     public partial class VideoPlayerViewModel : ObservableObject
     {
         private readonly IMessageDialogService _message;
-        private readonly IAppPathService _path;
-        private readonly IVideoService _video;
+        private readonly IVideoChapterRepository _videoChapterRepos;
 
         /// <summary>
         /// Viewに対して動画の再生を要求するためのイベント。
@@ -93,14 +93,34 @@ namespace WpfApp.Common.ViewModels
 
         public record Chapter(string Title, TimeSpan Start);
 
-        public ObservableCollection<Chapter> Chapters { get; }
+        public ObservableCollection<Chapter> Chapters { get; } = new();
 
         public VideoPlayerViewModel(string path, VideoCategory category)
         {
             _message = new MessageDialogService();
-            _path = new AppPathService();
-            _video = new VideoService();
+            _videoChapterRepos = App.VideoChapterRepository;
 
+            // 動画のパスを設定する（バインドはコードビハインドで行う）
+            SetVideoSource(path);
+
+            // 補償のあらまし（統合版動画）の場合
+            if (category == VideoCategory.Main)
+            {
+                // 対応する動画チャプターを設定する
+                LoadChapters();
+            }
+            // それ以外の場合
+            else
+            {
+                // 開始時間のみのチャプターを設定する
+                Chapters.Clear();
+                Chapters.Add(new Chapter("Start", TimeSpan.Zero));
+            }
+
+        }
+
+        private void SetVideoSource(string path)
+        {
             try
             {
                 if (!string.IsNullOrWhiteSpace(path) && File.Exists(path))
@@ -113,37 +133,46 @@ namespace WpfApp.Common.ViewModels
                     _message.ShowMessage("動画ファイルが存在しません。");
                     Debug.WriteLine($"[ERROR] 動画ファイルが存在しません: {path}");
                 }
-
-                // 補償のあらまし（統合版動画）の場合
-                if (category == VideoCategory.Main)
-                {
-                    // チャプターを取得する
-                    var chapters = _video.GetVideoChapterList(_path.MediaMeinAramashiChapterPath);
-                    // チャプターを設定する
-                    Chapters = new ObservableCollection<Chapter>(chapters);
-
-                    if (!Chapters.Any())
-                    {
-                        Chapters.Add(new Chapter("Start", TimeSpan.Zero));
-                    }
-                }
-                // それ以外の場合
-                else
-                {
-                    // チャプター（開始時間のみ）を設定する
-                    Chapters = new ObservableCollection<Chapter>();
-                    Chapters.Add(new Chapter("Start", TimeSpan.Zero));
-                }
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
-                // チャプター（開始時間のみ）を設定する
-                Chapters = new ObservableCollection<Chapter>();
-                Chapters.Add(new Chapter("Start", TimeSpan.Zero));
-
                 Debug.WriteLine($"[ERROR] 動画ファイルの読み込みに失敗: {ex.Message}");
                 _message.ShowMessage("動画ファイルの読み込みに失敗しました。");
                 throw;
+            }
+        }
+
+        private async void LoadChapters()
+        {
+            try
+            {
+                // 補償のあらまし（統合版動画）のチャプターを取得する
+                var videoChapters = await _videoChapterRepos.GetByVideoIdAsync(1);
+
+                if (videoChapters.Count > 0)
+                {
+                    Chapters.Clear();
+                    foreach (var videoChapter in videoChapters)
+                    {
+                        Chapters.Add(new Chapter(videoChapter.Title, videoChapter.Start));
+                    }
+                }
+                else
+                {
+                    Debug.WriteLine($"[DEBUG] 動画のチャプター情報が存在しません。");
+                    Debug.WriteLine($"[DEBUG] 開始位置のみの仮チャプターを設定します。");
+                    Chapters.Clear();
+                    Chapters.Add(new Chapter("Start", TimeSpan.Zero));
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[DEBUG] 動画のチャプター情報を読み込めませんでした。");
+                Debug.WriteLine($"[DEBUG] {ex}");
+                Debug.WriteLine($"[DEBUG] 開始位置のみの仮チャプターを設定します。");
+                Chapters.Clear();
+                Chapters.Add(new Chapter("Start", TimeSpan.Zero));
             }
         }
 
