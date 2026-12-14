@@ -36,7 +36,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void GoToVideoFileSettings()
         {
-            var vm = new VideoFileSettingsViewModel(_nav, _dia, App.ButtonRepository);
+            var vm = new VideoFileSettingsViewModel(_nav, _dia, App.ButtonRepository, App.VideoRepository);
             _nav.Navigate(vm);
         }
 

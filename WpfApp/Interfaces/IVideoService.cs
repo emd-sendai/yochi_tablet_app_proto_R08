@@ -1,5 +1,4 @@
 ﻿using System.Collections.ObjectModel;
-using WpfApp.Common.Models;
 using WpfApp.Screens.Admin.Models;
 using static WpfApp.Common.ViewModels.VideoPlayerViewModel;
 
@@ -11,11 +10,13 @@ namespace WpfApp.Interfaces
     /// </summary>
     public interface IVideoService
     {
-        void OpenVideo(string path);
+        void OpenAramashiMainVideo(string path);
 
-        string GetVideoFilePath(string direPath);
+        void OpenAramashiPartVideo(string path);
 
-        IReadOnlyList<Chapter> GetVideoChapterList(string path);
+        void OpenDocumentVideo(string path);
+
+        Task<long?> GetDurationAsync(string path);
 
         ObservableCollection<ChapterItemData> GetVideoChapterDatas(string path);
 

@@ -4,10 +4,8 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
-using WpfApp.Common.Enums;
 using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Common.ViewModels;
-using WpfApp.Common.Views;
 using WpfApp.Interfaces;
 using WpfApp.Screens.Aramashi.Models;
 using WpfApp.Screens.Documents.ViewModels;
@@ -30,6 +28,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         private readonly IFileService _file;
         private readonly IMessageDialogService _message;
         private readonly IAppPathService _path;
+        private readonly IVideoService _video;
         private readonly IButtonRepository _buttonRepos;
 
         public Type HeaderType => typeof(HeaderType001View);
@@ -67,6 +66,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             _file = new FileService();
             _message = new MessageDialogService();
             _path = new AppPathService();
+            _video = new VideoService();
 
             Title = "補償のあらまし";
 
@@ -197,9 +197,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         [RelayCommand]
         private void OpenVideoPlayer()
         {
-            var vm = new VideoPlayerViewModel(_path.MediaMeinAramashiPath, VideoCategory.Main);
-            var window = new VideoPlayerWindow(vm);
-            window.Show();
+            _video.OpenAramashiMainVideo(_path.MediaMeinAramashiPath);
         }
 
         /// <summary>

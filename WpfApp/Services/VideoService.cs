@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using MediaInfo.Analysis;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
@@ -18,57 +19,43 @@ namespace WpfApp.Services
     /// </summary>
     public class VideoService : IVideoService
     {
-        public void OpenVideo(string path)
+        private void OpenVideo(string path, VideoCategory category)
         {
-            var vm = new VideoPlayerViewModel(path, VideoCategory.Document);
+            var vm = new VideoPlayerViewModel(path, category);
             var window = new VideoPlayerWindow(vm);
             window.Show();
         }
 
-        /// <summary>
-        /// 動画ファイルのパスを取得する。
-        /// </summary>
-        /// <param name="direPath"></param>
-        /// <returns></returns>
-        public string GetVideoFilePath(string direPath)
+        public void OpenAramashiMainVideo(string path)
         {
-            if (!Directory.Exists(direPath))
-            {
-                return string.Empty;
-            }
-            else
-            {
-                var list = Directory.GetFiles(direPath, "*.mp4").ToList();
-
-                if (list.Count > 0)
-                {
-                    return list[0];
-                }
-                else
-                {
-                    return string.Empty;
-                }
-            }
+            OpenVideo(path, VideoCategory.Main);
         }
 
-        /// <summary>
-        /// チャプターファイルのパスを取得する。
-        /// </summary>
-        /// <param name="path"></param>
-        /// <returns></returns>
-        public IReadOnlyList<Chapter> GetVideoChapterList(string path)
+        public void OpenAramashiPartVideo(string path)
         {
-            if (!File.Exists(path)) return Array.Empty<Chapter>();
+            OpenVideo(path, VideoCategory.Parts);
+        }
 
-            var json = File.ReadAllText(path);
-            var list = JsonSerializer.Deserialize<List<ChapterData>>(json,
-                new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new List<ChapterData>();
-            Debug.WriteLine($"[DEBUG] チャプターを読み込みました: {path}");
+        public void OpenDocumentVideo(string path)
+        {
+            OpenVideo(path, VideoCategory.Document);
+        }
 
-            return list
-                .OrderBy(c => c.Start)
-                .Select(c => new Chapter(c.Title, TimeSpan.FromSeconds(c.Start)))
-                .ToList();
+        public async Task<long?> GetDurationAsync(string path)
+        {
+            if (!File.Exists(path))
+            {
+                throw new FileNotFoundException("動画ファイルが存在しません", path);
+            }
+
+            var anlyzer = MediaInfoAnalyzer.CreateDefault();
+            var ret = await anlyzer.AnalyzeAsync(path);
+
+            if (ret == null)
+            {
+                return null;
+            }
+            return checked((long)ret.General.Duration.TotalMilliseconds);
         }
 
         /// <summary>

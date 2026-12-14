@@ -5,9 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using WpfApp.Common.Enums;
 using WpfApp.Common.ViewModels;
-using WpfApp.Common.Views;
 using WpfApp.Interfaces;
 using WpfApp.Screens.Aramashi.Models;
 using WpfApp.Screens.Documents.ViewModels;
@@ -31,6 +29,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         private readonly IFileService _file;
         private readonly IMessageDialogService _messageDialog;
         private readonly IAppPathService _path;
+        private readonly IVideoService _video;
 
         public Type HeaderType => typeof(HeaderType002View);
         public Type SidebarType => typeof(SidebarType002View);
@@ -111,6 +110,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
             _file = new FileService();
             _messageDialog = new MessageDialogService();
             _path = new AppPathService();
+            _video = new VideoService();
 
             AramashiButtons = aramashiButtonList;
             OthersButtons = othersButtonList;
@@ -1449,10 +1449,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
                 Debug.WriteLine($"[ERROR] 動画ファイルが存在しません: {path}");
                 return;
             }
-
-            var vm = new VideoPlayerViewModel(path, VideoCategory.Parts);
-            var window = new VideoPlayerWindow(vm);
-            window.Show();
+            _video.OpenAramashiPartVideo(path);
         }
     }
 }

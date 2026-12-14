@@ -93,7 +93,7 @@ namespace WpfApp.Common.ViewModels
 
         public record Chapter(string Title, TimeSpan Start);
 
-        public ObservableCollection<Chapter> Chapters { get; } = new();
+        public ObservableCollection<Chapter> Chapters = new();
 
         public VideoPlayerViewModel(string path, VideoCategory category)
         {

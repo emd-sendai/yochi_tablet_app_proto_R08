@@ -17,7 +17,7 @@ namespace WpfApp.Interfaces
 
         FileData AddFile(string direPath, string sourceFilePath);
 
-        void UpdateFile(string filePath, string sourceFilePath);
+        void UpdateFile(string sourceFilePath, string filePath);
 
         void DeleteFile(FileData file);
 

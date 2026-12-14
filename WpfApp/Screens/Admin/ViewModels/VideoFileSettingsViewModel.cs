@@ -4,11 +4,14 @@ using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
+using System.Threading.Tasks;
+using System.Windows;
 using WpfApp.Common.Models;
 using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
 using WpfApp.Screens.Admin.Enums;
 using WpfApp.Screens.Admin.Extensions;
+using WpfApp.Screens.Admin.Models;
 using WpfApp.Screens.Menu.ViewModels;
 using WpfApp.Services;
 using WpfApp.Shell.Models;
@@ -28,7 +31,9 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly IMessageDialogService _message;
         private readonly IAppPathService _path;
         private readonly IFileService _file;
+        private readonly IVideoService _video;
         private readonly IButtonRepository _buttonRepos;
+        private readonly IVideoRepository _videoRepos;
 
         public Type HeaderType => typeof(HeaderType004View);
         public Type SidebarType => typeof(SidebarType003View);
@@ -43,23 +48,25 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// 動画データ一覧
         /// </summary>
         [ObservableProperty]
-        private ObservableCollection<VideoInfoData> videos = new();
+        private ObservableCollection<VideoItemData> videos = new();
 
         /// <summary>
         /// 選択された動画データ（nullの場合は未選択状態を表す）
         /// </summary>
         [ObservableProperty]
-        private VideoInfoData? selectedVideo;
+        private VideoItemData? selectedVideo;
 
         public VideoFileSettingsViewModel(NavigationService navigationService, IDialogService dialogService,
-            IButtonRepository buttonRepository)
+            IButtonRepository buttonRepository, IVideoRepository videoRepository)
         {
             _nav = navigationService ?? throw new ArgumentNullException(nameof(navigationService));
             _dia = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
             _buttonRepos = buttonRepository ?? throw new ArgumentNullException(nameof(buttonRepository));
+            _videoRepos = videoRepository ?? throw new ArgumentNullException(nameof(videoRepository));
             _message = new MessageDialogService();
             _path = new AppPathService();
             _file = new FileService();
+            _video = new VideoService();
 
             Title = "動画設定 - 動画ファイル";
             LoadVideos();
@@ -68,10 +75,13 @@ namespace WpfApp.Screens.Admin.ViewModels
         private async void LoadVideos()
         {
             Videos.Clear();
+            // 差し替え時用の仮Id
+            int itemId = 1;
 
             // 統合版動画
-            var main = new VideoInfoData()
+            var main = new VideoItemData()
             {
+                ItemId = itemId++, // 仮Id : 1
                 Label = "補償のあらまし（統合版動画）",
                 FilePath = _path.MediaMeinAramashiPath
             };
@@ -84,8 +94,9 @@ namespace WpfApp.Screens.Admin.ViewModels
             // 用地補償の手順1～10
             foreach (var button in aramashiButtons)
             {
-                var part = new VideoInfoData()
+                var part = new VideoItemData()
                 {
+                    ItemId = itemId++,
                     Label = button.SidebarLabelText,
                     FilePath = _path.GetMediaPartsPath(button.Id)
                 };
@@ -96,8 +107,9 @@ namespace WpfApp.Screens.Admin.ViewModels
             {
                 if (button.Id == 1 || button.Id == 2)
                 {
-                    var part = new VideoInfoData()
+                    var part = new VideoItemData()
                     {
+                        ItemId = itemId++,
                         Label = button.SidebarLabelText,
                         FilePath = _path.GetMediaPartsPath(button.Id + 10)
                     };
@@ -110,7 +122,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// 選択された動画ファイルの内容をローカルフォルダから選択した動画ファイル（.mp4）で上書きする。
         /// </summary>
         [RelayCommand]
-        private void Overwrite()
+        private async Task Overwrite()
         {
             if (SelectedVideo == null) { return; }
 
@@ -119,17 +131,18 @@ namespace WpfApp.Screens.Admin.ViewModels
             var inputedPath = ShowSelectVideoFileDialog();
             if (string.IsNullOrEmpty(inputedPath)) { return; }
 
+            string path = SelectedVideo.FilePath;
+
             try
             {
-                if (!File.Exists(SelectedVideo.FilePath))
+                if (!File.Exists(path))
                 {
                     Debug.WriteLine($"[ERROR] 差し替え対象の動画ファイルが存在しません。");
                     Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
                     _message.ShowMessage($"差し替え対象の動画ファイルが存在しません。");
                     return;
                 }
-                _file.UpdateFile(inputedPath, SelectedVideo.FilePath);
-                _message.ShowMessage("以下に対応する動画ファイルの内容を差し替えしました。\n" + SelectedVideo.Label);
+                _file.UpdateFile(inputedPath, path);
             }
             catch (FileNotFoundException ex)
             {
@@ -178,6 +191,48 @@ namespace WpfApp.Screens.Admin.ViewModels
                 Debug.WriteLine(ex);
                 _message.ShowMessage($"{FileAddFailureReason.Others.GetErrorMessage()}");
                 return;
+            }
+            Debug.WriteLine($"[DEBUG] 動画ファイルの内容を差し替えしました。path : {path}");
+            var message = "以下に対応する動画ファイルの内容を差し替えしました。\n" + SelectedVideo.Label;
+
+            // 統合版動画の場合
+            if (SelectedVideo.ItemId == 1)
+            {
+                try
+                {
+                    Debug.WriteLine($"[DEBUG] 差し替え後の動画ファイルの総再生時間を取得します。");
+                    Debug.WriteLine($"[DEBUG] path : {path}");
+                    var durationMilliseconds = await _video.GetDurationAsync(path);
+
+                    if (!durationMilliseconds.HasValue)
+                    {
+                        throw new Exception("動画ファイルの総再生時間を取得できませんでした。");
+                    }
+                    Debug.WriteLine($"[DEBUG] 差し替え後の動画の総再生時間 : {durationMilliseconds.Value}");
+
+                    // 更新用のモデルを作成する
+                    var video = new VideoData()
+                    {
+                        VideoId = 1, // 統合版動画
+                        DurationMilliseconds = durationMilliseconds.Value,
+                        UpdatedAt = DateTime.Now
+                    };
+                    // レコードを更新する
+                    await _videoRepos.UpdateAsync(video);
+                    Debug.WriteLine($"[DEBUG] 統合版動画の総再生時間情報を更新しました。VideoId : 1");
+                    _message.ShowMessage(message + "\n※チャプター設定を確認してください。");
+                }
+                catch (Exception)
+                {
+                    _message.ShowMessage(message + "\nただし、アプリ内部で使用する動画の情報を正常に更新できませんでした。" +
+                        "\n※チャプター設定を確認してください。");
+                    throw;
+                }
+            }
+            // それ以外の場合
+            else
+            {
+                _message.ShowMessage(message);
             }
         }
 

@@ -42,7 +42,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             _video = new VideoService();
 
 
-            ChapterItems = _video.GetVideoChapterDatas(_path.MediaMeinAramashiChapterPath);
+            //ChapterItems = _video.GetVideoChapterDatas(_path.MediaMeinAramashiChapterPath);
         }
 
         /// <summary>

@@ -170,6 +170,17 @@ namespace WpfApp.Common.Views
             {
                 Debug.WriteLine($"NaturalDuration: {Media.NaturalDuration}");
 
+                var chapters = vm.Chapters;
+                foreach ( var chapter in chapters)
+                {
+                    // チャプターの開始位置が動画の総再生時間よりも大きい場合
+                    if (chapter.Start > Media.NaturalDuration.TimeSpan)
+                    {
+                        // チャプターを除外する
+                        vm.Chapters.Remove(chapter);
+                    }
+                }
+
                 vm.Duration = Media.NaturalDuration.TimeSpan;
                 vm.CurrentPosition = TimeSpan.Zero;
                 vm.IsPlaying = true;

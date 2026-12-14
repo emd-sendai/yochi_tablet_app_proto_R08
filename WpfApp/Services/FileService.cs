@@ -50,7 +50,7 @@ namespace WpfApp.Services
         /// <param name="filePath"></param>
         private void OpenVideo(string filePath)
         {
-           _video.OpenVideo(filePath);
+           _video.OpenDocumentVideo(filePath);
         }
 
         /// <summary>
