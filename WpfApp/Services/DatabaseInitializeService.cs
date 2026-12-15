@@ -500,7 +500,7 @@ namespace WpfApp.Services
             VideoData video = new VideoData()
             {
                 VideoId = 1,
-                DurationMilliseconds = 1019000
+                DurationMilliseconds = 1019018
             };
             DateTime now = DateTime.Now;
             video.CreatedAt = now;
