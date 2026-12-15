@@ -2,85 +2,85 @@
   {
     "VideoId": 1,
     "ChapterId": 1,
-    "Title": "Start",
+    "Title": "開始",
     "StartMilliseconds": 0
   },
   {
     "VideoId": 1,
     "ChapterId": 2,
-    "Title": "S1",
+    "Title": "セクション１",
     "StartMilliseconds": 5200
   },
   {
     "VideoId": 1,
     "ChapterId": 3,
-    "Title": "S2",
+    "Title": "セクション２",
     "StartMilliseconds": 49200
   },
   {
     "VideoId": 1,
     "ChapterId": 4,
-    "Title": "S3",
+    "Title": "セクション３",
     "StartMilliseconds": 94900
   },
   {
     "VideoId": 1,
     "ChapterId": 5,
-    "Title": "S4",
+    "Title": "セクション４",
     "StartMilliseconds": 246500
   },
   {
     "VideoId": 1,
     "ChapterId": 6,
-    "Title": "S5",
+    "Title": "セクション５",
     "StartMilliseconds": 314900
   },
   {
     "VideoId": 1,
     "ChapterId": 7,
-    "Title": "S6",
+    "Title": "セクション６",
     "StartMilliseconds": 427100
   },
   {
     "VideoId": 1,
     "ChapterId": 8,
-    "Title": "S7",
+    "Title": "セクション７",
     "StartMilliseconds": 480000
   },
   {
     "VideoId": 1,
     "ChapterId": 9,
-    "Title": "S8",
+    "Title": "セクション８",
     "StartMilliseconds": 515400
   },
   {
     "VideoId": 1,
     "ChapterId": 10,
-    "Title": "S9",
+    "Title": "セクション９",
     "StartMilliseconds": 574600
   },
   {
     "VideoId": 1,
     "ChapterId": 11,
-    "Title": "S10",
+    "Title": "セクション１０",
     "StartMilliseconds": 632200
   },
   {
     "VideoId": 1,
     "ChapterId": 12,
-    "Title": "S11",
+    "Title": "セクション１１",
     "StartMilliseconds": 668000
   },
   {
     "VideoId": 1,
     "ChapterId": 13,
-    "Title": "S12",
+    "Title": "セクション１２",
     "StartMilliseconds": 740500
   },
   {
     "VideoId": 1,
     "ChapterId": 14,
-    "Title": "End",
+    "Title": "終了",
     "StartMilliseconds": 1014200
   }
 ]

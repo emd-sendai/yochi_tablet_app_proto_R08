@@ -14,7 +14,7 @@
                     Command="{Binding GoToVideoFileSettingsCommand}"/>
             <Button Style="{StaticResource CommonButtonStyle}" 
                     Height="200" Width="200" FontSize="23" Margin="70,0,0,0"
-                    Command="{Binding GoToVideoChaperSettingsCommand}">
+                    Command="{Binding GoToVideoChapterSettingsCommand}">
                 <TextBlock TextAlignment="Center">
                     <Run Text="動画チャプター" />
                     <LineBreak/>

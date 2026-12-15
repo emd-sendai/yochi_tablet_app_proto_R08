@@ -4,8 +4,6 @@ using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
-using System.Threading.Tasks;
-using System.Windows;
 using WpfApp.Common.Models;
 using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
@@ -192,8 +190,8 @@ namespace WpfApp.Screens.Admin.ViewModels
                 _message.ShowMessage($"{FileAddFailureReason.Others.GetErrorMessage()}");
                 return;
             }
-            Debug.WriteLine($"[DEBUG] 動画ファイルの内容を差し替えしました。path : {path}");
-            var message = "以下に対応する動画ファイルの内容を差し替えしました。\n" + SelectedVideo.Label;
+            Debug.WriteLine($"[DEBUG] 動画ファイルの内容を差し替えました。path : {path}");
+            var message = "以下の動画を差し替えました。\n" + SelectedVideo.Label;
 
             // 統合版動画の場合
             if (SelectedVideo.ItemId == 1)

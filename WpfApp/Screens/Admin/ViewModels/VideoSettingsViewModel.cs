@@ -43,7 +43,8 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void GoToVideoChapterSettings()
         {
-
+            var vm = new VideoChapterSettingsViewModel(_nav, _dia, App.VideoRepository, App.VideoChapterRepository);
+            _nav.Navigate(vm);
         }
 
         [RelayCommand]
