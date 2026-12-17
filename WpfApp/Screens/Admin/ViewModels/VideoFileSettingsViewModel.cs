@@ -54,6 +54,9 @@ namespace WpfApp.Screens.Admin.ViewModels
         [ObservableProperty]
         private VideoItemData? selectedVideo;
 
+        [ObservableProperty]
+        private bool isProcessing = false;
+
         public VideoFileSettingsViewModel(NavigationService navigationService, IDialogService dialogService,
             IButtonRepository buttonRepository, IVideoRepository videoRepository)
         {
@@ -129,108 +132,125 @@ namespace WpfApp.Screens.Admin.ViewModels
             var inputedPath = ShowSelectVideoFileDialog();
             if (string.IsNullOrEmpty(inputedPath)) { return; }
 
+            IsProcessing = true;
             string path = SelectedVideo.FilePath;
 
             try
             {
-                if (!File.Exists(path))
-                {
-                    Debug.WriteLine($"[ERROR] 差し替え対象の動画ファイルが存在しません。");
-                    Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
-                    _message.ShowMessage($"差し替え対象の動画ファイルが存在しません。");
-                    return;
-                }
-                _file.UpdateFile(inputedPath, path);
-            }
-            catch (FileNotFoundException ex)
-            {
-                Debug.WriteLine($"[ERROR] {FileAddFailureReason.FileNotFound.GetErrorMessage()}");
-                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
-                Debug.WriteLine(ex);
-                _message.ShowMessage($"{FileAddFailureReason.FileNotFound.GetErrorMessage()}");
-                return;
-            }
-            catch (DirectoryNotFoundException ex)
-            {
-                Debug.WriteLine($"[ERROR] {FileAddFailureReason.DirectoryNotFound.GetErrorMessage()}");
-                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
-                Debug.WriteLine(ex);
-                _message.ShowMessage($"{FileAddFailureReason.DirectoryNotFound.GetErrorMessage()}");
-                return;
-            }
-            catch (UnauthorizedAccessException ex)
-            {
-                Debug.WriteLine($"[ERROR] {FileAddFailureReason.UnauthorizedAccess.GetErrorMessage()}");
-                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
-                Debug.WriteLine(ex);
-                _message.ShowMessage($"{FileAddFailureReason.UnauthorizedAccess.GetErrorMessage()}");
-                return;
-            }
-            catch (PathTooLongException ex)
-            {
-                Debug.WriteLine($"[ERROR] {FileAddFailureReason.PathTooLong.GetErrorMessage()}");
-                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
-                Debug.WriteLine(ex);
-                _message.ShowMessage($"{FileAddFailureReason.PathTooLong.GetErrorMessage()}");
-                return;
-            }
-            catch (IOException ex)
-            {
-                Debug.WriteLine($"[ERROR] {FileAddFailureReason.IO.GetErrorMessage()}");
-                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
-                Debug.WriteLine(ex);
-                _message.ShowMessage($"{FileAddFailureReason.IO.GetErrorMessage()}");
-                return;
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"[ERROR] {FileAddFailureReason.Others.GetErrorMessage()}");
-                Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
-                Debug.WriteLine(ex);
-                _message.ShowMessage($"{FileAddFailureReason.Others.GetErrorMessage()}");
-                return;
-            }
-            Debug.WriteLine($"[DEBUG] 動画ファイルの内容を差し替えました。path : {path}");
-            var message = "以下の動画を差し替えました。\n" + SelectedVideo.Label;
-
-            // 統合版動画の場合
-            if (SelectedVideo.ItemId == 1)
-            {
                 try
                 {
-                    Debug.WriteLine($"[DEBUG] 差し替え後の動画ファイルの総再生時間を取得します。");
-                    Debug.WriteLine($"[DEBUG] path : {path}");
-                    var durationMilliseconds = await _video.GetDurationAsync(path);
-
-                    if (!durationMilliseconds.HasValue)
+                    if (!File.Exists(path))
                     {
-                        throw new Exception("動画ファイルの総再生時間を取得できませんでした。");
+                        Debug.WriteLine($"[ERROR] 差し替え対象の動画ファイルが存在しません。");
+                        Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                        _message.ShowMessage($"差し替え対象の動画ファイルが存在しません。");
+                        return;
                     }
-                    Debug.WriteLine($"[DEBUG] 差し替え後の動画の総再生時間 : {durationMilliseconds.Value}");
-
-                    // 更新用のモデルを作成する
-                    var video = new VideoData()
-                    {
-                        VideoId = 1, // 統合版動画
-                        DurationMilliseconds = durationMilliseconds.Value,
-                        UpdatedAt = DateTime.Now
-                    };
-                    // レコードを更新する
-                    await _videoRepos.UpdateAsync(video);
-                    Debug.WriteLine($"[DEBUG] 統合版動画の総再生時間情報を更新しました。VideoId : 1");
-                    _message.ShowMessage(message + "\n※チャプター設定を確認してください。");
+                    _file.UpdateFile(inputedPath, path);
                 }
-                catch (Exception)
+                catch (FileNotFoundException ex)
                 {
-                    _message.ShowMessage(message + "\nただし、アプリ内部で使用する動画の情報を正常に更新できませんでした。" +
-                        "\n※チャプター設定を確認してください。");
-                    throw;
+                    Debug.WriteLine($"[ERROR] {FileAddFailureReason.FileNotFound.GetErrorMessage()}");
+                    Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                    Debug.WriteLine(ex);
+                    IsProcessing = false;
+                    _message.ShowMessage($"{FileAddFailureReason.FileNotFound.GetErrorMessage()}");
+                    return;
+                }
+                catch (DirectoryNotFoundException ex)
+                {
+                    Debug.WriteLine($"[ERROR] {FileAddFailureReason.DirectoryNotFound.GetErrorMessage()}");
+                    Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                    Debug.WriteLine(ex);
+                    IsProcessing = false;
+                    _message.ShowMessage($"{FileAddFailureReason.DirectoryNotFound.GetErrorMessage()}");
+                    return;
+                }
+                catch (UnauthorizedAccessException ex)
+                {
+                    Debug.WriteLine($"[ERROR] {FileAddFailureReason.UnauthorizedAccess.GetErrorMessage()}");
+                    Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                    Debug.WriteLine(ex);
+                    IsProcessing = false;
+                    _message.ShowMessage($"{FileAddFailureReason.UnauthorizedAccess.GetErrorMessage()}");
+                    return;
+                }
+                catch (PathTooLongException ex)
+                {
+                    Debug.WriteLine($"[ERROR] {FileAddFailureReason.PathTooLong.GetErrorMessage()}");
+                    Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                    Debug.WriteLine(ex);
+                    IsProcessing = false;
+                    _message.ShowMessage($"{FileAddFailureReason.PathTooLong.GetErrorMessage()}");
+                    return;
+                }
+                catch (IOException ex)
+                {
+                    Debug.WriteLine($"[ERROR] {FileAddFailureReason.IO.GetErrorMessage()}");
+                    Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                    Debug.WriteLine(ex);
+                    IsProcessing = false;
+                    _message.ShowMessage($"{FileAddFailureReason.IO.GetErrorMessage()}");
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"[ERROR] {FileAddFailureReason.Others.GetErrorMessage()}");
+                    Debug.WriteLine($"[ERROR] inputedPath : {inputedPath}");
+                    Debug.WriteLine(ex);
+                    IsProcessing = false;
+                    _message.ShowMessage($"{FileAddFailureReason.Others.GetErrorMessage()}");
+                    return;
+                }
+                Debug.WriteLine($"[DEBUG] 動画ファイルの内容を差し替えました。path : {path}");
+                var message = "以下の動画を差し替えました。\n" + SelectedVideo.Label;
+
+                // 統合版動画の場合
+                if (SelectedVideo.ItemId == 1)
+                {
+                    try
+                    {
+                        Debug.WriteLine($"[DEBUG] 差し替え後の動画ファイルの総再生時間を取得します。");
+                        Debug.WriteLine($"[DEBUG] path : {path}");
+                        var durationMilliseconds = await _video.GetDurationAsync(path);
+
+                        if (!durationMilliseconds.HasValue)
+                        {
+                            throw new Exception("動画ファイルの総再生時間を取得できませんでした。");
+                        }
+                        Debug.WriteLine($"[DEBUG] 差し替え後の動画の総再生時間 : {durationMilliseconds.Value}");
+
+                        // 更新用のモデルを作成する
+                        var video = new VideoData()
+                        {
+                            VideoId = 1, // 統合版動画
+                            DurationMilliseconds = durationMilliseconds.Value,
+                            UpdatedAt = DateTime.Now
+                        };
+                        // レコードを更新する
+                        await _videoRepos.UpdateAsync(video);
+                        IsProcessing = false;
+                        Debug.WriteLine($"[DEBUG] 統合版動画の総再生時間情報を更新しました。VideoId : 1");
+                        _message.ShowMessage(message + "\n※チャプター設定を確認してください。");
+                    }
+                    catch (Exception)
+                    {
+                        IsProcessing = false;
+                        _message.ShowMessage(message + "\nただし、アプリ内部で使用する動画の情報を正常に更新できませんでした。" +
+                            "\n※チャプター設定を確認してください。");
+                        throw;
+                    }
+                }
+                // それ以外の場合
+                else
+                {
+                    IsProcessing = false;
+                    _message.ShowMessage(message);
                 }
             }
-            // それ以外の場合
-            else
+            finally
             {
-                _message.ShowMessage(message);
+                IsProcessing = false;
             }
         }
 

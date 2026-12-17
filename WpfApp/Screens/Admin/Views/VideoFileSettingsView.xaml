@@ -26,6 +26,12 @@
             </StackPanel>
         </Grid>
 
+        <StackPanel Grid.Row="1" Height="20" VerticalAlignment="Top"
+                    Visibility="{Binding IsProcessing, Converter={StaticResource BooleanToHiddenVisibilityConverter}}">
+            <TextBlock Text="処理中..." Foreground="#3F51B5" HorizontalAlignment="Right"/>
+            <ProgressBar Width="700" Height="2" IsIndeterminate="True"/>
+        </StackPanel>
+
         <ListBox Grid.Row="1" Height="350" Margin="0,20" FontSize="18" 
                  ItemsSource="{Binding Videos}" DisplayMemberPath="Label" 
                  SelectedItem="{Binding SelectedVideo, Mode=TwoWay}"
