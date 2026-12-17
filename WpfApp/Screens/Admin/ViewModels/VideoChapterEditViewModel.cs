@@ -25,6 +25,8 @@ namespace WpfApp.Screens.Admin.ViewModels
 
         public bool IsNotFirstChapterMode => !IsFirstChapterMode;
 
+        public string StartHintText { get; } = string.Empty;
+
         public string DurationHintText { get; } = string.Empty;
 
         /// <summary>
@@ -54,26 +56,22 @@ namespace WpfApp.Screens.Admin.ViewModels
             _isInsertMode = isInsertMode;
 
             var duration = TimeSpan.FromMilliseconds(_durationMilliseconds);
+            
+            DurationHintText = duration.ToString(@"hh\:mm\:ss\.fff");
 
             if (_isInsertMode)
             {
                 WindowTitle = "動画チャプター新規登録";
-                DurationHintText = $"※動画総再生時間【{duration:hh\\:mm\\:ss\\.fff}】";
             }
             else
             {
                 WindowTitle = "動画チャプター編集";
+
                 // 開始チャプター（開始位置編集不可）の場合
                 if (Chapter.StartMilliseconds == 0L)
                 {
                     IsFirstChapterMode = true;
-                    DurationHintText = $"※編集不可";
-                }
-                // それ以外の場合
-                else
-                {
-
-                    DurationHintText = $"※動画総再生時間【{duration:hh\\:mm\\:ss\\.fff}】";
+                    StartHintText = $"※編集不可";
                 }
             }
         }
@@ -120,6 +118,15 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             ClearErrorMessage();
 
+            // タイトルが空文字やスペースのみの場合
+            if (string.IsNullOrWhiteSpace(Chapter.Title))
+            {
+                IsTitleError = true;
+                FocusTitleRequested?.Invoke();
+                ErrorMessage = "タイトルを1文字以上入力してください。（スペースのみ不可）";
+                return;
+            }
+
             // 開始チャプターモード以外の場合
             if (IsNotFirstChapterMode)
             {
@@ -142,15 +149,6 @@ namespace WpfApp.Screens.Admin.ViewModels
                     ErrorMessage = errorMessage;
                     return;
                 }
-            }
-
-            // タイトルが空文字やスペースのみの場合
-            if (string.IsNullOrWhiteSpace(Chapter.Title))
-            {
-                IsTitleError = true;
-                FocusTitleRequested?.Invoke();
-                ErrorMessage = "タイトルを1文字以上入力してください。（スペースのみ不可）";
-                return;
             }
 
             ConfirmRequested?.Invoke();
