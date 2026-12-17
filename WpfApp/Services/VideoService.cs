@@ -1,15 +1,9 @@
 ﻿using MediaInfo.Analysis;
-using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.IO;
-using System.Text.Json;
 using WpfApp.Common.Enums;
-using WpfApp.Common.Models;
 using WpfApp.Common.ViewModels;
 using WpfApp.Common.Views;
 using WpfApp.Interfaces;
-using WpfApp.Screens.Admin.Models;
-using static WpfApp.Common.ViewModels.VideoPlayerViewModel;
 
 namespace WpfApp.Services
 {
@@ -56,43 +50,6 @@ namespace WpfApp.Services
                 return null;
             }
             return checked((long)ret.General.Duration.TotalMilliseconds);
-        }
-
-        /// <summary>
-        /// チャプターデータを編集用の形式（ChapterItemData）で取得する。（作成中）
-        /// </summary>
-        /// <param name="path"></param>
-        /// <returns></returns>
-        public ObservableCollection<ChapterItemData> GetVideoChapterDatas(string path)
-        {
-            if (!File.Exists(path)) return new ObservableCollection<ChapterItemData>();
-
-            var json = File.ReadAllText(path);
-            var list = JsonSerializer.Deserialize<List<ChapterData>>(json, 
-                new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new List<ChapterData>();
-            Debug.WriteLine($"[DEBUG] チャプターを読み込みました: {path}");
-
-            return new ObservableCollection<ChapterItemData>(
-                list.OrderBy(c => c.Start)
-                    .Select(c => new ChapterItemData(c)));
-        }
-
-        /// <summary>
-        /// チャプター設定データを初期化する。（作成中）
-        /// 動画ファイル差し替え時に実行予定。
-        /// </summary>
-        /// <param name="path"></param>
-        public void ClearChapter(string path)
-        {
-            if (!File.Exists(path)) { return; }
-
-            var chapter = new List<ChapterData>()
-            {
-                new ChapterData { Title = "Start", Start = 0, IsProtected = true }  // 初期値（開始チャプターのみ）
-            };
-
-            // チャプター設定を初期化する
-            File.WriteAllText(path, JsonSerializer.Serialize(chapter, new JsonSerializerOptions { WriteIndented = true }));
         }
     }
 }

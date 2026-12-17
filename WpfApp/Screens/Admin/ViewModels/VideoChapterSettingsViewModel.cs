@@ -2,9 +2,11 @@
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using WpfApp.Common.Models;
 using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
 using WpfApp.Screens.Admin.Models;
+using WpfApp.Screens.Admin.Views;
 using WpfApp.Screens.Menu.ViewModels;
 using WpfApp.Services;
 using WpfApp.Shell.Models;
@@ -22,8 +24,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly NavigationService _nav;
         private readonly IDialogService _dia;
         private readonly IMessageDialogService _message;
-        private readonly IAppPathService _path;
-        private readonly IVideoService _video;
         private readonly IVideoRepository _videoRepos;
         private readonly IVideoChapterRepository _chapterRepos;
 
@@ -37,9 +37,9 @@ namespace WpfApp.Screens.Admin.ViewModels
         private int selectedMode = 1;
 
         /// <summary>
-        /// 動画の総再生時間
+        /// 動画情報
         /// </summary>
-        private long DurationMilliseconds;
+        private VideoData Video = new();
 
         /// <summary>
         /// チャプター一覧
@@ -61,8 +61,6 @@ namespace WpfApp.Screens.Admin.ViewModels
             _videoRepos = videoRepository ?? throw new ArgumentNullException(nameof(videoRepository));
             _chapterRepos = videoChapterRepository ?? throw new ArgumentNullException(nameof(videoChapterRepository));
             _message = new MessageDialogService();
-            _path = new AppPathService();
-            _video = new VideoService();
 
             Title = "動画設定 - 動画チャプター（統合版動画）";
 
@@ -76,12 +74,10 @@ namespace WpfApp.Screens.Admin.ViewModels
             {
                 // 統合版動画の総再生時間を取得する
                 var video = await _videoRepos.GetByIdAsync(1);
-                long durationMilliseconds = 0;
                 if (video != null)
                 {
-                    durationMilliseconds = video.DurationMilliseconds;
+                    Video = video;
                 }
-                DurationMilliseconds = durationMilliseconds;
             }
             catch (Exception)
             {
@@ -110,7 +106,7 @@ namespace WpfApp.Screens.Admin.ViewModels
                     var chapterEdit = new VideoChapterEditData(chapter);
 
                     // チャプター開始位置が総再生時間よりも大きい場合
-                    if (chapterEdit.StartMilliseconds > DurationMilliseconds)
+                    if (chapterEdit.StartMilliseconds > Video.DurationMilliseconds)
                     {
                         chapterEdit.IsStartMillisecondsOutOfRange = true;
                     }
@@ -131,23 +127,67 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// </summary>
         /// <returns></returns>
         [RelayCommand]
-        private void InsertChapter()
+        private async Task InsertChapter()
         {
+            // 新規登録用のモデルを作成する
+            var chapter = new VideoChapterData();
+            var chapterEdit = new VideoChapterEditData(chapter);
 
-            // 新規登録画面に渡すときは新しいモデルを作成して渡す
-            // 入力データが登録不可だった場合、もう一度新規登録に入力データを渡して画面を開く
-            // 一覧の更新
+            // 開始時間の比較対象を作成する
+            IReadOnlyCollection<VideoChapterData> existingChapters = 
+                Chapters.Where(x => !x.IsStartMillisecondsOutOfRange).Select(x => x.ToVideoChapterData()).ToList();
 
-            /*
-            var chapterItemData = new ChapterItemData(new ChapterData());
+            // 新規登録画面を開く
+            var vm = new VideoChapterEditViewModel(chapterEdit, Video.DurationMilliseconds, existingChapters, true);
+            var window = new VideoChapterEditWindow(vm);
 
-            var editedChapterItem = await _dia.ShowDialogAsync<VideoChapterEditViewModel, ChapterItemData>(chapterItemData);
-
-            if (editedChapterItem != null && ValidateChapter(editedChapterItem))
+            if (window.ShowDialog() == true)
             {
-                // 保存処理（チャプターデータにIDを設ける場合ここでID設定処理もする必要がある）
+                var editedChapter = vm.Chapter;
+                if (editedChapter == null)
+                {
+                    _message.ShowMessage($"チャプター情報を登録できません。");
+                    return;
+                }
+
+                // レコード登録用のモデルを作成する
+                var chapterInsert = editedChapter.ToVideoChapterData();
+                // 動画IDを設定する
+                chapterInsert.VideoId = Video.VideoId;
+                // 作成日時、更新日時を設定する
+                var now = DateTime.Now;
+                chapterInsert.CreatedAt = now;
+                chapterInsert.UpdatedAt = now;
+
+                try
+                {
+                    // レコードを登録する
+                    var chapterId = await _chapterRepos.InsertAndGetChapterIdAsync(chapterInsert);
+                    // 採番されたチャプターIDを設定する
+                    chapterInsert.ChapterId = chapterId;
+
+                    // 一覧を更新する
+                    var insertedChapter = new VideoChapterEditData(chapterInsert);
+                    Chapters.Add(insertedChapter);
+                    // 並べ替え
+                    var sortedChapterList = Chapters.OrderBy(x => x.StartMilliseconds).ToList();
+                    Chapters.Clear();
+                    foreach (var sortedChapter in sortedChapterList)
+                    {
+                        Chapters.Add(sortedChapter);
+                    }
+                    SelectedChapter = insertedChapter;
+
+                    _message.ShowMessage("チャプター情報を登録しました。");
+                }
+                catch (Exception ex)
+                {
+                    _message.ShowMessage("チャプター情報を登録できませんでした。");
+                    Debug.WriteLine($"[ERROR] チャプター情報を登録できませんでした。ChapterId：{chapterInsert.ChapterId}");
+                    Debug.WriteLine(ex);
+                    throw;
+                }
             }
-            */
         }
 
         /// <summary>
@@ -155,63 +195,119 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// </summary>
         /// <returns></returns>
         [RelayCommand]
-        private void UpdateChapter()
+        private async Task UpdateChapter()
         {
-            // 編集画面に渡すときは新しいモデルを作成して渡す
-            // 一覧の更新前に再生時間外フラグをfalseにする
+            if (SelectedChapter == null) { return; }
 
-            /*
-            if(SelectedChapterItem == null)
+            // 編集用のモデルを作成する
+            var chapter = SelectedChapter.ToVideoChapterData();
+            var chapterEdit = new VideoChapterEditData(chapter);
+            chapterEdit.IsStartMillisecondsOutOfRange = SelectedChapter.IsStartMillisecondsOutOfRange;
+
+            // 開始時間の比較対象を作成する
+            IReadOnlyCollection<VideoChapterData> existingChapters =
+                Chapters.Where(x => !x.IsStartMillisecondsOutOfRange).Select(x => x.ToVideoChapterData()).ToList();
+
+            // 編集画面を開く
+            var vm = new VideoChapterEditViewModel(chapterEdit, Video.DurationMilliseconds, existingChapters, false);
+            var window = new VideoChapterEditWindow(vm);
+
+            if (window.ShowDialog() == true)
             {
-                _message.ShowMessage($"チャプターを選択してください。");
-                return;
+                var editedChapter = vm.Chapter;
+                if (editedChapter == null)
+                {
+                    _message.ShowMessage($"チャプター情報を更新できません。");
+                    return;
+                }
+
+                // レコード登録用のモデルを作成する
+                var chapterUpdate = editedChapter.ToVideoChapterData();
+                // 更新日時を設定する
+                chapterUpdate.UpdatedAt = DateTime.Now;
+
+                try
+                {
+                    // レコードを更新する
+                    await _chapterRepos.UpdateAsync(chapterUpdate);
+
+                    // 一覧を更新する
+                    var target = Chapters.FirstOrDefault(x => x.ChapterId == chapterUpdate.ChapterId);
+                    if (target == null)
+                    {
+                        LoadChapters();
+                        SelectedChapter = Chapters.FirstOrDefault(x => x.ChapterId == chapterUpdate.ChapterId);
+                    }
+                    else
+                    {
+                        target.Title = chapterUpdate.Title;
+                        target.StartMilliseconds = chapterUpdate.StartMilliseconds;
+                        // 再生時間外フラグをfalseにする
+                        target.IsStartMillisecondsOutOfRange = false;
+                        // 並べ替え
+                        var sortedChapterList = Chapters.OrderBy(x => x.StartMilliseconds).ToList();
+                        Chapters.Clear();
+                        foreach (var sortedChapter in sortedChapterList)
+                        {
+                            Chapters.Add(sortedChapter);
+                        }
+                        var updatedChapter = Chapters.FirstOrDefault(x => x.ChapterId == chapterUpdate.ChapterId);
+                        if (updatedChapter == null)
+                        {
+                            SelectedChapter = null;
+                        }
+                        else
+                        {
+                            SelectedChapter = updatedChapter;
+                        }
+                    }
+                    _message.ShowMessage("チャプター情報を更新しました。");
+                }
+                catch (Exception ex)
+                {
+                    _message.ShowMessage("チャプター情報を更新できませんでした。");
+                    Debug.WriteLine($"[ERROR] チャプター情報を更新できませんでした。ChapterId：{chapterUpdate.ChapterId}");
+                    Debug.WriteLine(ex);
+                    throw;
+                }
             }
-
-            var editedChapterItem = await _dia.ShowDialogAsync<VideoChapterEditViewModel, ChapterItemData>(SelectedChapterItem);
-
-            if (editedChapterItem != null && ValidateChapter(editedChapterItem))
-            {
-                // 保存処理（新規保存になるのを防ぐためにチャプターデータ自体にIDを設けるか、処理用に一覧取得した際に内部IDを振る必要がある）
-            }
-            */
-        }
-
-        /// <summary>
-        /// 入力されたチャプターが登録可能か判定する。
-        /// </summary>
-        /// <returns></returns>
-        private bool CanChapterRegist()
-        {
-            bool result = false;
-
-            // Startの値は既存チャプターとの重複不可
-            // Startは動画の総再生時間未満であること（チャプター設定対象の動画データを取得して判定する必要がある）
-            // Startは前後のチャプターのStartから５秒以上離れていること
-
-            return result;
         }
 
         /// <summary>
         /// チャプターを削除する。
         /// </summary>
         [RelayCommand]
-        private void DeleteChapter()
+        private async Task DeleteChapter()
         {
-            /*
-            if (SelectedChapterItem == null)
-            {
-                _message.ShowMessage($"チャプターを選択してください。");
-                return;
-            }
-
-            // 開始チャプター（00：00：0）は削除できない
-            if (SelectedChapterItem.IsProtected)
+            if (SelectedChapter == null) { return; }
+            if (SelectedChapter.StartMilliseconds == 0)
             {
                 _message.ShowMessage($"このチャプターは削除できません。");
                 return;
             }
-            // 削除処理
-            */
+
+            if (_message.ShowConfirm("選択したチャプターを削除します。\nよろしいですか？"))
+            {
+                var videoId = SelectedChapter.VideoId;
+                var chapterId = SelectedChapter.ChapterId;
+
+                try
+                {
+                    // レコードを削除する
+                    await _chapterRepos.DeleteAsync(videoId, chapterId);
+                    // 一覧を更新する
+                    Chapters.Remove(SelectedChapter);
+                    SelectedChapter = null;
+                    _message.ShowMessage("チャプター情報を削除しました。");
+                }
+                catch (Exception ex)
+                {
+                    _message.ShowMessage("チャプター情報を削除できませんでした。");
+                    Debug.WriteLine($"[ERROR] チャプター情報を削除できませんでした。ChapterId：{chapterId}");
+                    Debug.WriteLine(ex);
+                    throw;
+                }
+            }
         }
 
         [RelayCommand]

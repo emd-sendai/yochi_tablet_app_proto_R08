@@ -191,7 +191,7 @@ namespace WpfApp.Common.Repositories
             return ret;
         }
 
-        public async Task<int> DeleteAsync(VideoChapterData chapter)
+        public async Task<int> DeleteAsync(int videoId, int chapterId)
         {
             await using var connection = await _database.CreateConnectionAsync();
 
@@ -204,8 +204,8 @@ namespace WpfApp.Common.Repositories
                 """;
 
             await using var command = new SqliteCommand(sql, connection);
-            command.Parameters.AddWithValue(ParamVideoId, chapter.VideoId);
-            command.Parameters.AddWithValue(ParamChapterId, chapter.ChapterId);
+            command.Parameters.AddWithValue(ParamVideoId, videoId);
+            command.Parameters.AddWithValue(ParamChapterId, chapterId);
             var ret = await command.ExecuteNonQueryAsync();
             return ret;
         }

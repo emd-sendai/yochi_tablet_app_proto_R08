@@ -67,16 +67,16 @@ namespace WpfApp.Screens.Admin.Models
         /// <summary>
         /// 入力用チャプター開始時間（時）
         /// </summary>
-        public int Hours
+        public long Hours
         {
-            get => (int)Start.Hours;
+            get => Start.Hours;
             set => UpdateStartMilliseconds(value, Minutes, Seconds, Milliseconds);
         }
 
         /// <summary>
         /// 入力用チャプター開始時間（分）
         /// </summary>
-        public int Minutes
+        public long Minutes
         {
             get => Start.Minutes;
             set => UpdateStartMilliseconds(Hours, value, Seconds, Milliseconds);
@@ -85,7 +85,7 @@ namespace WpfApp.Screens.Admin.Models
         /// <summary>
         /// 入力用チャプター開始時間（秒）
         /// </summary>
-        public int Seconds
+        public long Seconds
         {
             get => Start.Seconds;
             set => UpdateStartMilliseconds(Hours, Minutes, value, Milliseconds);
@@ -94,7 +94,7 @@ namespace WpfApp.Screens.Admin.Models
         /// <summary>
         /// 入力用チャプター開始時間（ミリ秒）
         /// </summary>
-        public int Milliseconds
+        public long Milliseconds
         {
             get => Start.Milliseconds;
             set => UpdateStartMilliseconds(Hours, Minutes, Seconds, value);
@@ -108,7 +108,7 @@ namespace WpfApp.Screens.Admin.Models
             StartMilliseconds = videoChapter.StartMilliseconds;
         }
 
-        private void UpdateStartMilliseconds(int hours, int minutes, int seconds, int milliseconds)
+        private void UpdateStartMilliseconds(long hours, long minutes, long seconds, long milliseconds)
         {
             long h = (long)TimeSpan.FromHours(hours).TotalMilliseconds;
             long m = (long)TimeSpan.FromMinutes(minutes).TotalMilliseconds;
@@ -120,10 +120,10 @@ namespace WpfApp.Screens.Admin.Models
         {
             return new VideoChapterData()
             {
-                VideoId = VideoId,
-                ChapterId = ChapterId,
-                Title = Title,
-                StartMilliseconds = StartMilliseconds
+                VideoId = this.VideoId,
+                ChapterId = this.ChapterId,
+                Title = this.Title,
+                StartMilliseconds = this.StartMilliseconds
             };
         }
 

@@ -337,6 +337,9 @@
 
             <!-- ラジオボタンの選択状態切替コンバータ -->
             <conv:SelectedModeToBoolConverter x:Key="SelectedModeToBoolConverter" />
+            
+            <!-- string文字列や空文字をlongに変換するコンバータ -->
+            <conv:LongValueConverter x:Key="LongValueConverter" />
 
         </ResourceDictionary>
 

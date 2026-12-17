@@ -1,69 +1,167 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using WpfApp.Interfaces;
+using WpfApp.Common.Models;
 using WpfApp.Screens.Admin.Models;
-using WpfApp.Services;
 
 namespace WpfApp.Screens.Admin.ViewModels
 {
     /// <summary>
-    /// VideoChapterEditWindow.xamlに対応するViewModel。（作成中）
-    /// 動画チャプター編集画面での処理を行う。
+    /// VideoChapterEditWindow.xamlに対応するViewModel。
+    /// 動画チャプター新規登録・編集画面での処理を行う。
     /// </summary>
-    public partial class VideoChapterEditViewModel : ObservableObject, IDialogResult<ChapterItemData>
+    public partial class VideoChapterEditViewModel : ObservableObject
     {
-        public event EventHandler? RequestClose;
-        public ChapterItemData? Result { get; private set; }
+        public event Action? FocusTitleRequested;
+        public event Action? ConfirmRequested;
+        public event Action? CancelRequested;
 
-        private readonly IMessageDialogService _message;
+        private readonly long _durationMilliseconds;
+        private readonly IReadOnlyCollection<VideoChapterData> _existingChapters;
+        private readonly bool _isInsertMode;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsNotFirstChapterMode))]
+        private bool isFirstChapterMode = false;
+
+        public bool IsNotFirstChapterMode => !IsFirstChapterMode;
+
+        public string DurationHintText { get; } = string.Empty;
 
         /// <summary>
-        /// 編集対象チャプターデータ
+        /// エラーメッセージ
         /// </summary>
         [ObservableProperty]
-        public ChapterItemData chapterItem;
+        private string errorMessage = string.Empty;
 
-        /// <summary>
-        /// 開始時間テキストボックスの活性/非活性フラグ
-        /// </summary>
         [ObservableProperty]
-        public bool canEditStart;
+        private VideoChapterEditData chapter;
 
-        public VideoChapterEditViewModel(ChapterItemData selectedChapterItem)
+        [ObservableProperty]
+        private string windowTitle;
+
+        [ObservableProperty]
+        private bool isStartError = false;
+
+        [ObservableProperty]
+        private bool isTitleError = false;
+
+        public VideoChapterEditViewModel(VideoChapterEditData chapter, long durationMilliseconds, 
+            IReadOnlyCollection<VideoChapterData> existingChapters, bool isInsertMode)
         {
-            _message = new MessageDialogService();
+            Chapter = chapter;
+            _durationMilliseconds = durationMilliseconds;
+            _existingChapters = existingChapters;
+            _isInsertMode = isInsertMode;
 
-            ChapterItem = selectedChapterItem;
+            var duration = TimeSpan.FromMilliseconds(_durationMilliseconds);
 
-            // 開始チャプター（00：00：0）の場合、開始時間テキストボックスを非活性状態にする
-            if (!ChapterItem.IsProtected)
+            if (_isInsertMode)
             {
-                CanEditStart = true;
+                WindowTitle = "動画チャプター新規登録";
+                DurationHintText = $"※動画総再生時間【{duration:hh\\:mm\\:ss\\.fff}】";
+            }
+            else
+            {
+                WindowTitle = "動画チャプター編集";
+                // 開始チャプター（開始位置編集不可）の場合
+                if (Chapter.StartMilliseconds == 0L)
+                {
+                    IsFirstChapterMode = true;
+                    DurationHintText = $"※編集不可";
+                }
+                // それ以外の場合
+                else
+                {
+
+                    DurationHintText = $"※動画総再生時間【{duration:hh\\:mm\\:ss\\.fff}】";
+                }
             }
         }
 
-        /// <summary>
-        /// 編集されたチャプターデータを返して画面を閉じる。
-        /// </summary>
+        private void ClearErrorMessage()
+        {
+            ErrorMessage = string.Empty;
+            IsStartError = false;
+            IsTitleError = false;
+        }
+
+        private string? ValidateChapterStartMilliseconds(long newStartMilliseconds, int? excludeChapterId = null)
+        {
+            if (newStartMilliseconds < 0)
+            {
+                return "開始時間に0未満は設定できません。";
+            }
+
+            if (newStartMilliseconds >= _durationMilliseconds)
+            {
+                return "動画総再生時間未満の開始時間を入力してください。";
+            }
+
+            var otherChapters = _existingChapters.Where(x => x.ChapterId != excludeChapterId).OrderBy(x => x.StartMilliseconds).ToList();
+
+            foreach (var chapter in otherChapters)
+            {
+                long difference = Math.Abs(chapter.StartMilliseconds - newStartMilliseconds);
+
+                if (difference == 0)
+                {
+                    return "既存のチャプターと異なる開始時間を入力してください。";
+                }
+                if (difference < 5000)
+                {
+                    return "既存のチャプターから5秒以上離れた開始時間を入力してください。";
+                }
+            }
+            return null;
+        }
+
         [RelayCommand]
         private void Confirm()
         {
-            // 簡易バリデーション
-            // 開始チャプター（00：00：0）と同じ値ではStartを登録できない
-            // Startを設定できるのは0.1秒単位
+            ClearErrorMessage();
 
-            //Result = ChapterItem;
-            //RequestClose?.Invoke(this, EventArgs.Empty);
+            // 開始チャプターモード以外の場合
+            if (IsNotFirstChapterMode)
+            {
+                string? errorMessage = string.Empty;
+                // 新規登録モードの場合
+                if (_isInsertMode)
+                {
+                    errorMessage = ValidateChapterStartMilliseconds(Chapter.StartMilliseconds);
+                }
+                // 編集モードの場合
+                else
+                {
+                    errorMessage = ValidateChapterStartMilliseconds(Chapter.StartMilliseconds, Chapter.ChapterId);
+                }
+
+                // 開始時間が登録不可の場合
+                if (errorMessage != null)
+                {
+                    IsStartError = true;
+                    ErrorMessage = errorMessage;
+                    return;
+                }
+            }
+
+            // タイトルが空文字やスペースのみの場合
+            if (string.IsNullOrWhiteSpace(Chapter.Title))
+            {
+                IsTitleError = true;
+                FocusTitleRequested?.Invoke();
+                ErrorMessage = "タイトルを1文字以上入力してください。（スペースのみ不可）";
+                return;
+            }
+
+            ConfirmRequested?.Invoke();
         }
 
-        /// <summary>
-        /// 編集状態を初期化して画面を閉じる。
-        /// </summary>
+
+
         [RelayCommand]
         private void Cancel()
         {
-            Result = null;
-            RequestClose?.Invoke(this, EventArgs.Empty);
+            CancelRequested?.Invoke();
         }
     }
 }

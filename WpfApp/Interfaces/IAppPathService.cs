@@ -38,7 +38,6 @@
         string MediaAramashiRoot { get; }
         string MediaMeinAramashiDire { get; }
         string MediaMeinAramashiPath { get; }
-        string MediaMeinAramashiChapterPath { get; }
         string MediaPartsDire { get; }
 
         string GetMediaPartsPath(int partIndex);

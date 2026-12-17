@@ -10,7 +10,7 @@ namespace WpfApp.Common.Repositories.Interfaces
 
         Task<int> UpdateAsync(VideoChapterData chapter);
 
-        Task<int> DeleteAsync(VideoChapterData chapter);
+        Task<int> DeleteAsync(int videoId, int chapterId);
 
         Task<List<VideoChapterData>> GetByVideoIdAsync(int videoId);
     }

@@ -128,7 +128,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             if (string.IsNullOrWhiteSpace(Line1) && string.IsNullOrWhiteSpace(Line2) && string.IsNullOrWhiteSpace(Line3))
             {
-                ErrorMessage = "いずれかの行に1文字以上（スペースを除く）入力してください。";
+                ErrorMessage = "いずれかの行に1文字以上入力してください。（スペースのみ不可）";
                 IsLine1Error = true;
                 IsLine2Error = true;
                 IsLine3Error = true;

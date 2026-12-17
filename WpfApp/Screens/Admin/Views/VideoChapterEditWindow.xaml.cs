@@ -1,17 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using System.Text.RegularExpressions;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using WpfApp.Screens.Admin.ViewModels;
 
 namespace WpfApp.Screens.Admin.Views
 {
@@ -20,11 +10,28 @@ namespace WpfApp.Screens.Admin.Views
     /// </summary>
     public partial class VideoChapterEditWindow : Window
     {
-        private static readonly Regex _numberOnly = new(@"^\d+$");
+        private static readonly Regex _numberOnly = new(@"^[0-9]*$");
 
-        public VideoChapterEditWindow()
+        public VideoChapterEditWindow(VideoChapterEditViewModel vm)
         {
             InitializeComponent();
+
+            DataContext = vm;
+
+            vm.FocusTitleRequested += () =>
+            {
+                TitleTextBox.Focus();
+            };
+
+            vm.ConfirmRequested += () =>
+            {
+                DialogResult = true;
+            };
+
+            vm.CancelRequested += () =>
+            {
+                DialogResult = false;
+            };
         }
 
         private void NumberOnlyTextBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
@@ -34,11 +41,28 @@ namespace WpfApp.Screens.Admin.Views
 
         private void NumberOnlyTextBox_Pasting(object sender, DataObjectPastingEventArgs e)
         {
-            if (!e.SourceDataObject.GetDataPresent(DataFormats.Text)) return;
+            if (!e.SourceDataObject.GetDataPresent(DataFormats.Text))
+            {
+                e.CancelCommand();
+                return;
+            }
 
             var text = e.SourceDataObject.GetData(DataFormats.Text) as string;
-            if (string.IsNullOrEmpty(text) || !_numberOnly.IsMatch(text))
+
+            if (text is null || !_numberOnly.IsMatch(text))
+            {
                 e.CancelCommand();
+            }
+        }
+
+        private void NumberOnlyTextBox_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            // 編集、移動は許可
+            if (e.Key == Key.Back || e.Key == Key.Delete || e.Key == Key.Tab || e.Key == Key.Left || e.Key == Key.Right 
+                || e.Key == Key.Home || e.Key == Key.End || e.Key == Key.Enter)
+            {
+                return;
+            }
         }
     }
 }
