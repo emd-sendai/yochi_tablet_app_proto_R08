@@ -247,7 +247,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void GoToAdminMenu()
         {
-            var vm = new AdminDocumentViewModel(_nav, _dia);
+            var vm = new AdminMenuViewModel(_nav, _dia);
             _nav.Navigate(vm);
         }
 
@@ -269,7 +269,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void GoToAdminDocument()
         {
-            var vm = new AdminDocumentViewModel(_nav, _dia);
+            var vm = new AdminDocumentViewModel(_nav, _dia, _workRepos, App.WorkLandownerRepository, App.ButtonRepository);
             _nav.Navigate(vm);
         }
 
@@ -317,7 +317,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void GoToWorkLandownerManagement()
         {
-            var vm = new WorkLandownerManagementViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository);
+            var vm = new WorkLandownerManagementViewModel(_nav, _dia, _workRepos, App.WorkLandownerRepository);
             _nav.Navigate(vm);
         }
 

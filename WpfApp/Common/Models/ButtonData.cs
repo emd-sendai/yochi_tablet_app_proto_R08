@@ -5,7 +5,8 @@ namespace WpfApp.Common.Models
     public partial class ButtonData : ObservableObject
     {
         /// <summary>
-        /// ボタンタイプ（1:用地補償の手順、2:その他、3:事業全般資料、4:地権者個別資料）
+        /// ボタンタイプ
+        /// （1:用地補償の手順、2:その他、3:事業全般資料、4:地権者個別資料、5:事業全般管理資料、6:地権者個別管理資料）
         /// </summary>
         [ObservableProperty]
         private int type;
@@ -24,7 +25,7 @@ namespace WpfApp.Common.Models
         public string FormattedId => Id.ToString("D3");
 
         /// <summary>
-        /// 資料ディレクトリ名（事業全般資料、地権者個別資料）
+        /// 資料ディレクトリ名（事業全般資料、地権者個別資料、事業全般管理資料、地権者個別管理資料）
         /// </summary>
         public string DocumentDireName => "Document" + Id.ToString("D2");
 

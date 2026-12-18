@@ -224,7 +224,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void GoToAdminMenu()
         {
-            var vm = new AdminDocumentViewModel(_nav, _dia);
+            var vm = new AdminMenuViewModel(_nav, _dia);
             _nav.Navigate(vm);
         }
 
@@ -246,7 +246,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void GoToAdminDocument()
         {
-            var vm = new AdminDocumentViewModel(_nav, _dia);
+            var vm = new AdminDocumentViewModel(_nav, _dia, _workRepos, _workLandownerRepos, App.ButtonRepository);
             _nav.Navigate(vm);
         }
 

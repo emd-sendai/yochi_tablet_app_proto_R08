@@ -205,7 +205,7 @@ namespace WpfApp.Services
 
             int bottonCount = await _buttonRepos.CountAsync();
             // ボタンテーブルにデータが不足している（必須レコードが存在しない）場合
-            if (bottonCount != 31)
+            if (bottonCount != 47)
             {
                 await InsertButtonsInitialDataAsync();
             }
@@ -423,7 +423,7 @@ namespace WpfApp.Services
             List<ButtonData> buttons = LoadButtonsInitialDataFromJson();
 
             // JSONファイルからデータを取得できなかった場合、仮データを作成する
-            if (buttons.Count != 31)
+            if (buttons.Count != 47)
             {
                 // 用地補償の手順（type:1、10個）
                 buttons = CreateDummyInitialData(1, 10);
@@ -433,6 +433,10 @@ namespace WpfApp.Services
                 buttons.AddRange(CreateDummyInitialData(3, 8));
                 // 地権者個別資料（type:4、8個）
                 buttons.AddRange(CreateDummyInitialData(4, 8));
+                // 事業全般管理資料（type:5、8個）
+                buttons.AddRange(CreateDummyInitialData(5, 8));
+                // 地権者個別管理資料（type:6、8個）
+                buttons.AddRange(CreateDummyInitialData(6, 8));
             }
 
             foreach (var button in buttons)

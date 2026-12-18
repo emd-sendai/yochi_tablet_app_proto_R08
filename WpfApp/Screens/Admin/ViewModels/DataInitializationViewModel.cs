@@ -116,7 +116,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         [RelayCommand]
         private void GoToAdminDocument()
         {
-            var vm = new AdminDocumentViewModel(_nav, _dia);
+            var vm = new AdminDocumentViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository, App.ButtonRepository);
             _nav.Navigate(vm);
         }
 

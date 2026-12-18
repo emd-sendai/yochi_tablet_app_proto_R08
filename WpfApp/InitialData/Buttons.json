@@ -153,5 +153,85 @@
     "Type": 4,
     "Id": 8,
     "Content": "その他"
+  },
+  {
+    "Type": 5,
+    "Id": 1,
+    "Content": "項目１"
+  },
+  {
+    "Type": 5,
+    "Id": 2,
+    "Content": "項目２"
+  },
+  {
+    "Type": 5,
+    "Id": 3,
+    "Content": "項目３"
+  },
+  {
+    "Type": 5,
+    "Id": 4,
+    "Content": "項目４"
+  },
+  {
+    "Type": 5,
+    "Id": 5,
+    "Content": "項目５"
+  },
+  {
+    "Type": 5,
+    "Id": 6,
+    "Content": "項目６"
+  },
+  {
+    "Type": 5,
+    "Id": 7,
+    "Content": "項目７"
+  },
+  {
+    "Type": 5,
+    "Id": 8,
+    "Content": "項目８"
+  },
+  {
+    "Type": 6,
+    "Id": 1,
+    "Content": "項目１"
+  },
+  {
+    "Type": 6,
+    "Id": 2,
+    "Content": "項目２"
+  },
+  {
+    "Type": 6,
+    "Id": 3,
+    "Content": "項目３"
+  },
+  {
+    "Type": 6,
+    "Id": 4,
+    "Content": "項目４"
+  },
+  {
+    "Type": 6,
+    "Id": 5,
+    "Content": "項目５"
+  },
+  {
+    "Type": 6,
+    "Id": 6,
+    "Content": "項目６"
+  },
+  {
+    "Type": 6,
+    "Id": 7,
+    "Content": "項目７"
+  },
+  {
+    "Type": 6,
+    "Id": 8,
+    "Content": "項目８"
   }
 ]
