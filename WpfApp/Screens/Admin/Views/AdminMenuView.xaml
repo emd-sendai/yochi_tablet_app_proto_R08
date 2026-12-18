@@ -18,10 +18,10 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" HorizontalAlignment="Center" Orientation="Vertical">
-            <TextBlock Text="" FontSize="18" Foreground="#3F51B5" FontWeight="Bold" HorizontalAlignment="Center"/>
+            <TextBlock Text="管理機能設定" FontSize="18" Foreground="#3F51B5" FontWeight="Bold" HorizontalAlignment="Center"/>
             <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
                 <Button Content="管理資料" FontSize="22" Height="60" Width="250" Margin="0,0,0,0"
-                    Command="{Binding GoToAdminDocumentCommand}" Style="{StaticResource CommonButtonStyle}"/>
+                    Command="{Binding GoToAdminDocumentSettingsCommand}" Style="{StaticResource CommonButtonStyle}"/>
             </StackPanel>
         </StackPanel>
 

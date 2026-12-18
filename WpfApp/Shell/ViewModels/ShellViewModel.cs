@@ -32,6 +32,9 @@ namespace WpfApp.Shell.ViewModels
         [ObservableProperty]
         private bool isExpander3Open = true;
 
+        [ObservableProperty]
+        private bool isExpander4Open = true;
+
         public ShellViewModel()
         {
         }

@@ -25,7 +25,6 @@ namespace WpfApp.Screens.Menu.ViewModels
         private readonly IDialogService _dia;
         private readonly IMessageDialogService _message;
         private readonly ShutdownService _shutdownService;
-        private readonly ResourceInitializeService _initializer;
 
         public Type HeaderType => typeof(HeaderType003View);
         public Type SidebarType => typeof(SidebarType001View);
@@ -47,7 +46,6 @@ namespace WpfApp.Screens.Menu.ViewModels
             _dia = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
             _message = new MessageDialogService();
             _shutdownService = new ShutdownService();
-            _initializer = new ResourceInitializeService();
 
             Title = "用地交渉試作品アプリ(試作品)";
             Subtitle = "R8.12 ver.";
@@ -84,7 +82,7 @@ namespace WpfApp.Screens.Menu.ViewModels
         /// パスワードの照合に成功した場合、管理メニュー画面に遷移する。
         /// </summary>
         [RelayCommand]
-        private void GoToAdminMenu()
+        private void GoToAdminMainMenu()
         {
             // パスワードが未照合の状態で管理メニューを開く場合
             if (!isPasswordCorrect)
@@ -119,7 +117,7 @@ namespace WpfApp.Screens.Menu.ViewModels
                         if (result == true)
                         {
                             isPasswordCorrect = true;
-                            _nav.Navigate(new AdminMenuViewModel(_nav, _dia));
+                            _nav.Navigate(new AdminMainMenuViewModel(_nav, _dia));
                         }
                     }
                 }
@@ -127,7 +125,7 @@ namespace WpfApp.Screens.Menu.ViewModels
             // パスワードが照合済の状態でサイドバーを開く場合
             else if (isPasswordCorrect)
             {
-                _nav.Navigate(new AdminMenuViewModel(_nav, _dia));
+                _nav.Navigate(new AdminMainMenuViewModel(_nav, _dia));
             }
         }
 

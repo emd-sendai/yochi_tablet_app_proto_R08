@@ -12,7 +12,7 @@
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top">
             <!-- 管理メニューアイコンボタン -->
             <Button Style="{StaticResource IconTextButtonStyle}" 
-                Margin="5,10,5,10" Command="{Binding GoToAdminMenuCommand}">
+                Margin="5,10,5,10" Command="{Binding GoToAdminMainMenuCommand}">
                 <StackPanel Orientation="Vertical" >
                     <materialDesign:PackIcon Kind="HomeLock" Style="{StaticResource ITButtonIconStyle}"/>
                     <TextBlock Text="管理メニュー" Style="{StaticResource ITButtonTextStyle}"/>

@@ -153,9 +153,11 @@ namespace WpfApp.Services
                 DocumentMenuViewModel => new DocumentMenuView(),
 
                 /* 管理メニュー */
-                AdminMenuViewModel => new AdminMenuView(),
+                AdminMainMenuViewModel => new AdminMainMenuView(),
                 // 管理資料
                 AdminDocumentViewModel => new AdminDocumentView(),
+                // アプリ全般設定
+                AdminMenuViewModel => new AdminMenuView(),
 
                 // 補償のあらまし設定
                 AramashiMenuSettingsViewModel => new AramashiMenuSettingsView(),

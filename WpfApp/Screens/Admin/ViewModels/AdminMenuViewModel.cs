@@ -22,7 +22,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private string title;
 
         [ObservableProperty]
-        private int selectedMode = 100;
+        private int selectedMode = 101;
 
         public AdminMenuViewModel(NavigationService navigationService, IDialogService dialogService)
         {
@@ -30,16 +30,10 @@ namespace WpfApp.Screens.Admin.ViewModels
             _dia = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
             _message = new MessageDialogService();
 
-            Title = "管理メニュー";
+            Title = "アプリ全般設定";
         }
 
-        /// <summary>
-        /// 管理メニュー画面に留まる。（バインドエラー防止用）
-        /// </summary>
-        [RelayCommand]
-        private void GoToAdminMenu()
-        {
-        }
+
 
         /// <summary>
         /// メインメニュー画面に遷移する。
@@ -54,13 +48,27 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 管理資料画面に遷移する。
+        /// 管理メニュー画面に遷移する。
         /// </summary>
         [RelayCommand]
-        private void GoToAdminDocument()
+        private void GoToAdminMainMenu()
         {
-            var vm = new AdminDocumentViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository, App.ButtonRepository);
+            var vm = new AdminMainMenuViewModel(_nav, _dia);
             _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// アプリ全般設定画面に留まる。（バインドエラー防止用）
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminMenu()
+        {
+        }
+
+        [RelayCommand]
+        private void GoToAdminDocumentSettings()
+        {
+            // 未作成
         }
 
         /// <summary>

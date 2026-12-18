@@ -21,21 +21,37 @@
             <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar100" Margin="1,5,0,0" 
                          IsChecked="{Binding SelectedMode, Mode=OneWay,  
                                      Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=100}"
-                         Command="{Binding GoToAdminMenuCommand}">
+                         Command="{Binding GoToAdminMainMenuCommand}">
                 <StackPanel Orientation="Horizontal" >
                     <materialDesign:PackIcon Kind="HomeLockOpen" Width="25" Height="35" Margin="0,0,5,0"/>
                     <TextBlock Text="管理メニュー"  FontWeight="Bold" VerticalAlignment="Center"/>
                 </StackPanel>
             </RadioButton>
 
-            <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar0" Margin="2,5,0,0" 
+            <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar101" Margin="2,5,0,0" 
                          IsChecked="{Binding SelectedMode, Mode=OneWay, 
-                                     Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=0}"
-                         Command="{Binding GoToAdminDocumentCommand}">
-                <TextBlock Text="管理資料" Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
+                                     Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=101}"
+                         Command="{Binding GoToAdminMenuCommand}">
+                <TextBlock Text="アプリ全般設定" Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
             </RadioButton>
 
             <Expander IsExpanded="{Binding DataContext.IsExpander1Open, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}"
+                      Cursor="Hand">
+                <Expander.Header>
+                    <TextBlock Text="管理機能表示設定" FontSize="20" FontWeight="Bold" />
+                </Expander.Header>
+                <StackPanel Orientation="Vertical" Margin="20,0,0,0">
+                    <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar0" 
+                                 IsChecked="{Binding SelectedMode, Mode=OneWay, 
+                                             Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=0}"
+                                 Command="{Binding GoToAdminDocumentAramashiSettingsCommand}">
+                        <TextBlock Text="管理資料" 
+                                   Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
+                    </RadioButton>
+                </StackPanel>
+            </Expander>
+
+            <Expander IsExpanded="{Binding DataContext.IsExpander2Open, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}"
                       Cursor="Hand">
                 <Expander.Header>
                     <TextBlock Text="メイン機能表示設定" FontSize="20" FontWeight="Bold" />
@@ -58,7 +74,7 @@
                 </StackPanel>
             </Expander>
 
-            <Expander IsExpanded="{Binding DataContext.IsExpander2Open, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}"
+            <Expander IsExpanded="{Binding DataContext.IsExpander3Open, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}"
                       Cursor="Hand">
                 <Expander.Header>
                     <TextBlock Text="事業・地権者情報設定" FontSize="20" FontWeight="Bold" />
@@ -88,7 +104,7 @@
                 </StackPanel>
             </Expander>
 
-            <Expander IsExpanded="{Binding DataContext.IsExpander3Open, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}"
+            <Expander IsExpanded="{Binding DataContext.IsExpander4Open, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}"
                       Cursor="Hand">
                 <Expander.Header>
                     <TextBlock Text="アプリデータ設定" FontSize="20" FontWeight="Bold" />

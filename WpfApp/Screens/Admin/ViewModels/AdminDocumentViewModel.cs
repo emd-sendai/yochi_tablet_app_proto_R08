@@ -27,8 +27,8 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly IWorkLandownerRepository _workLandownerRepos;
         private readonly IButtonRepository _buttonRepos;
 
-        public Type HeaderType => typeof(HeaderType004View);
-        public Type SidebarType => typeof(SidebarType003View);
+        public Type HeaderType => typeof(HeaderType001View);
+        public Type SidebarType => typeof(SidebarType004View);
 
         [ObservableProperty]
         private string title;
@@ -229,12 +229,6 @@ namespace WpfApp.Screens.Admin.ViewModels
             ShowTestMessage();
         }
 
-        [RelayCommand]
-        private void GoBack()
-        {
-            _nav.GoBack();
-        }
-
         /// <summary>
         /// メインメニュー画面に遷移する。
         /// </summary>
@@ -251,9 +245,9 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// 管理メニュー画面に遷移する。
         /// </summary>
         [RelayCommand]
-        private void GoToAdminMenu()
+        private void GoToAdminMainMenu()
         {
-            var vm = new AdminMenuViewModel(_nav, _dia);
+            var vm = new AdminMainMenuViewModel(_nav, _dia);
             _nav.Navigate(vm);
         }
 
@@ -266,72 +260,12 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 補償のあらまし設定画面に遷移する。
+        /// アプリ全般設定画面に遷移する。
         /// </summary>
         [RelayCommand]
-        private void GoToAramashiMenuSettings()
+        private void GoToAdminMenu()
         {
-            var vm = new AramashiMenuSettingsViewModel(_nav, _dia);
-            _nav.Navigate(vm);
-        }
-
-        /// <summary>
-        /// 各種資料設定画面に遷移する。
-        /// </summary>
-        [RelayCommand]
-        private void GoToDocumentMenuSettings()
-        {
-            var vm = new DocumentMenuSettingsViewModel(_nav, _dia);
-            _nav.Navigate(vm);
-        }
-
-        /// <summary>
-        /// 事業情報管理画面に遷移する。
-        /// </summary>
-        [RelayCommand]
-        private void GoToWorkManagement()
-        {
-            var vm = new WorkManagementViewModel(_nav, _dia, App.WorkRepository);
-            _nav.Navigate(vm);
-        }
-
-        /// <summary>
-        /// 地権者情報管理画面に遷移する。
-        /// </summary>
-        [RelayCommand]
-        private void GoToLandownerManagement()
-        {
-            var vm = new LandownerManagementViewModel(_nav, _dia, App.LandownerRepository, App.WorkLandownerRepository);
-            _nav.Navigate(vm);
-        }
-
-        /// <summary>
-        /// 事業実績管理画面に遷移する。
-        /// </summary>
-        [RelayCommand]
-        private void GoToWorkLandownerManagement()
-        {
-            var vm = new WorkLandownerManagementViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository);
-            _nav.Navigate(vm);
-        }
-
-        /// <summary>
-        /// 管理者パスワード設定画面に遷移する。
-        /// </summary>
-        [RelayCommand]
-        private void GoToAdminPasswordSettings()
-        {
-            var vm = new AdminPasswordSettingsViewModel(_nav, _dia, App.AdminPasswordRepository);
-            _nav.Navigate(vm);
-        }
-
-        /// <summary>
-        /// データ初期化画面に遷移する。
-        /// </summary>
-        [RelayCommand]
-        private void GoToDataInitialization()
-        {
-            var vm = new DataInitializationViewModel(_nav, _dia);
+            var vm = new AdminMenuViewModel(_nav, _dia);
             _nav.Navigate(vm);
         }
     }
