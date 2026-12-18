@@ -7,7 +7,12 @@
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="800">
     <Grid>
-        <!-- サイドバー -->
-        <ContentPresenter Content="{Binding SidebarContent, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+
+        <ScrollViewer ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <!-- サイドバー -->
+            <ContentPresenter Content="{Binding SidebarContent, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+        </ScrollViewer>
+        
     </Grid>
 </UserControl>
