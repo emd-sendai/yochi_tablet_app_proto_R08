@@ -28,6 +28,13 @@
                 </StackPanel>
             </RadioButton>
 
+            <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar102" Margin="2,5,0,0" 
+                         IsChecked="{Binding SelectedMode, Mode=OneWay, 
+                                     Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=102}"
+                         Command="{Binding GoToAdminDocumentCommand}">
+                <TextBlock Text="管理資料" Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
+            </RadioButton>
+
             <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar101" Margin="2,5,0,0" 
                          IsChecked="{Binding SelectedMode, Mode=OneWay, 
                                      Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=101}"
@@ -44,7 +51,7 @@
                     <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar0" 
                                  IsChecked="{Binding SelectedMode, Mode=OneWay, 
                                              Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=0}"
-                                 Command="{Binding GoToAdminDocumentAramashiSettingsCommand}">
+                                 Command="{Binding GoToAdminDocumentSettingsCommand}">
                         <TextBlock Text="管理資料" 
                                    Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
                     </RadioButton>

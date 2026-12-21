@@ -57,7 +57,14 @@ namespace WpfApp.Screens.Admin.Views
                     styleName = "DocumentLandownerPreviewButtonStyle";
                     maxLength = 7;
                     break;
-
+                case 5:
+                    styleName = "DocumentWorksPreviewButtonStyle";
+                    maxLength = 7;
+                    break;
+                case 6:
+                    styleName = "DocumentLandownerPreviewButtonStyle";
+                    maxLength = 7;
+                    break;
             }
 
             // プレビューボタンのスタイル

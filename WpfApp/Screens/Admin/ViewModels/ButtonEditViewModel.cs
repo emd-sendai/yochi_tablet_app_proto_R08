@@ -69,7 +69,7 @@ namespace WpfApp.Screens.Admin.ViewModels
                 Line2 = lines.ElementAtOrDefault(1) ?? "";
                 Line3 = lines.ElementAtOrDefault(2) ?? "";
             }
-            else if (_category == ButtonTypeCategory.Document)
+            else if (_category == ButtonTypeCategory.Document || _category == ButtonTypeCategory.AdminDocument)
             {
                 var lines = (content ?? "").Split(new[] { "\r\n", "\n", "\r" }, StringSplitOptions.None);
                 Line1 = lines.ElementAtOrDefault(0) ?? "";
@@ -84,7 +84,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             {
                 Content = string.Join("\n", new[] { Line1, Line2, Line3 }.Where(l => !string.IsNullOrWhiteSpace(l)));
             }
-            else if (_category == ButtonTypeCategory.Document)
+            else if (_category == ButtonTypeCategory.Document || _category == ButtonTypeCategory.AdminDocument)
             {
                 Content = string.Join("\n", new[] { Line1, Line2}.Where(l => !string.IsNullOrWhiteSpace(l)));
             }

@@ -79,6 +79,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             return SelectedMode switch
             {
+                0 => $"管理資料 - ",
                 1 => $"補償のあらまし - ",
                 2 => $"各種資料 - ",
                 _ => ""
@@ -98,6 +99,11 @@ namespace WpfApp.Screens.Admin.ViewModels
             {
                 ButtonTypes.Add(createButtonTypeData(3, "事業全般資料"));
                 ButtonTypes.Add(createButtonTypeData(4, "地権者個別資料"));
+            }
+            else if (_category == ButtonTypeCategory.AdminDocument)
+            {
+                ButtonTypes.Add(createButtonTypeData(5, "事業全般管理資料"));
+                ButtonTypes.Add(createButtonTypeData(6, "地権者個別管理資料"));
             }
         }
 
@@ -194,16 +200,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 管理メニュー画面に遷移する。
-        /// </summary>
-        [RelayCommand]
-        private void GoToAdminMenu()
-        {
-            var vm = new AdminMenuViewModel(_nav, _dia);
-            _nav.Navigate(vm);
-        }
-
-        /// <summary>
         /// メインメニュー画面に遷移する。
         /// </summary>
         [RelayCommand]
@@ -216,12 +212,44 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
+        /// 管理メニュー画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminMainMenu()
+        {
+            var vm = new AdminMainMenuViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
         /// 管理資料画面に遷移する。
         /// </summary>
         [RelayCommand]
         private void GoToAdminDocument()
         {
-            var vm = new AdminDocumentViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository, _buttonRepos);
+            var vm = new AdminDocumentViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository, App.ButtonRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// アプリ全般設定画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminMenu()
+        {
+            var vm = new AdminMenuViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 管理資料設定画面に遷移する。
+        /// 管理資料のボタンを表示中の場合は遷移しない。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminDocumentSettings()
+        {
+            if (SelectedMode == 0) { return; }
+            var vm = new AdminDocumentSettingsViewModel(_nav, _dia);
             _nav.Navigate(vm);
         }
 

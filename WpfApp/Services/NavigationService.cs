@@ -159,6 +159,9 @@ namespace WpfApp.Services
                 // アプリ全般設定
                 AdminMenuViewModel => new AdminMenuView(),
 
+                // 管理資料設定
+                AdminDocumentSettingsViewModel => new AdminDocumentSettingsView(),
+
                 // 補償のあらまし設定
                 AramashiMenuSettingsViewModel => new AramashiMenuSettingsView(),
                 // 補償のあらまし設定 - パンフレットファイル設定

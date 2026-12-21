@@ -3,6 +3,7 @@
     public enum ButtonTypeCategory
     {
         Aramashi,
-        Document
+        Document,
+        AdminDocument
     }
 }

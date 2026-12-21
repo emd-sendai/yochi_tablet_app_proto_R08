@@ -28,16 +28,16 @@
                 </StackPanel>
             </RadioButton>
 
-            <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar0" Margin="2,5,0,0" 
+            <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar102" Margin="2,5,0,0" 
                          IsChecked="{Binding SelectedMode, Mode=OneWay, 
-                                     Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=0}"
+                                     Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=102}"
                          Command="{Binding GoToAdminDocumentCommand}">
                 <TextBlock Text="管理資料" Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
             </RadioButton>
 
-            <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar1" Margin="2,5,0,0" 
+            <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar101" Margin="2,5,0,0" 
                          IsChecked="{Binding SelectedMode, Mode=OneWay, 
-                                     Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=1}"
+                                     Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=101}"
                          Command="{Binding GoToAdminMenuCommand}">
                 <TextBlock Text="アプリ全般設定" Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
             </RadioButton>

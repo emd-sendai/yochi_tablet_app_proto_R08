@@ -34,7 +34,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private string title;
 
         [ObservableProperty]
-        private int selectedMode = 0;
+        private int selectedMode = 102;
 
         /// <summary>
         /// ボタンの名称表示用ボタンデータリスト（事業全般管理資料）

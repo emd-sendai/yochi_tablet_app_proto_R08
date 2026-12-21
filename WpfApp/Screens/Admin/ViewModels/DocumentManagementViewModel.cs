@@ -84,16 +84,6 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 管理メニュー画面に遷移する。
-        /// </summary>
-        [RelayCommand]
-        private void GoToAdminMenu()
-        {
-            var vm = new AdminMenuViewModel(_nav, _dia);
-            _nav.Navigate(vm);
-        }
-
-        /// <summary>
         /// メインメニュー画面に遷移する。
         /// </summary>
         [RelayCommand]
@@ -106,12 +96,42 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
+        /// 管理メニュー画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminMainMenu()
+        {
+            var vm = new AdminMainMenuViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
         /// 管理資料画面に遷移する。
         /// </summary>
         [RelayCommand]
         private void GoToAdminDocument()
         {
-            var vm = new AdminDocumentViewModel(_nav, _dia, _workRepos, App.WorkLandownerRepository, App.ButtonRepository);
+            var vm = new AdminDocumentViewModel(_nav, _dia, App.WorkRepository, App.WorkLandownerRepository, App.ButtonRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// アプリ全般設定画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminMenu()
+        {
+            var vm = new AdminMenuViewModel(_nav, _dia);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
+        /// 管理資料設定画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToAdminDocumentSettings()
+        {
+            var vm = new AdminDocumentSettingsViewModel(_nav, _dia);
             _nav.Navigate(vm);
         }
 
