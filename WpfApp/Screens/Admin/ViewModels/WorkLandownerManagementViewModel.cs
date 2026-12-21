@@ -161,7 +161,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             if (_message.ShowConfirm("地権者個別資料も削除されます。\nよろしいですか？"))
             {
                 // 削除対象のディレクトリを取得する
-                var direPath = _path.GetLandownerDire(SelectedWork.FormattedWorkId, SelectedLandowner.FormattedLandownerId);
+                var direPath = _path.GetDocumentLandownerDire(SelectedWork.FormattedWorkId, SelectedLandowner.FormattedLandownerId);
 
                 try
                 {

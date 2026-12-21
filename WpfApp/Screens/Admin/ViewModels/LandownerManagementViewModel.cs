@@ -198,7 +198,7 @@ namespace WpfApp.Screens.Admin.ViewModels
                     // 削除対象となるディレクトリを取得する
                     foreach (var worklandowner in workLandowners)
                     {
-                        var path = _path.GetLandownerDire(worklandowner.FormattedWorkId, worklandowner.FormattedLandownerId);
+                        var path = _path.GetDocumentLandownerDire(worklandowner.FormattedWorkId, worklandowner.FormattedLandownerId);
                         pathList.Add(path);
                     }
                 }

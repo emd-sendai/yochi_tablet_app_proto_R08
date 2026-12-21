@@ -113,7 +113,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             if (SelectedLandowner == null) { return; }
             if (SelectedDocument == null) { return; }
 
-            var direPath = _path.GetLandownerDocumentDire(SelectedWork.FormattedWorkId, SelectedLandowner.FormattedLandownerId,
+            var direPath = _path.GetDocumentLandownerDocDire(SelectedWork.FormattedWorkId, SelectedLandowner.FormattedLandownerId,
                 SelectedDocument.DocumentDireName);
             var vm = new FileManagementViewModel(_nav, _dia, SelectedMode, SelectedDocument.SidebarLabelText, Title, direPath);
             _nav.Navigate(vm);

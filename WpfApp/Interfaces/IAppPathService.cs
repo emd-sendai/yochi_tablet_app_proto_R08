@@ -28,11 +28,16 @@
         string GetOthersDocumentDire(string formattedId);
 
         string DocumentRoot { get; }
+        string GetDocumentWorkDire(string formattedWorkId);
+        string GetDocumentWorkDocDire(string formattedWorkId, string buttonFolderName);
+        string GetDocumentLandownerDire(string formattedWorkId, string formattedLandownerId);
+        string GetDocumentLandownerDocDire(string formattedWorkId, string formattedLandownerId, string buttonFolderName);
 
-        string GetWorkRootDire(string formattedWorkId);
-        string GetWorkDocumentDire(string formattedWorkId, string buttonFolderName);
-        string GetLandownerDire(string formattedWorkId, string formattedLandownerId);
-        string GetLandownerDocumentDire(string formattedWorkId, string formattedLandownerId, string buttonFolderName);
+        string AdminDocumentRoot { get; }
+        string GetAdminDocumentWorkDire(string formattedWorkId);
+        string GetAdminDocumentWorkDocDire(string formattedWorkId, string buttonFolderName);
+        string GetAdminDocumentLandownerDire(string formattedWorkId, string formattedLandownerId);
+        string GetAdminDocumentLandownerDocDire(string formattedWorkId, string formattedLandownerId, string buttonFolderName);
 
         string MediaResourcesRoot { get; }
         string MediaAramashiRoot { get; }

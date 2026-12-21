@@ -185,13 +185,15 @@ namespace WpfApp.Screens.Documents.ViewModels
         private void OpenWorkDocument(int buttonId)
         {
             if (SelectedWork == null) { return; }
-            if (!WorkButtonsContainsIndex(buttonId)) { return; }
 
-            var folderName = WorkButtons[buttonId].DocumentDireName;
+            var targetButton = WorkButtons.FirstOrDefault(x => x.Id == buttonId);
+            if (targetButton == null) { return; }
+
+            var folderName = targetButton.DocumentDireName;
 
             if (string.IsNullOrWhiteSpace(folderName)) { return; }
 
-            var direPath = _path.GetWorkDocumentDire(SelectedWork.FormattedWorkId, folderName);
+            var direPath = _path.GetDocumentWorkDocDire(SelectedWork.FormattedWorkId, folderName);
             var list = _file.GetFiles(direPath);
 
             // 資料が存在しない場合
@@ -208,57 +210,52 @@ namespace WpfApp.Screens.Documents.ViewModels
             }
         }
 
-        private bool WorkButtonsContainsIndex(int index)
-        {
-            return index < WorkButtons.Count;
-        }
-
         [RelayCommand]
         private void OpenWorkDocument01()
-        {
-            OpenWorkDocument(0);
-        }
-
-        [RelayCommand]
-        private void OpenWorkDocument02()
         {
             OpenWorkDocument(1);
         }
 
         [RelayCommand]
-        private void OpenWorkDocument03()
+        private void OpenWorkDocument02()
         {
             OpenWorkDocument(2);
         }
 
         [RelayCommand]
-        private void OpenWorkDocument04()
+        private void OpenWorkDocument03()
         {
             OpenWorkDocument(3);
         }
 
         [RelayCommand]
-        private void OpenWorkDocument05()
+        private void OpenWorkDocument04()
         {
             OpenWorkDocument(4);
         }
 
         [RelayCommand]
-        private void OpenWorkDocument06()
+        private void OpenWorkDocument05()
         {
             OpenWorkDocument(5);
         }
 
         [RelayCommand]
-        private void OpenWorkDocument07()
+        private void OpenWorkDocument06()
         {
             OpenWorkDocument(6);
         }
 
         [RelayCommand]
-        private void OpenWorkDocument08()
+        private void OpenWorkDocument07()
         {
             OpenWorkDocument(7);
+        }
+
+        [RelayCommand]
+        private void OpenWorkDocument08()
+        {
+            OpenWorkDocument(8);
         }
 
         /// <summary>
@@ -269,13 +266,15 @@ namespace WpfApp.Screens.Documents.ViewModels
         {
             if (SelectedWork == null) { return; }
             if (SelectedLandowner == null) { return; }
-            if (!LandownerButtonsContainsIndex(buttonId)) { return; }
 
-            var folderName = LandownerButtons[buttonId].DocumentDireName;
+            var targetButton = LandownerButtons.FirstOrDefault(x => x.Id == buttonId);
+            if (targetButton == null) { return; }
+
+            var folderName = targetButton.DocumentDireName;
 
             if (string.IsNullOrWhiteSpace(folderName)) { return; }
 
-            var direPath = _path.GetLandownerDocumentDire(SelectedWork.FormattedWorkId, 
+            var direPath = _path.GetDocumentLandownerDocDire(SelectedWork.FormattedWorkId, 
                 SelectedLandowner.FormattedLandownerId, folderName);
             var list = _file.GetFiles(direPath);
 
@@ -293,57 +292,52 @@ namespace WpfApp.Screens.Documents.ViewModels
             }
         }
 
-        private bool LandownerButtonsContainsIndex(int index)
-        {
-            return index < LandownerButtons.Count;
-        }
-
         [RelayCommand]
         private void OpenLandownerDocument01()
-        {
-            OpenLandownerDocument(0);
-        }
-
-        [RelayCommand]
-        private void OpenLandownerDocument02()
         {
             OpenLandownerDocument(1);
         }
 
         [RelayCommand]
-        private void OpenLandownerDocument03()
+        private void OpenLandownerDocument02()
         {
             OpenLandownerDocument(2);
         }
 
         [RelayCommand]
-        private void OpenLandownerDocument04()
+        private void OpenLandownerDocument03()
         {
             OpenLandownerDocument(3);
         }
 
         [RelayCommand]
-        private void OpenLandownerDocument05()
+        private void OpenLandownerDocument04()
         {
             OpenLandownerDocument(4);
         }
 
         [RelayCommand]
-        private void OpenLandownerDocument06()
+        private void OpenLandownerDocument05()
         {
             OpenLandownerDocument(5);
         }
 
         [RelayCommand]
-        private void OpenLandownerDocument07()
+        private void OpenLandownerDocument06()
         {
             OpenLandownerDocument(6);
         }
 
         [RelayCommand]
-        private void OpenLandownerDocument08()
+        private void OpenLandownerDocument07()
         {
             OpenLandownerDocument(7);
+        }
+
+        [RelayCommand]
+        private void OpenLandownerDocument08()
+        {
+            OpenLandownerDocument(8);
         }
 
         /// <summary>

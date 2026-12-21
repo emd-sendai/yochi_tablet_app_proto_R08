@@ -81,7 +81,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             if (SelectedWork == null) { return; }
             if (SelectedDocument == null) { return; }
 
-            var direPath = _path.GetWorkDocumentDire(SelectedWork.FormattedWorkId, SelectedDocument.DocumentDireName);
+            var direPath = _path.GetDocumentWorkDocDire(SelectedWork.FormattedWorkId, SelectedDocument.DocumentDireName);
             var vm = new FileManagementViewModel(_nav, _dia, SelectedMode, SelectedDocument.SidebarLabelText, Title, direPath);
             _nav.Navigate(vm);
         }

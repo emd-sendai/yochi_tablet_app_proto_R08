@@ -55,24 +55,46 @@ namespace WpfApp.Services
 
         public string DocumentRoot => Path.Combine(DocumentResourcesRoot, "Documents");
 
-        public string GetWorkRootDire(string formattedWorkId)
+        public string GetDocumentWorkDire(string formattedWorkId)
         {
             return Path.Combine(DocumentRoot, formattedWorkId);
         }
 
-        public string GetWorkDocumentDire(string formattedWorkId, string buttonFolderName)
+        public string GetDocumentWorkDocDire(string formattedWorkId, string buttonFolderName)
         {
             return Path.Combine(DocumentRoot, formattedWorkId, "Works", buttonFolderName);
         }
 
-        public string GetLandownerDire(string formattedWorkId, string formattedLandownerId)
+        public string GetDocumentLandownerDire(string formattedWorkId, string formattedLandownerId)
         {
             return Path.Combine(DocumentRoot, formattedWorkId, "Landowners", formattedLandownerId);
         }
 
-        public string GetLandownerDocumentDire(string formattedWorkId, string formattedLandownerId, string buttonFolderName)
+        public string GetDocumentLandownerDocDire(string formattedWorkId, string formattedLandownerId, string buttonFolderName)
         {
             return Path.Combine(DocumentRoot, formattedWorkId, "Landowners", formattedLandownerId, buttonFolderName);
+        }
+
+        public string AdminDocumentRoot => Path.Combine(DocumentResourcesRoot, "AdminDocuments");
+
+        public string GetAdminDocumentWorkDire(string formattedWorkId)
+        {
+            return Path.Combine(AdminDocumentRoot, formattedWorkId);
+        }
+
+        public string GetAdminDocumentWorkDocDire(string formattedWorkId, string buttonFolderName)
+        {
+            return Path.Combine(AdminDocumentRoot, formattedWorkId, "Works", buttonFolderName);
+        }
+
+        public string GetAdminDocumentLandownerDire(string formattedWorkId, string formattedLandownerId)
+        {
+            return Path.Combine(AdminDocumentRoot, formattedWorkId, "Landowners", formattedLandownerId);
+        }
+
+        public string GetAdminDocumentLandownerDocDire(string formattedWorkId, string formattedLandownerId, string buttonFolderName)
+        {
+            return Path.Combine(AdminDocumentRoot, formattedWorkId, "Landowners", formattedLandownerId, buttonFolderName);
         }
 
         public string MediaResourcesRoot => Path.Combine(AppResourcesRoot, "MediaResources");

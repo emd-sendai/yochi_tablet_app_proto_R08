@@ -184,7 +184,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             if (_message.ShowConfirm("事業全般資料や地権者個別資料も削除されます。\nよろしいですか？"))
             {
                 // 削除対象ディレクトリを取得する
-                string direPath = _path.GetWorkRootDire(SelectedWork.FormattedWorkId);
+                string direPath = _path.GetDocumentWorkDire(SelectedWork.FormattedWorkId);
 
                 try
                 {
