@@ -45,7 +45,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private string title;
 
         [ObservableProperty]
-        private int selectedMode = 100;
+        private int selectedMode = 101;
 
         [ObservableProperty]
         private ObservableCollection<FileData> files = new();

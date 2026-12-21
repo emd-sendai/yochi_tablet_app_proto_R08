@@ -16,6 +16,8 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly IDialogService _dia;
         private readonly IMessageDialogService _message;
 
+        private const string _mainTitle = "管理資料";
+
         public Type HeaderType => typeof(HeaderType004View);
         public Type SidebarType => typeof(SidebarType003View);
 
@@ -31,7 +33,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             _dia = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
             _message = new MessageDialogService();
 
-            Title = "管理機能表示設定 - 管理資料";
+            Title = $"管理機能表示設定 - {_mainTitle}";
         }
 
         [RelayCommand]
@@ -42,9 +44,10 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         [RelayCommand]
-        private void GoToAdminDocumentManagement()
+        private void GoToDocumentManagement()
         {
-            // 未作成
+            var vm = new DocumentManagementViewModel(_nav, _dia, App.WorkRepository, SelectedMode, _mainTitle);
+            _nav.Navigate(vm);
         }
 
         [RelayCommand]

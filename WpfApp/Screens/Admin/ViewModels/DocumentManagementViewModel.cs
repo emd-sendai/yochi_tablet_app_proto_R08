@@ -26,7 +26,13 @@ namespace WpfApp.Screens.Admin.ViewModels
         private string title;
 
         [ObservableProperty]
-        private int selectedMode = 2;
+        private int selectedMode = 101;
+
+        [ObservableProperty]
+        private string workButtonLabel = string.Empty;
+
+        [ObservableProperty]
+        private string landownerButtonLabel = string.Empty;
 
         /// <summary>
         /// 事業一覧
@@ -41,15 +47,30 @@ namespace WpfApp.Screens.Admin.ViewModels
         private WorkData? selectedWork;
 
         public DocumentManagementViewModel(NavigationService navigationService, IDialogService dialogService,
-            IWorkRepository workRepository)
+            IWorkRepository workRepository, int selectedMode, string title)
         {
             _nav = navigationService ?? throw new ArgumentNullException(nameof(navigationService));
             _dia = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
             _workRepos = workRepository ?? throw new ArgumentNullException(nameof(workRepository));
             _message = new MessageDialogService();
 
-            Title = "各種資料 - 資料ファイル設定";
+            SelectedMode = selectedMode;
+            Title = $"{title} - 資料ファイル設定";
+            SetButtonLabels();
             LoadWorks();
+        }
+
+        private void SetButtonLabels()
+        {
+            var labelItem = string.Empty;
+            // 管理資料の場合
+            if (SelectedMode == 0)
+            {
+                labelItem = "管理";
+            }
+
+            WorkButtonLabel = $"事業全般{labelItem}資料";
+            LandownerButtonLabel = $"地権者個別{labelItem}資料";
         }
 
         private async void LoadWorks()
@@ -63,7 +84,8 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             if (SelectedWork == null) { return; }
 
-            var vm = new WorkDocumentManagementViewModel(_nav, _dia, App.ButtonRepository, Works, SelectedWork);
+            var vm = new WorkDocumentManagementViewModel(_nav, _dia, App.ButtonRepository, Works, SelectedWork, SelectedMode,
+                WorkButtonLabel);
             _nav.Navigate(vm);
         }
 
@@ -73,7 +95,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             if (SelectedWork == null) { return; }
 
             var vm = new LandownerDocumentManagementViewModel(_nav, _dia, App.WorkLandownerRepository, App.ButtonRepository,
-                Works, SelectedWork);
+                Works, SelectedWork, SelectedMode, LandownerButtonLabel);
             _nav.Navigate(vm);
         }
 
@@ -127,10 +149,12 @@ namespace WpfApp.Screens.Admin.ViewModels
 
         /// <summary>
         /// 管理資料設定画面に遷移する。
+        /// 管理資料の資料ファイルを表示中の場合は遷移しない。
         /// </summary>
         [RelayCommand]
         private void GoToAdminDocumentSettings()
         {
+            if (SelectedMode == 0) { return; }
             var vm = new AdminDocumentSettingsViewModel(_nav, _dia);
             _nav.Navigate(vm);
         }
@@ -146,11 +170,15 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 各種資料設定画面に留まる。（バインドエラー防止用）
+        /// 各種資料設定画面に遷移する。
+        /// 各種資料の資料ファイルを表示中の場合は遷移しない。
         /// </summary>
         [RelayCommand]
         private void GoToDocumentMenuSettings()
         {
+            if (SelectedMode == 2) { return; }
+            var vm = new DocumentMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
         }
 
         /// <summary>

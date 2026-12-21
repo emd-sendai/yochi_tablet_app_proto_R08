@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using WpfApp.Common.Models;
 using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
@@ -28,7 +29,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private string title;
 
         [ObservableProperty]
-        private int selectedMode = 2;
+        private int selectedMode = 101;
 
         /// <summary>
         /// 事業一覧
@@ -68,7 +69,7 @@ namespace WpfApp.Screens.Admin.ViewModels
 
         public LandownerDocumentManagementViewModel(NavigationService navigationService, IDialogService dialogService,
             IWorkLandownerRepository workLandownerRepository, IButtonRepository buttonRepository, 
-            ObservableCollection<WorkData> works, WorkData selectedWork)
+            ObservableCollection<WorkData> works, WorkData selectedWork, int selectedMode, string title)
         {
             _nav = navigationService ?? throw new ArgumentNullException(nameof(navigationService));
             _dia = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
@@ -77,7 +78,8 @@ namespace WpfApp.Screens.Admin.ViewModels
             _message = new MessageDialogService();
             _path = new AppPathService();
 
-            Title = "資料ファイル設定 - 地権者個別資料";
+            SelectedMode = selectedMode;
+            Title = $"資料ファイル設定 - {title}";
 
             Works = works;
             SelectedWork = selectedWork;
@@ -86,7 +88,21 @@ namespace WpfApp.Screens.Admin.ViewModels
 
         private async void LoadWorkButtons()
         {
-            var list = await _buttonRepos.GetButtonsAsync(4);
+            int buttonType = 0;
+            if (SelectedMode == 0)
+            {
+                buttonType = 6;
+            }
+            else if (SelectedMode == 2)
+            {
+                buttonType = 4;
+            }
+            else
+            {
+                Debug.WriteLine($"[ERROR] SelectedModeが不正のため項目一覧を表示できません。SelectedMode : {SelectedMode}");
+                return;
+            }
+            var list = await _buttonRepos.GetButtonsAsync(buttonType);
             Documents = new ObservableCollection<ButtonData>(list);
         }
 
@@ -113,8 +129,24 @@ namespace WpfApp.Screens.Admin.ViewModels
             if (SelectedLandowner == null) { return; }
             if (SelectedDocument == null) { return; }
 
-            var direPath = _path.GetDocumentLandownerDocDire(SelectedWork.FormattedWorkId, SelectedLandowner.FormattedLandownerId,
-                SelectedDocument.DocumentDireName);
+            var direPath = string.Empty;
+
+            if (SelectedMode == 0)
+            {
+                direPath = _path.GetAdminDocumentLandownerDocDire(SelectedWork.FormattedWorkId, SelectedLandowner.FormattedLandownerId,
+                    SelectedDocument.DocumentDireName);
+            }
+            else if (SelectedMode == 2)
+            {
+                direPath = _path.GetDocumentLandownerDocDire(SelectedWork.FormattedWorkId, SelectedLandowner.FormattedLandownerId,
+                    SelectedDocument.DocumentDireName);
+            }
+            else
+            {
+                Debug.WriteLine($"[ERROR] SelectedModeが不正のため項目一覧を表示できません。SelectedMode : {SelectedMode}");
+                return;
+            }
+
             var vm = new FileManagementViewModel(_nav, _dia, SelectedMode, SelectedDocument.SidebarLabelText, Title, direPath);
             _nav.Navigate(vm);
         }
@@ -169,10 +201,12 @@ namespace WpfApp.Screens.Admin.ViewModels
 
         /// <summary>
         /// 管理資料設定画面に遷移する。
+        /// 管理資料の資料ファイルを表示中の場合は遷移しない。
         /// </summary>
         [RelayCommand]
         private void GoToAdminDocumentSettings()
         {
+            if (SelectedMode == 0) { return; }
             var vm = new AdminDocumentSettingsViewModel(_nav, _dia);
             _nav.Navigate(vm);
         }
@@ -188,11 +222,15 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 各種資料設定画面に留まる。（バインドエラー防止用）
+        /// 各種資料設定画面に遷移する。
+        /// 各種資料の資料ファイルを表示中の場合は遷移しない。
         /// </summary>
         [RelayCommand]
         private void GoToDocumentMenuSettings()
         {
+            if (SelectedMode == 2) { return; }
+            var vm = new DocumentMenuSettingsViewModel(_nav, _dia);
+            _nav.Navigate(vm);
         }
 
         /// <summary>
