@@ -49,6 +49,12 @@
 							</Directory>
 							<Directory Id="DRDocumentsFolder" Name="Documents">
 								<Directory Id="DRD000001Folder" Name="000001">
+									<Directory Id="DRD1WorksFolder" Name="Works">
+										<Directory Id="DRD1WD1Folder" Name="Document01"/>
+										<Directory Id="DRD1WD2Folder" Name="Document02"/>
+										<Directory Id="DRD1WD3Folder" Name="Document03"/>
+										<Directory Id="DRD1WD5Folder" Name="Document05"/>
+									</Directory>
 									<Directory Id="DRD1LandownersFolder" Name="Landowners">
 										<Directory Id="DRD1L000001Folder" Name="000001">
 											<Directory Id="DRD1L1D01Folder" Name="Document01"/>
@@ -59,11 +65,17 @@
 											<Directory Id="DRD1L1D07Folder" Name="Document07"/>
 										</Directory>
 									</Directory>
-									<Directory Id="DRD1WorksFolder" Name="Works">
-										<Directory Id="DRD1WD1Folder" Name="Document01"/>
-										<Directory Id="DRD1WD2Folder" Name="Document02"/>
-										<Directory Id="DRD1WD3Folder" Name="Document03"/>
-										<Directory Id="DRD1WD5Folder" Name="Document05"/>
+								</Directory>
+							</Directory>
+							<Directory Id="DRAdminDocumentsFolder" Name="AdminDocuments">
+								<Directory Id="DRAD000001Folder" Name="000001">
+									<Directory Id="DRAD1WorksFolder" Name="Works">
+										<Directory Id="DRAD1WD1Folder" Name="Document01"/>
+									</Directory>
+									<Directory Id="DRAD1LandownersFolder" Name="Landowners">
+										<Directory Id="DRAD1L000001Folder" Name="000001">
+											<Directory Id="DRAD1L1D01Folder" Name="Document01"/>
+										</Directory>
 									</Directory>
 								</Directory>
 							</Directory>
@@ -116,8 +128,12 @@
 				<RemoveFolder Id="RemoveDRAOthers003Folder" Directory="DRAOthers003Folder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRAOthers004Folder" Directory="DRAOthers004Folder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRDocumentsFolder" Directory="DRDocumentsFolder" On="uninstall"/>
-				
 				<RemoveFolder Id="RemoveDRD000001Folder" Directory="DRD000001Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1WorksFolder" Directory="DRD1WorksFolder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1WD1Folder" Directory="DRD1WD1Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1WD2Folder" Directory="DRD1WD2Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1WD3Folder" Directory="DRD1WD3Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRD1WD5Folder" Directory="DRD1WD5Folder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRD1LandownersFolder" Directory="DRD1LandownersFolder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRD1L000001Folder" Directory="DRD1L000001Folder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRD1L1D01Folder" Directory="DRD1L1D01Folder" On="uninstall"/>
@@ -126,11 +142,13 @@
 				<RemoveFolder Id="RemoveDRD1L1D05Folder" Directory="DRD1L1D05Folder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRD1L1D06Folder" Directory="DRD1L1D06Folder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRD1L1D07Folder" Directory="DRD1L1D07Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRD1WorksFolder" Directory="DRD1WorksFolder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRD1WD1Folder" Directory="DRD1WD1Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRD1WD2Folder" Directory="DRD1WD2Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRD1WD3Folder" Directory="DRD1WD3Folder" On="uninstall"/>
-				<RemoveFolder Id="RemoveDRD1WD5Folder" Directory="DRD1WD5Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRAdminDocumentsFolder" Directory="DRAdminDocumentsFolder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRAD000001Folder" Directory="DRAD000001Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRAD1WorksFolder" Directory="DRAD1WorksFolder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRAD1WD1Folder" Directory="DRAD1WD1Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRAD1LandownersFolder" Directory="DRAD1LandownersFolder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRAD1L000001Folder" Directory="DRAD1L000001Folder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRAD1L1D01Folder" Directory="DRAD1L1D01Folder" On="uninstall"/>
 
 				<!-- MediaResources フォルダ (サブフォルダ含む)-->
 				<RemoveFolder Id="RemoveMediaResourcesFolder" Directory="MediaResourcesFolder" On="uninstall"/>

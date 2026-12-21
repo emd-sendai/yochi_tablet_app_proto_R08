@@ -126,6 +126,22 @@
 				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\DocumentResources\Documents\000001\Works\Document05" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
 			</Component>
 		</DirectoryRef>
+
+		<DirectoryRef Id="DRAD1WD1Folder">
+			<Component Id="DRAD1WD1Files" Guid="A041ADC7-8F69-44CC-8AEA-1127157C9403">
+				<File Id="filHkTt.LMgKsx.tgOfYzPjh4VTWJ0" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\DocumentResources\AdminDocuments\000001\Works\Document01\サンプル.pdf" />
+				<!-- KeyPath 用レジストリ -->
+				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\DocumentResources\DocumentResources\AdminDocuments\000001\Works\Document01" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+			</Component>
+		</DirectoryRef>
+
+		<DirectoryRef Id="DRAD1L1D01Folder">
+			<Component Id="DRAD1L1D01Files" Guid="4F252467-E5E3-41A9-9BD6-2E583704725F">
+				<File Id="filV.CpDLMgKsxYtg.cYzPjh4rRWJE" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\DocumentResources\AdminDocuments\000001\Landowners\000001\Document01\サンプル.pdf" />
+				<!-- KeyPath 用レジストリ -->
+				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\DocumentResources\DocumentResources\AdminDocuments\000001\Landowners\000001\Document01" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+			</Component>
+		</DirectoryRef>
 		
 	</Fragment>
 	
@@ -145,6 +161,8 @@
 			<ComponentRef Id="DRD1WD2Files" />
 			<ComponentRef Id="DRD1WD3Files" />
 			<ComponentRef Id="DRD1WD5Files" />
+			<ComponentRef Id="DRAD1WD1Files" />
+			<ComponentRef Id="DRAD1L1D01Files" />
 		</ComponentGroup>
 	</Fragment>
 </Wix>
