@@ -1,8 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using WpfApp.Common.Models;
 using WpfApp.Common.Repositories.Interfaces;
+using WpfApp.Common.ViewModels;
 using WpfApp.Interfaces;
 using WpfApp.Screens.Menu.ViewModels;
 using WpfApp.Services;
@@ -85,7 +87,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             _message = new MessageDialogService();
             _path = new AppPathService();
 
-            Title = "管理資料（準備中）";
+            Title = "管理資料";
 
             LoadWorkButtons();
             LoadLandownerButtons();
@@ -125,108 +127,165 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
-        /// 準備中ダイアログを表示する。（機能作成後削除）
+        /// 事業全般管理資料の各項目に対応する資料選択画面を表示する。
         /// </summary>
-        private void ShowTestMessage()
+        /// <param name="buttonId"></param>
+        private void OpenWorkDocument(int buttonId)
         {
-            // 準備中ダイアログを表示する
-            _message.ShowTestMessage();
+            if (SelectedWork == null) { return; }
+
+            var targetButton = WorkButtons.FirstOrDefault(x => x.Id == buttonId);
+            if (targetButton == null) { return; }
+
+            var folderName = targetButton.DocumentDireName;
+
+            if (string.IsNullOrWhiteSpace(folderName)) { return; }
+
+            var direPath = _path.GetAdminDocumentWorkDocDire(SelectedWork.FormattedWorkId, folderName);
+            var list = _file.GetFiles(direPath);
+
+            // 資料が存在しない場合
+            if (list.Count <= 0)
+            {
+                Debug.WriteLine($"[DEBUG] ファイルが存在しません {direPath}");
+                //メッセージウィンドウを表示
+                _message.ShowMessage("ファイルが存在しません。");
+            }
+            else
+            {
+                // 非モーダル表示
+                _dia.ShowWindow<DocumentSelectViewModel>(list);
+            }
         }
 
         [RelayCommand]
         private void OpenWorkDocument01()
         {
-            ShowTestMessage();
+            OpenWorkDocument(1);
         }
 
         [RelayCommand]
         private void OpenWorkDocument02()
         {
-            ShowTestMessage();
+            OpenWorkDocument(2);
         }
 
         [RelayCommand]
         private void OpenWorkDocument03()
         {
-            ShowTestMessage();
+            OpenWorkDocument(3);
         }
 
         [RelayCommand]
         private void OpenWorkDocument04()
         {
-            ShowTestMessage();
+            OpenWorkDocument(4);
         }
 
         [RelayCommand]
         private void OpenWorkDocument05()
         {
-            ShowTestMessage();
+            OpenWorkDocument(5);
         }
 
         [RelayCommand]
         private void OpenWorkDocument06()
         {
-            ShowTestMessage();
+            OpenWorkDocument(6);
         }
 
         [RelayCommand]
         private void OpenWorkDocument07()
         {
-            ShowTestMessage();
+            OpenWorkDocument(7);
         }
 
         [RelayCommand]
         private void OpenWorkDocument08()
         {
-            ShowTestMessage();
+            OpenWorkDocument(8);
+        }
+
+        /// <summary>
+        /// 地権者個別管理資料の各項目に対応する資料選択画面を表示する。
+        /// </summary>
+        /// <param name="buttonId"></param>
+        private void OpenLandownerDocument(int buttonId)
+        {
+            if (SelectedWork == null) { return; }
+            if (SelectedLandowner == null) { return; }
+
+            var targetButton = LandownerButtons.FirstOrDefault(x => x.Id == buttonId);
+            if (targetButton == null) { return; }
+
+            var folderName = targetButton.DocumentDireName;
+
+            if (string.IsNullOrWhiteSpace(folderName)) { return; }
+
+            var direPath = _path.GetAdminDocumentLandownerDocDire(SelectedWork.FormattedWorkId,
+                SelectedLandowner.FormattedLandownerId, folderName);
+            var list = _file.GetFiles(direPath);
+
+            // 資料が存在しない場合
+            if (list.Count <= 0)
+            {
+                Debug.WriteLine($"[DEBUG] ファイルが存在しません {direPath}");
+                //メッセージウィンドウを表示
+                _message.ShowMessage("ファイルが存在しません。");
+            }
+            else
+            {
+                // 非モーダル表示
+                _dia.ShowWindow<DocumentSelectViewModel>(list);
+            }
         }
 
         [RelayCommand]
         private void OpenLandownerDocument01()
         {
-            ShowTestMessage();
+            OpenLandownerDocument(1);
         }
 
         [RelayCommand]
         private void OpenLandownerDocument02()
         {
-            ShowTestMessage();
+            OpenLandownerDocument(2);
         }
 
         [RelayCommand]
         private void OpenLandownerDocument03()
         {
-            ShowTestMessage();
+            OpenLandownerDocument(3);
         }
 
         [RelayCommand]
         private void OpenLandownerDocument04()
         {
-            ShowTestMessage();
+            OpenLandownerDocument(4);
         }
 
         [RelayCommand]
         private void OpenLandownerDocument05()
         {
-            ShowTestMessage();
+            OpenLandownerDocument(5);
         }
 
         [RelayCommand]
         private void OpenLandownerDocument06()
         {
-            ShowTestMessage();
+            OpenLandownerDocument(6);
         }
 
         [RelayCommand]
         private void OpenLandownerDocument07()
         {
-            ShowTestMessage();
+            OpenLandownerDocument(7);
         }
 
         [RelayCommand]
         private void OpenLandownerDocument08()
         {
-            ShowTestMessage();
+            OpenLandownerDocument(8);
         }
 
         /// <summary>
