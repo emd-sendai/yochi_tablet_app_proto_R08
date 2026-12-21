@@ -181,17 +181,25 @@ namespace WpfApp.Screens.Admin.ViewModels
 
             var workId = SelectedWork.WorkId;
 
-            if (_message.ShowConfirm("事業全般資料や地権者個別資料も削除されます。\nよろしいですか？"))
+            if (_message.ShowConfirm("各種資料や管理資料も削除されます。\nよろしいですか？"))
             {
-                // 削除対象ディレクトリを取得する
-                string direPath = _path.GetDocumentWorkDire(SelectedWork.FormattedWorkId);
+                // 削除対象ディレクトリリスト
+                var direPathList = new List<string>();
 
                 try
                 {
-                    // ディレクトリを削除
-                    if (Directory.Exists(direPath))
+                    // 各種資料（対象事業IDディレクトリ）
+                    direPathList.Add(_path.GetDocumentWorkDire(SelectedWork.FormattedWorkId));
+                    // 管理資料（対象事業IDディレクトリ）
+                    direPathList.Add(_path.GetAdminDocumentWorkDire(SelectedWork.FormattedWorkId));
+
+                    foreach (var direPath in direPathList)
                     {
-                        _file.DeleteDirectory(direPath);
+                        // ディレクトリを削除
+                        if (Directory.Exists(direPath))
+                        {
+                            _file.DeleteDirectory(direPath);
+                        }
                     }
                 }
                 catch (IOException ex)

@@ -186,20 +186,22 @@ namespace WpfApp.Screens.Admin.ViewModels
 
             var landownerId = SelectedLandowner.LandownerId;
 
-            if (_message.ShowConfirm("各事業に紐付けられた地権者個別資料も削除されます。\nよろしいですか？"))
+            if (_message.ShowConfirm("各種資料や管理資料も削除されます。\nよろしいですか？"))
             {
                 // 削除対象ディレクトリリスト
-                var pathList = new List<string>();
+                var direPathList = new List<string>();
 
                 try
                 {
                     // 対象の地権者と事業の紐付け情報を取得する
                     var workLandowners = await _worklandownerRepos.GetWorkLandownersByLandownerId(landownerId);
-                    // 削除対象となるディレクトリを取得する
+
                     foreach (var worklandowner in workLandowners)
                     {
-                        var path = _path.GetDocumentLandownerDire(worklandowner.FormattedWorkId, worklandowner.FormattedLandownerId);
-                        pathList.Add(path);
+                        // 各種資料（対象地権者IDディレクトリ）
+                        direPathList.Add(_path.GetDocumentLandownerDire(worklandowner.FormattedWorkId, worklandowner.FormattedLandownerId));
+                        // 管理資料（対象地権者IDディレクトリ）
+                        direPathList.Add(_path.GetAdminDocumentLandownerDire(worklandowner.FormattedWorkId, worklandowner.FormattedLandownerId));
                     }
                 }
                 catch (Exception ex)
@@ -213,11 +215,11 @@ namespace WpfApp.Screens.Admin.ViewModels
                 try
                 {
                     // ディレクトリを削除
-                    foreach (var path in pathList)
+                    foreach (var direPath in direPathList)
                     {
-                        if (Directory.Exists(path))
+                        if (Directory.Exists(direPath))
                         {
-                            _file.DeleteDirectory(path);
+                            _file.DeleteDirectory(direPath);
                         }
                     }
                 }

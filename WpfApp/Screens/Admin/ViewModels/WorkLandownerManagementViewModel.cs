@@ -158,17 +158,25 @@ namespace WpfApp.Screens.Admin.ViewModels
 
             var landownerId = SelectedLandowner.LandownerId;
 
-            if (_message.ShowConfirm("地権者個別資料も削除されます。\nよろしいですか？"))
+            if (_message.ShowConfirm("各種資料や管理資料も削除されます。\nよろしいですか？"))
             {
-                // 削除対象のディレクトリを取得する
-                var direPath = _path.GetDocumentLandownerDire(SelectedWork.FormattedWorkId, SelectedLandowner.FormattedLandownerId);
+                // 削除対象ディレクトリリスト
+                var direPathList = new List<string>();
 
                 try
                 {
-                    // ディレクトリを削除
-                    if (Directory.Exists(direPath))
+                    // 各種資料（対象地権者IDディレクトリ）
+                    direPathList.Add(_path.GetDocumentLandownerDire(SelectedWork.FormattedWorkId, SelectedLandowner.FormattedLandownerId));
+                    // 管理資料（対象地権者IDディレクトリ）
+                    direPathList.Add(_path.GetAdminDocumentLandownerDire(SelectedWork.FormattedWorkId, SelectedLandowner.FormattedLandownerId));
+
+                    foreach (var direPath in direPathList)
                     {
-                        _file.DeleteDirectory(direPath);
+                        // ディレクトリを削除
+                        if (Directory.Exists(direPath))
+                        {
+                            _file.DeleteDirectory(direPath);
+                        }
                     }
                 }
                 catch (IOException ex)
