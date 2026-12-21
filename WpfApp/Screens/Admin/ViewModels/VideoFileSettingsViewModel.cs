@@ -128,11 +128,33 @@ namespace WpfApp.Screens.Admin.ViewModels
             if (SelectedVideo == null) { return; }
 
             _message.ShowMessage($"ローカルフォルダから動画ファイル（.mp4）を選択してください。（単一選択）");
-            // 選択されたファイルのパスを取得する
-            var inputedPath = ShowSelectVideoFileDialog();
-            if (string.IsNullOrEmpty(inputedPath)) { return; }
 
-            IsProcessing = true;
+            var dlg = new OpenFileDialog
+            {
+                Title = "動画ファイルを選択",
+                Filter = "動画ファイル (*.mp4)|*.mp4",
+                Multiselect = false
+            };
+
+            bool? result = dlg.ShowDialog();
+            var inputedPath = string.Empty;
+
+            if (result == true)
+            {
+                IsProcessing = true;
+                inputedPath = dlg.FileName;
+            }
+            else
+            {
+                return;
+            }
+
+            if (string.IsNullOrEmpty(inputedPath))
+            {
+                IsProcessing = false;
+                return;
+            }
+
             string path = SelectedVideo.FilePath;
 
             try
@@ -248,36 +270,13 @@ namespace WpfApp.Screens.Admin.ViewModels
                     _message.ShowMessage(message);
                 }
             }
+            catch
+            {
+                throw;
+            }
             finally
             {
                 IsProcessing = false;
-            }
-        }
-
-        /// <summary>
-        /// mp4ファイル選択ダイアログを表示する。（単一選択）
-        /// </summary>
-        /// <returns></returns>
-        private string ShowSelectVideoFileDialog()
-        {
-            var dlg = new OpenFileDialog
-            {
-                Title = "動画ファイルを選択",
-                Filter = "動画ファイル (*.mp4)|*.mp4",
-                Multiselect = false
-            };
-
-            bool? result = dlg.ShowDialog();
-
-            if (result == true)
-            {
-                // 選択されたファイルを返す
-                return dlg.FileName;
-            }
-            else
-            {
-                // 空の文字列を返す
-                return string.Empty;
             }
         }
 
