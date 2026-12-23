@@ -15,7 +15,11 @@ namespace WpfApp.Screens.Admin.Models
         [ObservableProperty]
         private DateTime lastWriteTime;
 
-        public int ButtonType;
+        [ObservableProperty]
+        private int buttonType;
+
+        [ObservableProperty]
+        private int buttonId;
 
         private string ButtonLabel = string.Empty;
 
@@ -58,6 +62,7 @@ namespace WpfApp.Screens.Admin.Models
             this.LastWriteTime = file.LastWriteTime;
 
             this.ButtonType = button.Type;
+            this.ButtonId = button.Id;
             this.ButtonLabel = button.SidebarLabelText;
             SetScreenName();
         }
@@ -68,6 +73,7 @@ namespace WpfApp.Screens.Admin.Models
             this.LastWriteTime = file.LastWriteTime;
 
             this.ButtonType = button.Type;
+            this.ButtonId = button.Id;
             this.ButtonLabel = button.SidebarLabelText;
             SetScreenName();
 
@@ -81,6 +87,7 @@ namespace WpfApp.Screens.Admin.Models
             this.LastWriteTime = file.LastWriteTime;
 
             this.ButtonType = button.Type;
+            this.ButtonId = button.Id;
             this.ButtonLabel = button.SidebarLabelText;
             SetScreenName();
 

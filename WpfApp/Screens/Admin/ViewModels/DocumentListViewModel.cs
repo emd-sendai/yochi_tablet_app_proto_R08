@@ -179,6 +179,7 @@ namespace WpfApp.Screens.Admin.ViewModels
                 // 補償のあらまし
                 // 処理用ボタンデータ(Type:0)を作成
                 var buttonType0 = new ButtonData();
+                buttonType0.Type = 0;
                 buttonType0.Id = 0;
                 buttonType0.Content = "補償のあらまし";
                 // ファイルを取得する

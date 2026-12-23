@@ -74,12 +74,37 @@
 
                     <DataGrid Grid.Row="1" FontSize="13" Margin="10,0" Style="{StaticResource FileListDataGridStyle}"
                               ItemsSource="{Binding AramashiFiles}">
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Padding" Value="15,5"/>
+                                <Setter Property="Foreground" Value="#878787"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Foreground" Value="#0082AD"/>
+                                    </Trigger>
+                                    <Trigger Property="SortDirection" Value="Ascending">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                    <Trigger Property="SortDirection" Value="Descending">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ファイル名" Binding="{Binding FileName}" SortMemberPath="FileName"/>
                             <DataGridTextColumn Header="更新日時" Binding="{Binding LastWriteTime,StringFormat=yyyy/MM/dd HH:mm}" 
                                                 SortMemberPath="LastWriteTime"/>
-                            <DataGridTextColumn Header="項目" Binding="{Binding CategoryName}" SortMemberPath="CategoryName"/>
-                            <DataGridTextColumn Header="詳細項目" Binding="{Binding AramashiButtonLabel}" SortMemberPath="AramashiButtonLabel"/>
+                            <DataGridTextColumn Header="項目" Binding="{Binding CategoryName}" SortMemberPath="ButtonType"/>
+                            <DataGridTextColumn Header="詳細項目" Binding="{Binding AramashiButtonLabel}" SortMemberPath="ButtonId"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Expander>
@@ -103,13 +128,38 @@
 
                     <DataGrid Grid.Row="1" FontSize="13" Margin="10,0" Style="{StaticResource FileListDataGridStyle}"
                               ItemsSource="{Binding DocumentWorkFiles}">
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Padding" Value="15,5"/>
+                                <Setter Property="Foreground" Value="#878787"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Foreground" Value="#0082AD"/>
+                                    </Trigger>
+                                    <Trigger Property="SortDirection" Value="Ascending">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                    <Trigger Property="SortDirection" Value="Descending">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ファイル名" Binding="{Binding FileName}" SortMemberPath="FileName"/>
                             <DataGridTextColumn Header="更新日時" Binding="{Binding LastWriteTime,StringFormat=yyyy/MM/dd HH:mm}" 
                                                 SortMemberPath="LastWriteTime"/>
                             <DataGridTextColumn Header="事業ID" Binding="{Binding FormattedWorkId}" SortMemberPath="FormattedWorkId"/>
                             <DataGridTextColumn Header="事業名" Binding="{Binding WorkName}" SortMemberPath="WorkName"/>
-                            <DataGridTextColumn Header="事業全般項目" Binding="{Binding WorkButtonLabel}" SortMemberPath="WorkButtonLabel"/>
+                            <DataGridTextColumn Header="事業全般項目" Binding="{Binding WorkButtonLabel}" SortMemberPath="ButtonId"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Expander>
@@ -133,6 +183,31 @@
 
                     <DataGrid Grid.Row="1" FontSize="13" Margin="10,0" Style="{StaticResource FileListDataGridStyle}"
                               ItemsSource="{Binding DocumentLandownerFiles}">
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Padding" Value="15,5"/>
+                                <Setter Property="Foreground" Value="#878787"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Foreground" Value="#0082AD"/>
+                                    </Trigger>
+                                    <Trigger Property="SortDirection" Value="Ascending">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                    <Trigger Property="SortDirection" Value="Descending">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ファイル名" Binding="{Binding FileName}" SortMemberPath="FileName"/>
                             <DataGridTextColumn Header="更新日時" Binding="{Binding LastWriteTime,StringFormat=yyyy/MM/dd HH:mm}" 
@@ -141,7 +216,7 @@
                             <DataGridTextColumn Header="事業名" Binding="{Binding WorkName}" SortMemberPath="WorkName"/>
                             <DataGridTextColumn Header="地権者ID" Binding="{Binding FormattedLandownerId}" SortMemberPath="FormattedLandownerId"/>
                             <DataGridTextColumn Header="地権者名" Binding="{Binding LandownerName}" SortMemberPath="LandownerName"/>
-                            <DataGridTextColumn Header="地権者個別項目" Binding="{Binding LandownerButtonLabel}" SortMemberPath="LandownerButtonLabel"/>
+                            <DataGridTextColumn Header="地権者個別項目" Binding="{Binding LandownerButtonLabel}" SortMemberPath="ButtonId"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Expander>
@@ -165,13 +240,38 @@
 
                     <DataGrid Grid.Row="1" FontSize="13" Margin="10,0" Style="{StaticResource FileListDataGridStyle}"
                               ItemsSource="{Binding AdminDocumentWorkFiles}">
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Padding" Value="15,5"/>
+                                <Setter Property="Foreground" Value="#878787"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Foreground" Value="#0082AD"/>
+                                    </Trigger>
+                                    <Trigger Property="SortDirection" Value="Ascending">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                    <Trigger Property="SortDirection" Value="Descending">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ファイル名" Binding="{Binding FileName}" SortMemberPath="FileName"/>
                             <DataGridTextColumn Header="更新日時" Binding="{Binding LastWriteTime,StringFormat=yyyy/MM/dd HH:mm}" 
                                                 SortMemberPath="LastWriteTime"/>
                             <DataGridTextColumn Header="事業ID" Binding="{Binding FormattedWorkId}" SortMemberPath="FormattedWorkId"/>
                             <DataGridTextColumn Header="事業名" Binding="{Binding WorkName}" SortMemberPath="WorkName"/>
-                            <DataGridTextColumn Header="事業全般項目" Binding="{Binding WorkButtonLabel}" SortMemberPath="WorkButtonLabel"/>
+                            <DataGridTextColumn Header="事業全般項目" Binding="{Binding WorkButtonLabel}" SortMemberPath="ButtonId"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Expander>
@@ -195,6 +295,31 @@
 
                     <DataGrid Grid.Row="1" FontSize="13" Margin="10,0" Style="{StaticResource FileListDataGridStyle}"
                               ItemsSource="{Binding AdminDocumentLandownerFiles}">
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Padding" Value="15,5"/>
+                                <Setter Property="Foreground" Value="#878787"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Foreground" Value="#0082AD"/>
+                                    </Trigger>
+                                    <Trigger Property="SortDirection" Value="Ascending">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                    <Trigger Property="SortDirection" Value="Descending">
+                                        <Setter Property="Foreground" Value="#00A0D6"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ファイル名" Binding="{Binding FileName}" SortMemberPath="FileName"/>
                             <DataGridTextColumn Header="更新日時" Binding="{Binding LastWriteTime,StringFormat=yyyy/MM/dd HH:mm}" 
@@ -203,7 +328,7 @@
                             <DataGridTextColumn Header="事業名" Binding="{Binding WorkName}" SortMemberPath="WorkName"/>
                             <DataGridTextColumn Header="地権者ID" Binding="{Binding FormattedLandownerId}" SortMemberPath="FormattedLandownerId"/>
                             <DataGridTextColumn Header="地権者名" Binding="{Binding LandownerName}" SortMemberPath="LandownerName"/>
-                            <DataGridTextColumn Header="地権者個別項目" Binding="{Binding LandownerButtonLabel}" SortMemberPath="LandownerButtonLabel"/>
+                            <DataGridTextColumn Header="地権者個別項目" Binding="{Binding LandownerButtonLabel}" SortMemberPath="ButtonId"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Expander>
