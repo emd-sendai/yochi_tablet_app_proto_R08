@@ -324,6 +324,23 @@
                 </Setter>
             </Style>
 
+            <!-- 資料一覧出力画面データグリッド様式 -->
+            <Style x:Key="FileListDataGridStyle" TargetType="DataGrid" BasedOn="{StaticResource MaterialDesignDataGrid}">
+                <Setter Property="Background" Value="#80FFFFFF"/>
+                <Setter Property="AutoGenerateColumns" Value="False"/>
+                <Setter Property="CanUserAddRows" Value="False"/>
+                <Setter Property="CanUserDeleteRows" Value="False"/>
+                <Setter Property="CanUserSortColumns" Value="False"/>
+                <Setter Property="IsReadOnly" Value="True"/>
+                <Setter Property="SelectionMode" Value="Single"/>
+                <Setter Property="SelectionUnit" Value="FullRow"/>
+                <Setter Property="VerticalScrollBarVisibility" Value="Disabled"/>
+                <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+                <Setter Property="GridLinesVisibility" Value="All"/>
+                <Setter Property="VerticalGridLinesBrush" Value="Gray"/>
+                <Setter Property="HorizontalGridLinesBrush" Value="Gray"/>
+            </Style>
+
             <!-- 表示切替コンバータ（非表示の時空間を詰める） -->
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 

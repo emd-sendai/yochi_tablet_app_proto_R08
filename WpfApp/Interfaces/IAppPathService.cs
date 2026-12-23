@@ -19,6 +19,7 @@
         string DocumentResourcesRoot { get; }
         string AramashiDocumentRoot { get; }
         string AramashiDocumentDire { get; }
+        string GetAramashiDocumentDire(string formattedId);
         string OthersDocumentDire { get; }
         string Others002DocumentDire { get; }
         string Others003DocumentDire { get; }

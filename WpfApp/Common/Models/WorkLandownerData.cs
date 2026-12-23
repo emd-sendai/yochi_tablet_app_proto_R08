@@ -45,5 +45,17 @@ namespace WpfApp.Common.Models
         /// </summary>
         [ObservableProperty]
         private DateTime updatedAt;
+
+        /// <summary>
+        /// 事業名（管理メニュー：資料一覧出力でのみ使用）
+        /// </summary>
+        [ObservableProperty]
+        private string workName = string.Empty;
+
+        /// <summary>
+        /// 地権者氏名（管理メニュー：資料一覧出力でのみ使用）
+        /// </summary>
+        [ObservableProperty]
+        private string landownerName = string.Empty;
     }
 }

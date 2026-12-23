@@ -200,6 +200,9 @@ namespace WpfApp.Services
                 // 管理者パスワード
                 AdminPasswordSettingsViewModel => new AdminPasswordSettingsView(),
 
+                // 資料一覧出力
+                DocumentListViewModel => new DocumentListView(),
+
                 // データ初期化
                 DataInitializationViewModel => new DataInitializationView(),
 

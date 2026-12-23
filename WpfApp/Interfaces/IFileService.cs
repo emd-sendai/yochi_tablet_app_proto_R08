@@ -9,6 +9,8 @@ namespace WpfApp.Interfaces
     {
         List<FileData> GetFiles(string direPath);
 
+        List<FileData> GetFilesWithLastWriteTime(string direPath);
+
         void OpenFile(FileData file);
 
         void OpenFile(string filePath);

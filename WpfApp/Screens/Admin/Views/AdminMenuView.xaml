@@ -53,7 +53,7 @@
                 <Button Content="管理者パスワード" FontSize="22" Height="60" Width="200" Margin="0,0,0,0"
                     Command="{Binding GoToAdminPasswordSettingsCommand}" Style="{StaticResource CommonButtonStyle}"/>
                 <Button Content="資料一覧出力" FontSize="22" Height="60" Width="200" Margin="20,0,0,0"
-                    Command="{Binding Command}" Style="{StaticResource CommonButtonStyle}"/>
+                    Command="{Binding GoToDocumentListCommand}" Style="{StaticResource CommonButtonStyle}"/>
                 <Button Content="データ共有・引継ぎ" FontSize="22" Height="60" Width="200" Margin="20,0,0,0"
                     Command="{Binding Command}" Style="{StaticResource CommonButtonStyle}"/>
             </StackPanel>

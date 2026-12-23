@@ -11,5 +11,7 @@ namespace WpfApp.Common.Repositories.Interfaces
         Task<int> UpdateAsync(ButtonData button);
 
         Task<List<ButtonData>> GetButtonsAsync(int type);
+
+        Task<List<ButtonData>> GetAllAsync();
     }
 }

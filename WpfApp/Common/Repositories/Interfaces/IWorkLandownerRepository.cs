@@ -12,6 +12,8 @@ namespace WpfApp.Common.Repositories.Interfaces
 
         Task<List<WorkLandownerData>> GetWorkLandownersByLandownerId(int landownerId);
 
+        Task<List<WorkLandownerData>> GetAllAsync();
+
         Task<List<LandownerData>> GetLandownersByWorkIdAsync(int workId);
 
         Task<List<LandownerData>> GetNotRelatedLandownersByWorkIdAsync(int workId);

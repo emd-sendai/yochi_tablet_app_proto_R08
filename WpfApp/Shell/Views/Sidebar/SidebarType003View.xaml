@@ -127,7 +127,7 @@
                     <RadioButton Style="{StaticResource SidebarRadioButtonStyle}" GroupName="Sidebar7" 
                                  IsChecked="{Binding SelectedMode, Mode=OneWay, 
                                              Converter={StaticResource SelectedModeToBoolConverter}, ConverterParameter=7}"
-                                 Command="{Binding Command}">
+                                 Command="{Binding GoToDocumentListCommand}">
                         <TextBlock Text="資料一覧出力" 
                                    Style="{StaticResource ExpanderWrapTextBlockStyle}"/>
                     </RadioButton>

@@ -152,5 +152,41 @@ namespace WpfApp.Common.Repositories
             }
             return ret;
         }
+
+        public async Task<List<ButtonData>> GetAllAsync()
+        {
+            var ret = new List<ButtonData>();
+
+            await using var connection = await _database.CreateConnectionAsync();
+
+            string sql = """
+                SELECT
+                    Type,
+                    Id,
+                    Content,
+                    CreatedAt,
+                    UpdatedAt
+                FROM
+                    Buttons
+                ORDER BY Type,Id;
+                """;
+
+            await using var command = new SqliteCommand(sql, connection);
+            await using var reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                var button = new ButtonData()
+                {
+                    Type = reader.GetInt32(reader.GetOrdinal(ColumnType)),
+                    Id = reader.GetInt32(reader.GetOrdinal(ColumnId)),
+                    Content = reader.GetString(reader.GetOrdinal(ColumnContent)),
+                    CreatedAt = DateTime.Parse(reader.GetString(reader.GetOrdinal(ColumnCreatedAt))),
+                    UpdatedAt = DateTime.Parse(reader.GetString(reader.GetOrdinal(ColumnUpdatedAt)))
+                };
+                ret.Add(button);
+            }
+            return ret;
+        }
     }
 }

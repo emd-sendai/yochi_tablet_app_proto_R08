@@ -31,6 +31,26 @@ namespace WpfApp.Services
             return files;
         }
 
+        public List<FileData> GetFilesWithLastWriteTime(string direPath)
+        {
+            var files = new List<FileData>();
+
+            if (!Directory.Exists(direPath))
+            {
+                return files;
+            }
+
+            foreach (string path in Directory.EnumerateFiles(direPath))
+            {
+                var fileInfo = new FileInfo(path);
+                var file = new FileData { FilePath = path, LastWriteTime = fileInfo.LastWriteTime };
+                files.Add(file);
+            }
+            files.Sort((a, b) => string.Compare(a.FileName, b.FileName, StringComparison.OrdinalIgnoreCase));
+
+            return files;
+        }
+
         /// <summary>
         /// 指定のファイルパスをデフォルトのビュアーを起動して開く。
         /// </summary>

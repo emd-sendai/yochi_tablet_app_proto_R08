@@ -34,5 +34,10 @@ namespace WpfApp.Common.Models
         /// ディレクトリパス
         /// </summary>
         public string DirePath => Path.GetDirectoryName(FilePath) ?? string.Empty;
+
+        /// <summary>
+        /// 最終更新日時（管理メニュー：資料一覧出力でのみ使用）
+        /// </summary>
+        public DateTime LastWriteTime;
     }
 }

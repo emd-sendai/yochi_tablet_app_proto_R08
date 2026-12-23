@@ -40,6 +40,7 @@ namespace WpfApp.Common.Repositories
         private const string ColumnWorkId = "WorkId";
         private const string ColumnCreatedAt = "CreatedAt";
         private const string ColumnUpdatedAt = "UpdatedAt";
+        private const string ColumnWorkName = "WorkName";
         private const string ColumnLandownerGuid = "LandownerGuid";
         private const string ColumnLandownerName = "LandownerName";
         private const string ColumnLandownerKana = "LandownerKana";
@@ -143,6 +144,44 @@ namespace WpfApp.Common.Repositories
                 {
                     WorkId = reader.GetInt32(reader.GetOrdinal(ColumnWorkId)),
                     LandownerId = reader.GetInt32(reader.GetOrdinal(ColumnLandownerId))
+                };
+                ret.Add(workLandowner);
+            }
+            return ret;
+        }
+
+        public async Task<List<WorkLandownerData>> GetAllAsync()
+        {
+            var ret = new List<WorkLandownerData>();
+
+            await using var connection = await _database.CreateConnectionAsync();
+
+            string sql = """
+                SELECT 
+                    WL.WorkId,
+                    WL.LandownerId,
+                    W.WorkName,
+                    L.LandownerName
+                FROM
+                    WorkLandowners AS WL
+                INNER JOIN Works AS W
+                    ON WL.WorkId = W.WorkId
+                INNER JOIN Landowners AS L
+                    ON WL.LandownerId = L.LandownerId
+                ORDER BY WL.WorkId,WL.LandownerId;
+                """;
+
+            await using var command = new SqliteCommand(sql, connection);
+            await using var reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                var workLandowner = new WorkLandownerData()
+                {
+                    WorkId = reader.GetInt32(reader.GetOrdinal(ColumnWorkId)),
+                    LandownerId = reader.GetInt32(reader.GetOrdinal(ColumnLandownerId)),
+                    WorkName = reader.GetString(reader.GetOrdinal(ColumnWorkName)),
+                    LandownerName = reader.GetString(reader.GetOrdinal(ColumnLandownerName))
                 };
                 ret.Add(workLandowner);
             }

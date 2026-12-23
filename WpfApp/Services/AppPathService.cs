@@ -33,7 +33,17 @@ namespace WpfApp.Services
 
         public string AramashiDocumentDire => Path.Combine(AramashiDocumentRoot, "Aramashi");
 
+        public string GetAramashiDocumentDire(string formattedId) // 現時点では格納資料なし
+        {
+            return Path.Combine(AramashiDocumentDire, formattedId);
+        }
+
         public string OthersDocumentDire => Path.Combine(AramashiDocumentRoot, "Others");
+
+        public string GetOthersDocumentDire(string formattedId)
+        {
+            return Path.Combine(OthersDocumentDire, formattedId);
+        }
 
         /// <summary>
         /// 他画面のリンクから直接参照されているパス。
@@ -48,10 +58,6 @@ namespace WpfApp.Services
 
         public string Others005DocumentDire => Path.Combine(OthersDocumentDire, "005");
 
-        public string GetOthersDocumentDire(string formattedId)
-        {
-            return Path.Combine(OthersDocumentDire, formattedId);
-        }
 
         public string DocumentRoot => Path.Combine(DocumentResourcesRoot, "Documents");
 
