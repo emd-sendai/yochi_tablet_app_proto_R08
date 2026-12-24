@@ -1,7 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using WpfApp.Common.Models;
 using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
@@ -21,6 +23,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly IMessageDialogService _message;
         private readonly IAppPathService _path;
         private readonly IFileService _file;
+        private readonly IExcelExportService _excelExport;
         private readonly IButtonRepository _buttonRepos;
         private readonly IWorkRepository _workRepos;
         private readonly IWorkLandownerRepository _workLandownerRepos;
@@ -84,19 +87,30 @@ namespace WpfApp.Screens.Admin.ViewModels
         private int adminDocumentLandownerFilesCount;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(CanExport))]
         private bool isAramashiExpanderVisible = true;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(CanExport))]
         private bool isDocumentWorkExpanderVisible = true;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(CanExport))]
         private bool isDocumentLandownerExpanderVisible = true;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(CanExport))]
         private bool isAdminDocumentWorkExpanderVisible = true;
 
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(CanExport))]
         private bool isAdminDocumentLandownerExpanderVisible = true;
+
+        public bool CanExport => IsAramashiExpanderVisible || IsDocumentWorkExpanderVisible || IsDocumentLandownerExpanderVisible
+            || IsAdminDocumentWorkExpanderVisible || IsAdminDocumentLandownerExpanderVisible;
+
+        [ObservableProperty]
+        private bool isProcessing = false;
 
         public DocumentListViewModel(NavigationService navigationService, IDialogService dialogService, 
             IButtonRepository buttonRepository, IWorkRepository workRepository, IWorkLandownerRepository workLandownerRepository)
@@ -109,6 +123,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             _message = new MessageDialogService();
             _path = new AppPathService();
             _file = new FileService();
+            _excelExport = new ExcelExportService();
 
             Title = "資料一覧出力";
 
@@ -176,12 +191,12 @@ namespace WpfApp.Screens.Admin.ViewModels
             AramashiFiles.Clear();
             try
             {
-                // 補償のあらまし
+                // 用地補償の手順（全体ファイル）
                 // 処理用ボタンデータ(Type:0)を作成
                 var buttonType0 = new ButtonData();
                 buttonType0.Type = 0;
                 buttonType0.Id = 0;
-                buttonType0.Content = "補償のあらまし";
+                buttonType0.Content = "用地補償の手順";
                 // ファイルを取得する
                 var buttonType0Files = _file.GetFilesWithLastWriteTime(_path.AramashiDocumentDire);
                 if (buttonType0Files.Count > 0)
@@ -357,9 +372,87 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         [RelayCommand]
-        private void Export()
+        private async Task Export()
         {
-            // 処理未作成
+            if (!CanExport) { return; }
+            _message.ShowMessage("表示中の資料一覧をExcelファイルとして出力します。\n保存先を選択してください。");
+
+            // 保存先選択ダイアログを作成
+            var dig = new SaveFileDialog()
+            {
+                Title = "Excelファイルの保存",
+                FileName = "用地交渉アプリ資料一覧.xlsx",
+                Filter = "Excelファイル (*.xlsx)|*.xlsx",
+                DefaultExt = ".xlsx",
+                AddExtension = true,
+            };
+            if (dig.ShowDialog() != true) { return; }
+            // 選択された保存先パスを取得する
+            var path = dig.FileName;
+            if (string.IsNullOrEmpty(path))
+            {
+                _message.ShowMessage("保存先が不正です。");
+                return;
+            }
+
+            // 出力対象
+            var fileItemsDictionary = new Dictionary<int, List<FileItemData>>();
+            // 表示中の一覧を出力対象に設定する
+            // 補償のあらまし
+            if (IsAramashiExpanderVisible)
+            {
+                List<FileItemData> list = AramashiFiles.ToList();
+                fileItemsDictionary.Add(1, list);
+            }
+            // 各種資料（事業全般資料）
+            if (IsDocumentWorkExpanderVisible)
+            {
+                List<FileItemData> list = DocumentWorkFiles.ToList();
+                fileItemsDictionary.Add(2, list);
+            }
+            // 各種資料（地権者個別資料）
+            if (IsDocumentLandownerExpanderVisible)
+            {
+                List<FileItemData> list = DocumentLandownerFiles.ToList();
+                fileItemsDictionary.Add(3, list);
+            }
+            // 各種資料（事業全般資料）
+            if (IsAdminDocumentWorkExpanderVisible)
+            {
+                List<FileItemData> list = AdminDocumentWorkFiles.ToList();
+                fileItemsDictionary.Add(4, list);
+            }
+            // 各種資料（地権者個別資料）
+            if (IsAdminDocumentLandownerExpanderVisible)
+            {
+                List<FileItemData> list = AdminDocumentLandownerFiles.ToList();
+                fileItemsDictionary.Add(5, list);
+            }
+
+            try
+            {
+                IsProcessing = true;
+
+                await Task.Run(() =>
+                {
+                    // Excelファイルを出力する
+                    _excelExport.ExportDocumentList(path, fileItemsDictionary);
+                });
+
+                _message.ShowMessage($"以下に出力したExcelファイルを保存しました。\n{path}");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[ERROR] 資料一覧ファイルの保存に失敗しました。");
+                Debug.WriteLine($"[ERROR] {ex}");
+                IsProcessing = false;
+                _message.ShowMessage("資料一覧ファイルの出力に失敗しました。");
+                throw;
+            }
+            finally
+            {
+                IsProcessing= false;
+            }
         }
 
         [RelayCommand]

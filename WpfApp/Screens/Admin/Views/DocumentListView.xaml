@@ -12,6 +12,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -43,16 +44,23 @@
                     </StackPanel>
                 </StackPanel>
             </StackPanel>
-            <Button Grid.Column="1" Content="出力"  FontSize="15" Width="100" Height="40" Margin="8,0"
+            <Button Grid.Column="1" Content="Excel出力"  FontSize="15" Width="100" Height="40" Margin="8,0"
                     Style="{StaticResource CommonButtonStyle}" 
-                    Command="{Binding ExportCommand}"/>
+                    Command="{Binding ExportCommand}"
+                    IsEnabled="{Binding CanExport}"/>
         </Grid>
 
+        <StackPanel Grid.Row="1" Height="20" VerticalAlignment="Top"
+                    Visibility="{Binding IsProcessing, Converter={StaticResource BooleanToHiddenVisibilityConverter}}">
+            <TextBlock Text="出力中...出力には時間がかかることがあります。しばらくお待ちください。" Foreground="#3F51B5" HorizontalAlignment="Right"/>
+            <ProgressBar Height="2" IsIndeterminate="True"/>
+        </StackPanel>
+
         <!-- 資料一覧 -->
-        <TextBlock Grid.Row="1" Margin="0" Text="資料一覧" FontSize="18" VerticalAlignment="Bottom"/>
+        <TextBlock Grid.Row="2" Margin="0" Text="資料一覧" FontSize="18" VerticalAlignment="Bottom"/>
 
         <!-- 資料一覧表示エリア -->
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,5,0,0">
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,5,0,0">
 
             <StackPanel Orientation="Vertical">
                 <!-- 補償のあらまし -->
