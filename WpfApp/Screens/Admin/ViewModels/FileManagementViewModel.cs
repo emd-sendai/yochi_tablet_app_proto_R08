@@ -30,9 +30,10 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly string _direPath;
 
         // 対応ファイル
-        private const string AvailableExtension = "対応ファイル (*.pdf;*.xlsx;*.xls;*.xlsm;*.docx;*.doc;*.docm;*.pptx;*.ppt;*.pptm;*.mp4)" +
-            "|*.pdf;*.xlsx;*.xls;*.xlsm;*.docx;*.doc;*.docm;*.pptx;*.ppt;*.pptm;*.mp4|";
+        private const string AvailableExtension = "対応ファイル (*.pdf;*.csv;*.xlsx;*.xls;*.xlsm;*.docx;*.doc;*.docm;*.pptx;*.ppt;*.pptm;*.mp4)" +
+            "|*.pdf;*.csv;*.xlsx;*.xls;*.xlsm;*.docx;*.doc;*.docm;*.pptx;*.ppt;*.pptm;*.mp4|";
         private const string PdfExtension = "PDFファイル (*.pdf)|*.pdf|";
+        private const string CsvExtension = "CSVファイル (*.csv)|*.csv|";
         private const string ExcelExtension = "Excelファイル (*.xlsx;*.xls;*.xlsm)|*.xlsx;*.xls;*.xlsm|";
         private const string WordExtension = "Wordファイル (*.docx;*.doc;*.docm)|*.docx;*.doc;*.docm|";
         private const string PowerPointExtension = "PowerPointファイル (*.pptx;*.ppt;*.pptm)|*.pptx;*.ppt;*.pptm|";
@@ -164,7 +165,8 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// <returns></returns>
         private string[] ShowMultSelectDialog()
         {
-            var extensions = AvailableExtension + PdfExtension + ExcelExtension + WordExtension + PowerPointExtension + Mp4Extension;
+            var extensions = AvailableExtension + PdfExtension + CsvExtension + ExcelExtension + WordExtension 
+                + PowerPointExtension + Mp4Extension;
             var dlg = CreateOpenFileDialog(true, extensions);
             bool? result = dlg.ShowDialog();
 
