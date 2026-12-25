@@ -26,16 +26,21 @@ namespace WpfApp.Services
             if (fileItemsDictionary.TryGetValue(1, out var aramashiFiles))
             {
                 // シートを作成する
-                var worksheet = workbook.Worksheets.Add(aramashiFiles[0].ScreenName);
+                var sheetName = aramashiFiles[0].ScreenName;
+                var worksheet = workbook.Worksheets.Add(sheetName);
 
                 // セルを追加する
+                int rowIndex = 1;
+                // タイトル
+                worksheet.Cell(rowIndex, 1).Value = sheetName;
+                rowIndex++;
                 // ヘッダー行
-                worksheet.Cell(1, 1).Value = HeaderFileName;
-                worksheet.Cell(1, 2).Value = HeaderLastWriteTime;
-                worksheet.Cell(1, 3).Value = HeaderCategoryName;
-                worksheet.Cell(1, 4).Value = HeaderAramashiButtonLabel;
+                worksheet.Cell(rowIndex, 1).Value = HeaderFileName;
+                worksheet.Cell(rowIndex, 2).Value = HeaderLastWriteTime;
+                worksheet.Cell(rowIndex, 3).Value = HeaderCategoryName;
+                worksheet.Cell(rowIndex, 4).Value = HeaderAramashiButtonLabel;
+                rowIndex++;
                 // データ行
-                int rowIndex = 2;
                 foreach (var file in aramashiFiles)
                 {
                     worksheet.Cell(rowIndex, 1).Value = file.FileName;
@@ -60,7 +65,7 @@ namespace WpfApp.Services
                 var sheetName = $"{documentWorkFiles[0].ScreenName}（{documentWorkFiles[0].CategoryName}）";
                 var worksheet = workbook.Worksheets.Add(sheetName);
                 // セルを追加する
-                AddWorkFilesData(worksheet, documentWorkFiles);
+                AddWorkFilesData(worksheet, documentWorkFiles, sheetName);
                 // スタイルを設定する
                 SetWorksheetStyle(worksheet);
             }
@@ -72,7 +77,7 @@ namespace WpfApp.Services
                 var sheetName = $"{documentLandownerFiles[0].ScreenName}（{documentLandownerFiles[0].CategoryName}）";
                 var worksheet = workbook.Worksheets.Add(sheetName);
                 // セルを追加する
-                AddLandownerFilesData(worksheet, documentLandownerFiles);
+                AddLandownerFilesData(worksheet, documentLandownerFiles, sheetName);
                 // スタイルを設定する
                 SetWorksheetStyle(worksheet);
             }
@@ -84,7 +89,7 @@ namespace WpfApp.Services
                 var sheetName = $"{adminDocumentWorkFiles[0].ScreenName}（{adminDocumentWorkFiles[0].CategoryName}）";
                 var worksheet = workbook.Worksheets.Add(sheetName);
                 // セルを追加する
-                AddWorkFilesData(worksheet, adminDocumentWorkFiles);
+                AddWorkFilesData(worksheet, adminDocumentWorkFiles, sheetName);
                 // スタイルを設定する
                 SetWorksheetStyle(worksheet);
             }
@@ -96,7 +101,7 @@ namespace WpfApp.Services
                 var sheetName = $"{adminDocumentLandownerFiles[0].ScreenName}（{adminDocumentLandownerFiles[0].CategoryName}）";
                 var worksheet = workbook.Worksheets.Add(sheetName);
                 // セルを追加する
-                AddLandownerFilesData(worksheet, adminDocumentLandownerFiles);
+                AddLandownerFilesData(worksheet, adminDocumentLandownerFiles, sheetName);
                 // スタイルを設定する
                 SetWorksheetStyle(worksheet);
             }
@@ -105,16 +110,20 @@ namespace WpfApp.Services
             workbook.SaveAs(path);
         }
 
-        private void AddWorkFilesData(IXLWorksheet worksheet, List<FileItemData> files)
+        private void AddWorkFilesData(IXLWorksheet worksheet, List<FileItemData> files, string sheetName)
         {
+            int rowIndex = 1;
+            // タイトル
+            worksheet.Cell(rowIndex, 1).Value = sheetName;
+            rowIndex++;
             // ヘッダー行
-            worksheet.Cell(1, 1).Value = HeaderFileName;
-            worksheet.Cell(1, 2).Value = HeaderLastWriteTime;
-            worksheet.Cell(1, 3).Value = HeaderWorkId;
-            worksheet.Cell(1, 4).Value = HeaderWorkName;
-            worksheet.Cell(1, 5).Value = HeaderWorkButtonLabel;
+            worksheet.Cell(rowIndex, 1).Value = HeaderFileName;
+            worksheet.Cell(rowIndex, 2).Value = HeaderLastWriteTime;
+            worksheet.Cell(rowIndex, 3).Value = HeaderWorkId;
+            worksheet.Cell(rowIndex, 4).Value = HeaderWorkName;
+            worksheet.Cell(rowIndex, 5).Value = HeaderWorkButtonLabel;
+            rowIndex++;
             // データ行
-            int rowIndex = 2;
             foreach (var file in files)
             {
                 worksheet.Cell(rowIndex, 1).Value = file.FileName;
@@ -132,18 +141,22 @@ namespace WpfApp.Services
             worksheet.Column(5).Width = 20;
         }
 
-        private void AddLandownerFilesData(IXLWorksheet worksheet, List<FileItemData> files)
+        private void AddLandownerFilesData(IXLWorksheet worksheet, List<FileItemData> files, string sheetName)
         {
+            int rowIndex = 1;
+            // タイトル
+            worksheet.Cell(rowIndex, 1).Value = sheetName;
+            rowIndex++;
             // ヘッダー行
-            worksheet.Cell(1, 1).Value = HeaderFileName;
-            worksheet.Cell(1, 2).Value = HeaderLastWriteTime;
-            worksheet.Cell(1, 3).Value = HeaderWorkId;
-            worksheet.Cell(1, 4).Value = HeaderWorkName;
-            worksheet.Cell(1, 5).Value = HeaderLandownerId;
-            worksheet.Cell(1, 6).Value = HeaderLandownerName;
-            worksheet.Cell(1, 7).Value = HeaderLandownerButtonLabel;
+            worksheet.Cell(rowIndex, 1).Value = HeaderFileName;
+            worksheet.Cell(rowIndex, 2).Value = HeaderLastWriteTime;
+            worksheet.Cell(rowIndex, 3).Value = HeaderWorkId;
+            worksheet.Cell(rowIndex, 4).Value = HeaderWorkName;
+            worksheet.Cell(rowIndex, 5).Value = HeaderLandownerId;
+            worksheet.Cell(rowIndex, 6).Value = HeaderLandownerName;
+            worksheet.Cell(rowIndex, 7).Value = HeaderLandownerButtonLabel;
+            rowIndex++;
             // データ行
-            int rowIndex = 2;
             foreach (var file in files)
             {
                 worksheet.Cell(rowIndex, 1).Value = file.FileName;
@@ -173,11 +186,17 @@ namespace WpfApp.Services
             // フォントを指定する
             worksheet.Style.Font.FontName = "ＭＳ Ｐゴシック";
             worksheet.Style.Font.FontSize = 11;
-            // 罫線を追加する
-            usedRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
-            usedRange.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+            // テーブルに罫線を追加する
+            if (usedRange.LastRow().RowNumber() >=  2)
+            {
+                var lastRow = usedRange.LastRow().RowNumber();
+                var lastCol = usedRange.LastColumn().ColumnNumber();
+                var tableRow = worksheet.Range(2,1,lastRow, lastCol);
+                tableRow.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                tableRow.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+            }
             // ヘッダー行に背景色を設定する
-            var headerRange = usedRange.FirstRow();
+            var headerRange = usedRange.Row(2);
             headerRange.Style.Font.Bold = true;
             headerRange.Style.Fill.BackgroundColor = XLColor.LightSkyBlue;
         }
