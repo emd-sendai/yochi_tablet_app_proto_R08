@@ -23,10 +23,14 @@
             <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Bottom">
                 <TextBlock Text="【" FontSize="20" />
                 <TextBlock Text="{Binding DocumentName}" FontSize="20" />
-                <TextBlock Text="】ファイル一覧" FontSize="20" />
+                <TextBlock Text="】ファイル" FontSize="20" />
+                <TextBlock Text="一覧" FontSize="20" 
+                           Visibility="{Binding IsNotSingleFileDire, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                <TextBlock Text="{Binding WarningText}" FontSize="20" Foreground="#D32F2F"/>
             </StackPanel>
             <Button Grid.Column="1" Content="新規追加"  FontSize="18" Width="120" Height="45" Margin="30,0,0,0"
                     Style="{StaticResource CommonButtonStyle}" 
+                    Visibility="{Binding IsNotSingleFileDire, Converter={StaticResource BooleanToHiddenVisibilityConverter}}"
                     Command="{Binding AddCommand}"/>
         </Grid>
 
@@ -45,6 +49,7 @@
                     Command="{Binding OverwriteCommand}"/>
             <Button Content="削除"  FontSize="20" Width="130" Height="50"  Margin="50,0,0,0"
                     Style="{StaticResource CommonButtonStyle}" 
+                    Visibility="{Binding IsNotSingleFileDire, Converter={StaticResource BooleanToVisibilityConverter}}"
                     IsEnabled="{Binding SelectedFile, Converter={StaticResource NullToBoolConverter}}"
                     Command="{Binding DeleteCommand}"/>
         </StackPanel>

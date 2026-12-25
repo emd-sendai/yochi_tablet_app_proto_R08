@@ -30,14 +30,15 @@ namespace WpfApp.Screens.Admin.ViewModels
         private readonly string _direPath;
 
         // 対応ファイル
-        private const string AvailableExtension = "対応ファイル (*.pdf;*.csv;*.xlsx;*.xls;*.xlsm;*.docx;*.doc;*.docm;*.pptx;*.ppt;*.pptm;*.mp4)" +
-            "|*.pdf;*.csv;*.xlsx;*.xls;*.xlsm;*.docx;*.doc;*.docm;*.pptx;*.ppt;*.pptm;*.mp4|";
+        private const string AvailableExtension = "対応ファイル (*.pdf;*.csv;*.xlsx;*.xls;*.xlsm;*.docx;*.doc;*.docm;*.pptx;*.ppt;*.pptm;*.mp4;*.png)" +
+            "|*.pdf;*.csv;*.xlsx;*.xls;*.xlsm;*.docx;*.doc;*.docm;*.pptx;*.ppt;*.pptm;*.mp4;*.png|";
         private const string PdfExtension = "PDFファイル (*.pdf)|*.pdf|";
         private const string CsvExtension = "CSVファイル (*.csv)|*.csv|";
         private const string ExcelExtension = "Excelファイル (*.xlsx;*.xls;*.xlsm)|*.xlsx;*.xls;*.xlsm|";
         private const string WordExtension = "Wordファイル (*.docx;*.doc;*.docm)|*.docx;*.doc;*.docm|";
         private const string PowerPointExtension = "PowerPointファイル (*.pptx;*.ppt;*.pptm)|*.pptx;*.ppt;*.pptm|";
-        private const string Mp4Extension = "動画ファイル (*.mp4)|*.mp4";
+        private const string Mp4Extension = "動画ファイル (*.mp4)|*.mp4|";
+        private const string ImageExtension = "画像ファイル (*.png)|*.png";
 
         public Type HeaderType => typeof(HeaderType004View);
         public Type SidebarType => typeof(SidebarType003View);
@@ -57,6 +58,12 @@ namespace WpfApp.Screens.Admin.ViewModels
         [ObservableProperty]
         private string documentName = string.Empty;
 
+        [ObservableProperty]
+        private bool isNotSingleFileDire = false;
+
+        [ObservableProperty]
+        private string warningText = string.Empty;
+
         public FileManagementViewModel(NavigationService navigationService, IDialogService dialogService,
             int selectedMode, string documentName, string title, string direPath)
         {
@@ -70,6 +77,16 @@ namespace WpfApp.Screens.Admin.ViewModels
             DocumentName = documentName;
             Title = title;
             _direPath = direPath;
+
+            if (string.Equals(_direPath, _path.RequestsDocumentDire))
+            {
+                IsNotSingleFileDire = false;
+                WarningText = "　※差し替えのみ可能";
+            }
+            else
+            {
+                IsNotSingleFileDire = true;
+            }
 
             Files.CollectionChanged += Files_CollectionChanged;
         }
@@ -165,8 +182,8 @@ namespace WpfApp.Screens.Admin.ViewModels
         /// <returns></returns>
         private string[] ShowMultSelectDialog()
         {
-            var extensions = AvailableExtension + PdfExtension + CsvExtension + ExcelExtension + WordExtension 
-                + PowerPointExtension + Mp4Extension;
+            var extensions = AvailableExtension + PdfExtension + CsvExtension + ExcelExtension + WordExtension
+                + PowerPointExtension + Mp4Extension + ImageExtension;
             var dlg = CreateOpenFileDialog(true, extensions);
             bool? result = dlg.ShowDialog();
 

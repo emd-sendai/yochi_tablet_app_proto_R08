@@ -2,6 +2,7 @@
 {
     public enum AramashiCategory
     {
+        Requests,
         Aramashi,
         Others
     }

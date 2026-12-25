@@ -71,6 +71,7 @@ namespace WpfApp.Screens.Admin.ViewModels
         private void SetCategories()
         {
             Categories.Clear();
+            Categories.Add(CreateAramashiCategoryData(AramashiCategory.Requests, "権利者の皆さまにお願いしたいこと"));
             Categories.Add(CreateAramashiCategoryData(AramashiCategory.Aramashi, "用地補償の手順"));
             Categories.Add(CreateAramashiCategoryData(AramashiCategory.Others, "その他"));
         }
@@ -88,7 +89,11 @@ namespace WpfApp.Screens.Admin.ViewModels
         {
             if (value == null) { return; }
 
-            if (value.Category == AramashiCategory.Aramashi)
+            if (value.Category == AramashiCategory.Requests)
+            {
+                SetRequestsButton();
+            }
+            else if (value.Category == AramashiCategory.Aramashi)
             {
                 SetAramashiButton();
             }
@@ -96,6 +101,19 @@ namespace WpfApp.Screens.Admin.ViewModels
             {
                 LoadOthersButtons();
             }
+        }
+
+        private void SetRequestsButton()
+        {
+            var button = new ButtonData()
+            {
+                Type = 0,
+                Id = 0,
+                Content = "権利者の皆さまにお願いしたいこと"
+            };
+            Documents.Clear();
+            Documents.Add(button);
+            SelectedDocument = null;
         }
 
         private void SetAramashiButton()
@@ -125,8 +143,11 @@ namespace WpfApp.Screens.Admin.ViewModels
             if (SelectedDocument == null) { return; }
 
             var direPath = string.Empty;
-
-            if (SelectedCategory.Category == AramashiCategory.Aramashi)
+            if (SelectedCategory.Category == AramashiCategory.Requests)
+            {
+                direPath = _path.RequestsDocumentDire;
+            }
+            else if (SelectedCategory.Category == AramashiCategory.Aramashi)
             {
                 direPath = _path.AramashiDocumentDire;
             }

@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
@@ -16,6 +17,13 @@ namespace WpfApp.Common.Views
             InitializeComponent();
 
             DataContext = vm;
+
+            vm.CloseRequested += () =>
+            {
+                this.Close();
+            };
+
+            this.Closing += Window_Closing;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -92,6 +100,11 @@ namespace WpfApp.Common.Views
             scrollViewer.ScrollToVerticalOffset(scrollViewer.VerticalOffset - e.DeltaManipulation.Translation.Y);
 
             e.Handled = true;
+        }
+
+        private void Window_Closing(object? sender, CancelEventArgs e)
+        {
+            image.Source = null;
         }
     }
 }

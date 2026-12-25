@@ -13,7 +13,7 @@ namespace WpfApp.Common.ViewModels
     /// </summary>
     public partial class ImagePreviewViewModel : ObservableObject
     {
-        public event EventHandler? RequestClose;
+        public event Action? CloseRequested;
 
         /// <summary>
         /// 画像データ
@@ -97,7 +97,7 @@ namespace WpfApp.Common.ViewModels
         [RelayCommand]
         private void Close()
         {
-            RequestClose?.Invoke(this, EventArgs.Empty);
+            CloseRequested?.Invoke();
         }
     }
 }
