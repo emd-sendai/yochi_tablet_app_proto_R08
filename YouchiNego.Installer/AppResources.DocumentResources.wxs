@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
 	<Fragment>
+		<DirectoryRef Id="DRARequestsFolder">
+			<Component Id="DRAramashiRequests" Guid="D68235FD-4BD7-4144-999D-774F68FCC409">
+				<File Id="filE.GtJVEA2aj5MkV.JCA1CUCLIO8" Source="..\WpfApp\bin\Release\net8.0-windows\win-x64\DocumentResources\Aramashi\Requests\権利者の皆さまにお願いしたいこと.png" />
+				<!-- KeyPath 用レジストリ -->
+				<RegistryValue Root="HKCU" Key="Software\YouchiNegoProto\YouchiNego\AppResources\DocumentResources\Aramashi\Requests" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+			</Component>
+		</DirectoryRef>
 		
 		<DirectoryRef Id="DRAAramashiFolder">
 			<Component Id="DRAramashiAramashi" Guid="C5BA4EC5-9B28-48EC-8328-DD5F2A094288">
@@ -147,6 +154,7 @@
 	
 	<Fragment>
 		<ComponentGroup Id="AppResourcesDocumentResources">
+			<ComponentRef Id="DRAramashiRequests" />
 			<ComponentRef Id="DRAramashiAramashi" />
 			<ComponentRef Id="DRAramashiOthers002" />
 			<ComponentRef Id="DRAramashiOthers003" />

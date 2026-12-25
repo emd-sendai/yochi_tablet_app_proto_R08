@@ -40,6 +40,7 @@
 						<!-- DocumentResources フォルダ (サブフォルダ含む)-->
 						<Directory Id="DocumentResourcesFolder" Name="DocumentResources">
 							<Directory Id="DRAramashiFolder" Name="Aramashi">
+								<Directory Id="DRARequestsFolder" Name="Requests"/>
 								<Directory Id="DRAAramashiFolder" Name="Aramashi"/>
 								<Directory Id="DRAOthersFolder" Name="Others">
 									<Directory Id="DRAOthers002Folder" Name="002"/>
@@ -122,6 +123,7 @@
 				<!-- DocumentResources フォルダ (サブフォルダ含む)-->
 				<RemoveFolder Id="RemoveDocumentResourcesFolder" Directory="DocumentResourcesFolder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRAramashiFolder" Directory="DRAramashiFolder" On="uninstall"/>
+				<RemoveFolder Id="RemoveDRARequestsFolder" Directory="DRARequestsFolder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRAAramashiFolder" Directory="DRAAramashiFolder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRAOthersFolder" Directory="DRAOthersFolder" On="uninstall"/>
 				<RemoveFolder Id="RemoveDRAOthers002Folder" Directory="DRAOthers002Folder" On="uninstall"/>
