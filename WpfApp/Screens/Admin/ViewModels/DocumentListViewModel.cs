@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Threading.Tasks;
 using WpfApp.Common.Models;
 using WpfApp.Common.Repositories.Interfaces;
 using WpfApp.Interfaces;
@@ -381,7 +380,7 @@ namespace WpfApp.Screens.Admin.ViewModels
             var dig = new SaveFileDialog()
             {
                 Title = "Excelファイルの保存",
-                FileName = "用地交渉アプリ資料一覧.xlsx",
+                FileName = "資料一覧.xlsx",
                 Filter = "Excelファイル (*.xlsx)|*.xlsx",
                 DefaultExt = ".xlsx",
                 AddExtension = true,

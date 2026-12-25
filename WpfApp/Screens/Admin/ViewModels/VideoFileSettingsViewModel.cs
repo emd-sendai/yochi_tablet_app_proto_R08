@@ -397,6 +397,16 @@ namespace WpfApp.Screens.Admin.ViewModels
         }
 
         /// <summary>
+        /// 資料一覧出力画面に遷移する。
+        /// </summary>
+        [RelayCommand]
+        private void GoToDocumentList()
+        {
+            var vm = new DocumentListViewModel(_nav, _dia, App.ButtonRepository, App.WorkRepository, App.WorkLandownerRepository);
+            _nav.Navigate(vm);
+        }
+
+        /// <summary>
         /// データ初期化画面に遷移する。
         /// </summary>
         [RelayCommand]
