@@ -27,6 +27,8 @@ namespace WpfApp.Services
 
         public string DocumentResourcesRoot => Path.Combine(Root, "DocumentResources");
         public string AramashiDocumentRoot => Path.Combine(DocumentResourcesRoot, "Aramashi");
+        public string RequestsDocumentDire => Path.Combine(AramashiDocumentRoot, "Requests");
+        public string RequestsDocumentPath => Path.Combine(RequestsDocumentDire, "権利者の皆さまにお願いしたいこと.png");
         public string AramashiDocumentDire => Path.Combine(AramashiDocumentRoot, "Aramashi");
         public string OthersDocumentDire => Path.Combine(AramashiDocumentRoot, "Others");
         public string Others003DocumentDire => Path.Combine(OthersDocumentDire, "003");

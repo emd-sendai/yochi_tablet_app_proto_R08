@@ -60,6 +60,8 @@ namespace WpfApp.Services
             // データベースファイル
             CopyFileIfNotExists(_sourcePath.DatabasePath, _path.DatabaseDire, _path.DatabasePath);
             // リンクから直接参照されるPDFファイル
+            // 補償のあらまし - 権利者の皆さまにお願いしたいこと
+            CopyFileIfNotExists(_sourcePath.RequestsDocumentPath, _path.RequestsDocumentDire, _path.RequestsDocumentPath);
             // 補償のあらまし - その他3
             CopyDirectoryIfNotExists(_sourcePath.Others003DocumentDire, _path.Others003DocumentDire);
             // 補償のあらまし - その他4

@@ -21,6 +21,8 @@
 
         string DocumentResourcesRoot { get; }
         string AramashiDocumentRoot { get; }
+        string RequestsDocumentDire { get; }
+        string RequestsDocumentPath { get; }
         string AramashiDocumentDire { get; }
         string OthersDocumentDire { get; }
         string Others003DocumentDire { get; }

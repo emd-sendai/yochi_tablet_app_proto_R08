@@ -44,6 +44,9 @@
     <Content Include="DocumentResources\Aramashi\Others\002\譲渡所得税の特例あらまし.pdf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="DocumentResources\Aramashi\Requests\権利者の皆さまにお願いしたいこと.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="DocumentResources\Documents\000001\Landowners\000001\Document01\02 建物図面.pdf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

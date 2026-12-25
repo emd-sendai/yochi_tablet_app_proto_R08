@@ -11,17 +11,11 @@ namespace WpfApp.Common.Views
     /// </summary>
     public partial class ImagePreviewWindow : Window
     {
-        public ImagePreviewWindow()
+        public ImagePreviewWindow(ImagePreviewViewModel vm)
         {
             InitializeComponent();
 
-            this.DataContextChanged += (s, e) =>
-            {
-                if (e.NewValue is ImagePreviewViewModel vm)
-                {
-                    vm.RequestClose += (_, _) => this.Close();
-                }
-            };
+            DataContext = vm;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)

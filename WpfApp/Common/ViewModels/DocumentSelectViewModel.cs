@@ -56,7 +56,7 @@ namespace WpfApp.Common.ViewModels
             {
                 try
                 {
-                    Debug.WriteLine($"[[DEBUG] ファイルを開きます {SelectedFile.FilePath}");
+                    Debug.WriteLine($"[DEBUG] ファイルを開きます {SelectedFile.FilePath}");
                     _file.OpenFile(SelectedFile);
                 }
                 catch (FileNotFoundException ex)

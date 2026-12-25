@@ -31,7 +31,7 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         private readonly IVideoService _video;
         private readonly IButtonRepository _buttonRepos;
 
-        public Type HeaderType => typeof(HeaderType001View);
+        public Type HeaderType => typeof(HeaderType005View);
         public Type SidebarType => typeof(SidebarType002View);
 
         [ObservableProperty]
@@ -384,6 +384,35 @@ namespace WpfApp.Screens.Aramashi.ViewModels
 
             // 準備中ダイアログを表示する
             _message.ShowTestMessage();
+        }
+
+        /// <summary>
+        /// 権利者の皆さまにお願いしたいことを表示する。
+        /// </summary>
+        [RelayCommand]
+        private void OpenRequestsDocument()
+        {
+            var path = _path.RequestsDocumentPath;
+
+            if (!File.Exists(path))
+            {
+                Debug.WriteLine($"[ERROR] 画像ファイルが存在しません。{path}");
+                _message.ShowMessage("画像ファイルが存在しないため表示できません。");
+                return;
+            }
+
+            try
+            {
+                Debug.WriteLine($"[DEBUG] 画像ファイルを開きます。{path}");
+                _file.OpenFile(path);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[ERROR] 画像ファイルの表示に失敗しました。{path}");
+                Debug.WriteLine($"[ERROR] {ex}");
+                _message.ShowMessage("画像ファイルを表示できません。");
+                throw;
+            }
         }
     }
 }

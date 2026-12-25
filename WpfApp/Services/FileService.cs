@@ -1,6 +1,8 @@
 ﻿using System.Diagnostics;
 using System.IO;
 using WpfApp.Common.Models;
+using WpfApp.Common.ViewModels;
+using WpfApp.Common.Views;
 using WpfApp.Interfaces;
 
 namespace WpfApp.Services
@@ -73,6 +75,13 @@ namespace WpfApp.Services
            _video.OpenDocumentVideo(filePath);
         }
 
+        private void OpenImage(string filePath)
+        {
+            var vm = new ImagePreviewViewModel(filePath);
+            var window = new ImagePreviewWindow(vm);
+            window.Show();
+        }
+
         /// <summary>
         /// 指定のファイルデータからファイルパスを開く。
         /// </summary>
@@ -83,6 +92,11 @@ namespace WpfApp.Services
             if (string.Equals(file.FileExtension, ".mp4", StringComparison.OrdinalIgnoreCase))
             {
                 OpenVideo(file.FilePath);
+            }
+            // 画像ファイルの場合
+            else if (string.Equals(file.FileExtension, ".png", StringComparison.OrdinalIgnoreCase))
+            {
+                OpenImage(file.FilePath);
             }
             // それ以外の場合
             else
@@ -103,6 +117,11 @@ namespace WpfApp.Services
             if (string.Equals(extension, ".mp4", StringComparison.OrdinalIgnoreCase))
             {
                 OpenVideo(filePath);
+            }
+            // 画像ファイルの場合
+            else if (string.Equals(extension, ".png", StringComparison.OrdinalIgnoreCase))
+            {
+                OpenImage(filePath);
             }
             // それ以外の場合
             else

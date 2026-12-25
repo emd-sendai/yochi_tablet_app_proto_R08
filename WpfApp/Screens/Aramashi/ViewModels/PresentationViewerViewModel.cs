@@ -5,7 +5,9 @@ using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using WpfApp.Common.Models;
 using WpfApp.Common.ViewModels;
+using WpfApp.Common.Views;
 using WpfApp.Interfaces;
 using WpfApp.Screens.Aramashi.Models;
 using WpfApp.Screens.Documents.ViewModels;
@@ -1250,7 +1252,25 @@ namespace WpfApp.Screens.Aramashi.ViewModels
         [RelayCommand]
         private void PreviewImage(string imagePath)
         {
-            _dia.ShowWindow<ImagePreviewViewModel>(imagePath);
+            if (!File.Exists(imagePath))
+            {
+                Debug.WriteLine($"[ERROR] 画像ファイルが存在しません。{imagePath}");
+                _messageDialog.ShowMessage("画像ファイルが存在しないため表示できません。");
+                return;
+            }
+
+            try
+            {
+                Debug.WriteLine($"[DEBUG] 画像ファイルを開きます。{imagePath}");
+                _file.OpenFile(imagePath);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[ERROR] 画像ファイルの表示に失敗しました。{imagePath}");
+                Debug.WriteLine($"[ERROR] {ex}");
+                _messageDialog.ShowMessage("画像ファイルを表示できません。");
+                throw;
+            }
         }
 
         /// <summary>

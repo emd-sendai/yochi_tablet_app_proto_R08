@@ -31,6 +31,9 @@ namespace WpfApp.Services
 
         public string AramashiDocumentRoot => Path.Combine(DocumentResourcesRoot, "Aramashi");
 
+        public string RequestsDocumentDire => Path.Combine(AramashiDocumentRoot, "Requests");
+        public string RequestsDocumentPath => Path.Combine(RequestsDocumentDire, "権利者の皆さまにお願いしたいこと.png");
+
         public string AramashiDocumentDire => Path.Combine(AramashiDocumentRoot, "Aramashi");
 
         public string GetAramashiDocumentDire(string formattedId) // 現時点では格納資料なし
@@ -165,6 +168,7 @@ namespace WpfApp.Services
         {
             return new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
+                NormalizePath(RequestsDocumentPath),
                 NormalizePath(Path.Combine(Others003DocumentDire, "国土交通省の公共用地の取得に伴う損失補償基準.pdf")),
                 NormalizePath(Path.Combine(Others003DocumentDire, "国土交通省の公共用地の取得に伴う損失補償基準の運用方針.pdf")),
                 NormalizePath(Path.Combine(Others003DocumentDire, "国土交通省損失補償取扱要領.pdf")),

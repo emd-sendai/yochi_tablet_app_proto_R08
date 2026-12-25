@@ -18,8 +18,6 @@
             <TextBlock Text="{Binding Title}" Foreground="#3F51B5" FontSize="30" FontWeight="Bold"
             HorizontalAlignment="Center" VerticalAlignment="Bottom">
             </TextBlock>
-            <!-- サブタイトル -->
-            <TextBlock Text="{Binding Subtitle}" FontSize="22" VerticalAlignment="Bottom" Foreground="#3F51B5" Margin="5,0,0,0"/>
         </StackPanel>
     </Grid>
 </UserControl>
